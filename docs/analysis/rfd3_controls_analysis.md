@@ -14,14 +14,14 @@ Files written: `docs/analysis/rfd3_run_summary.md` (table below) and `docs/analy
 
 | run | symmetry | radius (Å) | length | flank | placement | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | motif RMSD (Å) | usable | clean |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `c4_pilot` | C4 | 18 | 100 | 0 | unindex | 1 | 16 | 7 | 5.48 | 8 | n/a | 0 | 0/1 | 0/1 |
 | `c4_production` | C4 | 18 | 100 | 0 | unindex | 10 | 16 | 7 | 3.755 | 4 | n/a | 0.01 | 0/10 | 0/10 |
 | `c4_flank2_test` | C4 | 18 | 100 | 2 | unindex | 10 | 57 | 21 | 4.195 | 96 | 0.345 | 0.03 | 0/10 | 0/10 |
 | `ctrl1_mono_f2` | monomer | – | 100 | 2 | unindex | 5 | 0 | 0 | 0.3 | 2 | 0.94 | 0.01 | 4/5 | 0/5 |
 | `ctrl2_mono_f0` | monomer | – | 100 | 0 | unindex | 5 | 0 | 0 | 0.66 | 0 | n/a | 0.01 | 5/5 | 4/5 |
-| `ctrl3_r25_f2` | C4 | 25 | 100 | 2 | unindex | 5 | 64 | 20 | 7.01 | 96 | 0.31 | 0.04 | 0/5 | 0/5 |
-| `ctrl4_r25_f0` | C4 | 25 | 100 | 0 | unindex | 5 | 16 | 6 | 4.7 | 0 | n/a | 0.01 | 0/5 | 0/5 |
-| `ctrl5_len150_f2` | C4 | 18 | 150 | 2 | unindex | 5 | 61 | 23 | 4.79 | 112 | 0.25 | 0.03 | 0/5 | 0/5 |
+| `idx1_mono_f2` | monomer | – | 100 | 2 | contig | 5 | n/a | 0 | n/a | 0 | 1 | 0.01 | 5/5 | 4/5 |
+| `idx2_mono_f0` | monomer | – | 100 | 0 | contig | 5 | n/a | 0 | n/a | 0 | n/a | 0.01 | 5/5 | 3/5 |
+| `idx3_c4_f2` | C4 | 18 | 100 | 2 | contig | 5 | n/a | 0 | n/a | 0 | 1 | 0.03 | 5/5 | 3/5 |
+| `idx4_c4_f0` | C4 | 18 | 100 | 0 | contig | 5 | n/a | 0 | n/a | 4 | n/a | 0.01 | 5/5 | 2/5 |
 
 Column definitions:
 
@@ -38,23 +38,30 @@ Sample sizes are small (5 or 10 designs per run, 1 for `c4_pilot`), so read the 
 
 ## Findings
 
-1. **The motif can be inserted without symmetry.** Both monomer controls pass: `ctrl2_mono_f0` is 5/5 usable and
-   4/5 clean (insertion RMSD 0.58–0.72 Å, 0 conjoined), and `ctrl1_mono_f2` is 4/5 usable with insertion RMSD
-   0.29–0.41 Å and the 13-residue fragment threaded almost intact (contiguity 0.94–1.0). The one unusable
-   `ctrl1` design (job_00003) has a single conjoined residue. `ctrl1` has 0/5 "clean" only because it has 1–6 minor clashes.
-2. **Every C4 run fails, whatever was varied.** Across 36 C4 designs in 6 runs, none is usable (all have conjoined
-   residues and insertion RMSD of 2.6 Å or more). Ring radius (18 vs 25 Å), chain length (100 vs 150) and flank
-   (0 vs 2) change the numbers but never reach 0 conjoined.
-3. **Flank 2 under C4 is worse than flank 0.** Conjoined residues rise from 12–16 (about 4 Cys × 4 copies, so every
-   Cys) to 40–72, and clashes from 0–20 to 81–131. Contiguity drops to 0.06–0.44, so the native fragment is
-   scattered along the chain. In flank-2 design 0, residues 38–50 land at chain positions 62, 64, 29, 65, 26, 27, 28,
-   74, 77, 60, 57, 56, 55, and each chain has 21 peptide breaks (monomer: 0).
-4. **A bigger ring or longer chains do not help.** Radius 25 gives insertion RMSD up to 8.5 Å at flank 2. Length 150 changes
-   nothing material. The input geometry is not the cause: the fixed fragments of neighbouring copies stay at least
-   12.9 Å apart at radius 18 Å.
-5. **Conclusion (working, not proven).** The failure follows the symmetric C4 setup with unindexed motif residues.
-   RFD3 places the fixed residues in the right place in space but in the wrong order along each chain, so the
-   backbone is not threaded through them. I did not identify the cause inside RFD3.
-6. **The normalizer's rejections are correct.** `process-rfd` rejected all of `c4_production` (10 of 10 discovered),
-   `c4_flank2_test` (10/10) and `c4_pilot` (2/2) for "Ambiguous conjoined motif residues".
+1. **Unindexed motifs fail under C4; indexed ones work.** All 36 C4 designs placed with `unindex` are unusable
+   (conjoined residues, scrambled fragments, many peptide breaks). With an indexed contig (`contig`), all 5 designs of
+   both C4 runs are usable: `idx3_c4_f2` has 0 peptide breaks, contiguity 1.0 and all fixed residues mapped;
+   `idx4_c4_f0` has 0 breaks (one design has 1) and all fixed residues mapped. Only the placement mode changed.
+2. **The monomer controls agree.** `unindex` works without symmetry (ctrl1/ctrl2) and `contig` works without
+   symmetry (idx1/idx2: 5/5 usable). So the failure was specific to unindexed motifs combined with C4.
+3. **Radius, chain length and flank were not the cause.** Radius 25 Å and length 150 did not help the `unindex` runs.
+4. **Clean counts** (usable and zero clashes): idx1 4/5, idx2 3/5, idx3 3/5, idx4 2/5. The remaining
+   designs have 1-4 clashes, most likely small side-chain overlaps.
+5. **Limits of this judgement.** For `contig` runs RFD3 does not report conjoined residues or insertion RMSD, so
+   "usable" rests on my structure checks (all fixed residues found, breaks <= 1 per chain, contiguity >= 0.9).
+   The fixed atoms are written back unchanged, so motif RMSD (0.01-0.03 Å) does not discriminate. These runs
+   do not show that the rings are symmetric, that neighbouring chains form a sensible interface, or that the
+   sequences would fold or bind a cluster.
 
+Caveats: 5 designs per run is a small sample. `c4_pilot`'s processed stage still says "discovered 2" because it was
+run before the `.cif`/`.cif.gz` duplicate fix. `c4_production` has only 10 of its 100 jobs run.
+
+## Suggested next steps
+
+1. Run `process-rfd` on `idx3_c4_f2` and `idx4_c4_f0`. It may reject them with "Missing explicit RFD3
+   diffused_index_map" if RFD3 does not write that map for contig-placed motifs; if so, derive the map from the
+   `sampled_contig` stored in each design's metadata.
+2. Run `evaluate-rings`, `evaluate-stacks`, `rank` and `prepare-mpnn` on the surviving designs to check ring
+   symmetry, interface contacts and stacking.
+3. Choose flank 2 or Cys-only. `idx3_c4_f2` has the better clean rate (3/5 vs 2/5), but 5 designs cannot separate them.
+4. Generate a larger batch (for example 50-100) with the better setting before sequence design.

@@ -297,3 +297,13 @@ def test_indexed_contig_keeps_native_gaps():
     cfg = dict(run_id="t", length=100, order=4, flank=2, indexed=True)
     spec = rfd3.specification(cfg, dict(atom_selections=selections), "x.pdb")["t"]
     assert spec["contig"] == "3-54,A38-50,25,A76-80,3-54" and "unindex" not in spec
+
+
+def test_contig_positions_follow_sampled_contig():
+    from fes_wire import rfd3
+
+    assert rfd3.contig_positions("44P,A38,A39,25P,A76,13P") == {"A38": 45, "A39": 46, "A76": 72}
+    import pytest
+
+    with pytest.raises(ValueError):
+        rfd3.contig_positions("10P,/0,A1")

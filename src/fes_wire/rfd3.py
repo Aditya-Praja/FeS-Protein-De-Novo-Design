@@ -126,12 +126,83 @@ def discover(folder):
     return [p for p in found if p not in packed]
 
 
+def contig_positions(sampled_contig):
+    """Chain positions (1-based, within the ASU chain) of the fixed residues in a sampled contig.
+
+    '44P,A38,A39,25P,A76,13P' -> {'A38': 45, 'A39': 46, 'A76': 72}
+    """
+    index, positions = 0, {}
+    for part in sampled_contig.split(","):
+        if part[-1:] == "P" and part[:-1].isdigit():
+            index += int(part[:-1])
+        elif part[:1].isalpha() and part[1:].isdigit():
+            index += 1
+            positions[part] = index
+        else:
+            raise ValueError(f"Unsupported sampled contig component {part!r}")
+    return positions
+
+
+def contig_mapping(metadata, structure, reference, validation, tolerance=1.0):
+    """diffused_index_map equivalent for contig-placed (indexed) motifs.
+
+    RFD3 writes diffused_index_map only for unindexed motifs. With a contig the fixed residues sit at
+    known chain positions, but which output chain holds which input copy is only known geometrically,
+    so each input copy is matched to the output chain whose fixed CA atoms superpose on it best.
+    """
+    sampled = metadata.get("specification", {}).get("extra", {}).get("sampled_contig")
+    if not sampled:
+        raise ValueError("Missing sampled_contig for contig-placed motif")
+    positions = contig_positions(sampled)
+    lookup, ref_lookup = residues_by_label(structure), residues_by_label(reference)
+    out_chains = [c.id for c in structure[0] if protein(c)]
+    mapping, used = {}, set()
+    for chain in reference[0]:
+        if not protein(chain):
+            continue
+        ref_ca = {}
+        for key in positions:
+            residue = ref_lookup.get(chain.id + key[1:])
+            if residue is not None and "CA" in residue:
+                ref_ca[key] = residue["CA"].coord
+        if len(ref_ca) < 3:
+            raise ValueError(f"Too few fixed residues in input chain {chain.id}")
+        best = None
+        for out in out_chains:
+            if out in used:
+                continue
+            try:
+                observed = [lookup[f"{out}{positions[key]}"]["CA"].coord for key in ref_ca]
+            except KeyError:
+                continue
+            # RFD3 only recentres the design (no rotation), so compare after removing translation alone;
+            # a rotation-free comparison is what tells the four C-symmetric copies apart.
+            ref_xyz, obs_xyz = np.array(list(ref_ca.values())), np.array(observed)
+            rmsd = float(np.sqrt(np.mean(np.sum(((obs_xyz - obs_xyz.mean(0)) - (ref_xyz - ref_xyz.mean(0))) ** 2, axis=1))))
+            if best is None or rmsd < best[0]:
+                best = (rmsd, out)
+        if best is None or best[0] > tolerance:
+            raise ValueError(
+                f"No output chain matches input copy {chain.id} (best RMSD {best and round(best[0], 2)})"
+            )
+        used.add(best[1])
+        for original in validation["atom_selections"]:
+            mapping[chain.id + original[1:]] = f"{best[1]}{positions['A' + original[1:]]}"
+    return mapping
+
+
 def normalize(path, reference, validation, cfg, destination):
     stem = path.name.removesuffix(".gz").rsplit(".", 1)[0]
     sidecar = path.with_name(stem + ".json")
     metadata = load(sidecar)
     mapping = metadata.get("diffused_index_map")
-    if not isinstance(mapping, dict) or not mapping:
+    contig_placed = "contig" in metadata.get("specification", {}) and "unindex" not in metadata.get(
+        "specification", {}
+    )
+    provided = mapping if isinstance(mapping, dict) else {}
+    if contig_placed:
+        mapping = "contig"  # RFD3 maps only the ASU copy for contigs; completed below
+    elif not provided:
         raise ValueError("Missing explicit RFD3 diffused_index_map")
     if metadata.get("metrics", {}).get("n_conjoined_residues", 0):
         raise ValueError("Ambiguous conjoined motif residues")
@@ -147,6 +218,14 @@ def normalize(path, reference, validation, cfg, destination):
     if unknown:
         raise ValueError(f"Unrecognized molecular components require explicit handling: {unknown}")
     lookup, ref_lookup = residues_by_label(structure), residues_by_label(reference)
+    if mapping == "contig":
+        mapping = contig_mapping(metadata, structure, reference, validation)
+        # RFD3's own entries must agree on the residue index. Its chain letter is not compared:
+        # for contig-placed motifs RFD3 labels the ASU copy with a different chain than the one whose
+        # coordinates equal the input copy (checked: 0.00 A for the geometric match), so geometry decides.
+        for key, target in provided.items():
+            if key in mapping and mapping[key][1:] != target[1:]:
+                raise ValueError(f"Contig mapping disagrees with RFD3 map at {key}: {mapping[key]} vs {target}")
     mapped, source_points, target_points = {}, [], []
     source_chains = list(reference[0])
     for chain in source_chains:
