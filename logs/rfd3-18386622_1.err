@@ -1,0 +1,76 @@
+/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/rfd3/cli.py:3 │
+│ 9 in design                                                                  │
+│                                                                              │
+│   36 │   │   cfg = compose(config_name="inference", overrides=args)          │
+│   37 │   │                                                                   │
+│   38 │   │   # Lazy import to avoid loading heavy dependencies at CLI        │
+│      startup                                                                 │
+│ ❱ 39 │   │   from rfd3._core.utils.logging import suppress_warnings          │
+│   40 │   │   from rfd3.run_inference import run_inference                    │
+│   41 │   │                                                                   │
+│   42 │   │   with suppress_warnings(is_inference=True):                      │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/rfd3/_core/ut │
+│ ils/logging.py:7 in <module>                                                 │
+│                                                                              │
+│     4                                                                        │
+│     5 import pandas as pd                                                    │
+│     6 from beartype.typing import Any, Iterator                              │
+│ ❱   7 from lightning.fabric.utilities import rank_zero_only                  │
+│     8 from omegaconf import DictConfig, OmegaConf                            │
+│     9 from rich.console import Console                                       │
+│    10 from rich.syntax import Syntax                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/lightning/__i │
+│ nit__.py:18 in <module>                                                      │
+│                                                                              │
+│   15                                                                         │
+│   16 from lightning.__about__ import *  # noqa: E402, F403                   │
+│   17 from lightning.__version__ import version as __version__  # noqa: E402  │
+│ ❱ 18 from lightning.fabric.fabric import Fabric  # noqa: E402                │
+│   19 from lightning.fabric.utilities.seed import seed_everything  # noqa:    │
+│      E402                                                                    │
+│   20 from lightning.pytorch.callbacks import Callback  # noqa: E402          │
+│   21 from lightning.pytorch.core import LightningDataModule, LightningModule │
+│      # noqa: E402                                                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/lightning/fab │
+│ ric/__init__.py:35 in <module>                                               │
+│                                                                              │
+│   32 │   os.environ["USE_LIBUV"] = "0"                                       │
+│   33                                                                         │
+│   34                                                                         │
+│ ❱ 35 from lightning.fabric.fabric import Fabric  # noqa: E402                │
+│   36 from lightning.fabric.utilities.seed import seed_everything  # noqa:    │
+│      E402                                                                    │
+│   37 from lightning.fabric.utilities.warnings import                         │
+│      disable_possible_user_warnings  # noqa: E402                            │
+│   38 from lightning.fabric.wrappers import is_wrapped  # noqa: E402          │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/lightning/fab │
+│ ric/fabric.py:30 in <module>                                                 │
+│                                                                              │
+│     27 │   overload,                                                         │
+│     28 )                                                                     │
+│     29                                                                       │
+│ ❱   30 import torch                                                          │
+│     31 import torch.nn as nn                                                 │
+│     32 from lightning_utilities.core.apply_func import apply_to_collection   │
+│     33 from lightning_utilities.core.overrides import is_overridden          │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/site-packages/torch/__init_ │
+│ _.py:505 in <module>                                                         │
+│                                                                              │
+│    502 │   # See Note [Global dependencies]                                  │
+│    503 │   if USE_GLOBAL_DEPS:                                               │
+│    504 │   │   _load_global_deps()                                           │
+│ ❱  505 │   from torch._C import *  # noqa: F403                              │
+│    506                                                                       │
+│    507                                                                       │
+│    508 _PrimType = _TypeVar("_PrimType")                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ImportError: libcudnn.so.9: cannot open shared object file: No such file or 
+directory

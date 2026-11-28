@@ -1,0 +1,170 @@
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 19, in <module>
+    prepared = latest(run, "rfd_inputs")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 74, in latest
+    pointer = load(Path(run) / (name + ".json"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/state.py", line 29, in load
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_fix/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/c4_200/rfd_inputs.json'

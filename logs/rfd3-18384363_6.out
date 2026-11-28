@@ -1,0 +1,1 @@
+rfd3 design inputs=/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/c4_production/job_inputs/job_00006.json out_dir=runs/c4_production/rfd_outputs/job_00006 ckpt_path=/home/ap4801/.foundry/checkpoints/rfd3_latest.ckpt seed=1006 diffusion_batch_size=1 n_batches=1 inference_sampler.kind=symmetry prevalidate_inputs=True skip_existing=True dump_trajectories=False

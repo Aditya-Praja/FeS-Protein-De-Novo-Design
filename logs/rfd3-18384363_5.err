@@ -1,0 +1,2 @@
+usage: run_rfd3_job.py [-h] --run-id RUN_ID [--index INDEX] [--execute]
+run_rfd3_job.py: error: Install the pinned Foundry Git revision from docs/execution.md

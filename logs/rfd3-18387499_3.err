@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/run_rfd3_job.py", line 11, in <module>
+    from fes_wire.rfd3 import REVISION
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/rfd3.py", line 3, in <module>
+    from .structures import (
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/src/fes_wire/structures.py", line 5, in <module>
+    from Bio.PDB import PDBParser, MMCIFParser, PDBIO, MMCIFIO
+ModuleNotFoundError: No module named 'Bio'
