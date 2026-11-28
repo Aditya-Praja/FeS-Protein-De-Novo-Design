@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "runs/c4_production/motif_validation/14beca967df4a4b1/validation.json": "757188ea5ea4cd512b03dcca15d77d9fe243eb85974211dce2e26b24d8a90cea",
+    "runs/c4_production/rfd_inputs/04b9a3e046bd9762/symmetric_motif.pdb": "8529b763369a4a9144b45cf592a07f9c15b2998cc577df58e768e298d7fc628e",
+    "runs/c4_production/rfd_outputs/job_00005/job_00005_c4_production_0_model_0.cif.gz": "04f73c291faeefd32f8c4e98de4625da9c4954d97cfdcfdd074ee5b36be9d873",
+    "runs/c4_production/rfd_outputs/job_00005/job_00005_c4_production_0_model_0.json": "185e065335750166671225bcd90c93502d726598ec646664430b18a78b7e3392"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "c4_production",
+    "order": 4,
+    "radius_A": 18.0,
+    "orientation_deg": [
+      0,
+      0,
+      0
+    ],
+    "length": 100,
+    "designs": 100,
+    "seed": 1000,
+    "rises_A": [
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "ae95e670c294ceeda35f1b65831c0f5f78592643e3eedaa85d4f4168239ddd60",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "0a2a2015101de16a51585f7ec5f338a827a93a3f0ce1359d93d6a2a2c4fbbf90",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "rfd3.py": "f5d1feabb697739a2e4906d1c75cb47de48fe99776830bdf6768cfd24ab01453",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "failed"
+}

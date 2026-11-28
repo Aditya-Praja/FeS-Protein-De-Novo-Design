@@ -1,6 +1,6 @@
 {
   "ctrl3_r25_f2": {
-    "input": "/Users/adityaprajapati/Documents/De Novo Design/Fe-S-De-Novo-Design/runs/ctrl3_r25_f2/rfd_inputs/fd28966278188e29/symmetric_motif.pdb",
+    "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/ctrl3_r25_f2/rfd_inputs/fd28966278188e29/symmetric_motif.pdb",
     "ligand": "FES",
     "unindex": "A38-50,A76-80",
     "length": 100,

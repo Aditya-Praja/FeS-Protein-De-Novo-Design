@@ -1,0 +1,26 @@
+{
+  "command": [
+    "rfd3",
+    "design",
+    "inputs=/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/ctrl4_r25_f0/job_inputs/job_00001.json",
+    "out_dir=runs/ctrl4_r25_f0/rfd_outputs/job_00001",
+    "ckpt_path=/home/ap4801/foundry_checkpoints/rfd3_latest.ckpt",
+    "seed=4301",
+    "diffusion_batch_size=1",
+    "n_batches=1",
+    "prevalidate_inputs=True",
+    "skip_existing=True",
+    "dump_trajectories=False",
+    "inference_sampler.kind=symmetry"
+  ],
+  "revision": "a13b299a05897b951ea28b65e977eebb984380bc",
+  "checkpoint_sha256": "9b3f85923e0d51e9453e15cdd2f8c666e7ce096a60577f57d11bbc54ae6d67c1",
+  "job": {
+    "index": 1,
+    "seed": 4301,
+    "inputs": "runs/ctrl4_r25_f0/rfd_inputs/9c7d23e96f8dc549/inputs.json",
+    "out_dir": "runs/ctrl4_r25_f0/rfd_outputs/job_00001"
+  },
+  "status": "complete",
+  "returncode": 0
+}
