@@ -23,14 +23,12 @@ CLEAN_INS_RMSD = 1.5
 
 
 def fixed_residues(spec):
-    """Residue numbers of chain A fixed by the specification (unindex ranges)."""
+    """Residue numbers of chain A fixed by the specification (from select_fixed_atoms keys)."""
     numbers = []
-    for part in spec["unindex"].split(","):
-        part = part.strip()
-        chain, rest = part[0], part[1:]
-        if chain != "A":
+    for key in spec["select_fixed_atoms"]:
+        if key[0] != "A" or not key[1:2].isdigit():
             continue
-        a, _, b = rest.partition("-")
+        a, _, b = key[1:].partition("-")
         numbers += list(range(int(a), int(b or a) + 1))
     return numbers
 

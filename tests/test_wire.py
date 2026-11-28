@@ -286,3 +286,14 @@ def test_flank_fragments_merge_and_specification():
     assert spec["select_fixed_atoms"]["A40"] == "N,CA"
     cfg["flank"] = 0
     assert rfd3.specification(cfg, dict(atom_selections=selections), "x.pdb")["t"]["unindex"] == "A40,A45,A48,A78"
+
+
+def test_indexed_contig_keeps_native_gaps():
+    from fes_wire import rfd3
+
+    selections = {"A40": "N,CA", "A45": "N,CA", "A48": "N,CA", "A78": "N,CA"}
+    assert rfd3._indexed_contig(selections, 2, 100) == "3-54,A38-50,25,A76-80,3-54"
+    assert rfd3._indexed_contig(selections, 0, 100) == "3-58,A40,4,A45,2,A48,29,A78,3-58"
+    cfg = dict(run_id="t", length=100, order=4, flank=2, indexed=True)
+    spec = rfd3.specification(cfg, dict(atom_selections=selections), "x.pdb")["t"]
+    assert spec["contig"] == "3-54,A38-50,25,A76-80,3-54" and "unindex" not in spec

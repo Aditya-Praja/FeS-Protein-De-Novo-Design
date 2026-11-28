@@ -14,6 +14,7 @@ DEFAULT = dict(
     orientation_deg=[0, 0, 0],
     length=100,
     flank=0,
+    indexed=False,
     designs=2,
     seed=42,
     rises_A=[20.0, 25.0, 30.0],

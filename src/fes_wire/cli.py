@@ -67,6 +67,7 @@ def prepare(cfg, run, force):
             "orientation_deg",
             "length",
             "flank",
+            "indexed",
             "designs",
             "seed",
         )

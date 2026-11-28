@@ -36,15 +36,44 @@ def _flank_fragments(selections, flank):
     return fragments
 
 
+def _indexed_contig(selections, flank, length):
+    """RFD3 contig that fixes the donor fragments at native spacing (native gaps between fragments).
+
+    Returns e.g. '3-54,A38-50,25,A76-80,3-54' for length 100: free lead/tail segments share the
+    residues left over after the fixed fragments and the native gaps.
+    """
+    fragments = _flank_fragments(selections, flank)
+    if len({c for c, _, _ in fragments}) != 1:
+        raise ValueError("Indexed contig supports a single source chain")
+    fragments = sorted(fragments, key=lambda f: f[1])
+    chain = fragments[0][0]
+    parts, fixed, gaps = [], 0, 0
+    for i, (_, a, b) in enumerate(fragments):
+        if i:
+            gap = a - fragments[i - 1][2] - 1
+            if gap < 1:
+                raise ValueError("Fragments must be separated by at least one residue")
+            parts.append(str(gap))
+            gaps += gap
+        parts.append(f"{chain}{a}-{b}" if b > a else f"{chain}{a}")
+        fixed += b - a + 1
+    free = length - fixed - gaps
+    if free < 6:
+        raise ValueError(f"length {length} leaves only {free} free residues for the motif contig")
+    edge = f"3-{free - 3}"
+    return ",".join([edge] + parts + [edge])
+
+
 def specification(cfg, validation, input_path):
     selections = validation["atom_selections"]
     flank = int(cfg.get("flank", 0))
+    indexed = bool(cfg.get("indexed", False))
     # Source labels refer to one ASU. Symmetric input includes all protein and FES copies.
-    if flank > 0:
-        # Fix contiguous fragments (donor +/- flank) so RFD3 keeps the native sequence spacing.
-        # Donors keep their side-chain atoms fixed; flanking residues fix the backbone only.
+    if flank > 0 or indexed:
+        # Fix contiguous fragments (donor +/- flank). Donors keep their side-chain atoms fixed;
+        # flanking residues fix the backbone only.
         fragments = _flank_fragments(selections, flank)
-        unindex = ",".join(f"{c}{a}-{b}" for c, a, b in fragments)
+        motif = ",".join(f"{c}{a}-{b}" if b > a else f"{c}{a}" for c, a, b in fragments)
         fixed = {}
         for chain, start, end in fragments:
             run_start = start
@@ -59,13 +88,18 @@ def specification(cfg, validation, input_path):
                 fixed[f"{chain}{run_start}-{end}" if end > run_start else f"{chain}{run_start}"] = "BKBN"
         fixed["FES"] = "ALL"
     else:
-        unindex = ",".join(selections)
+        motif = ",".join(selections)
         fixed = dict(selections, FES="ALL")
+    placement = (
+        dict(contig=_indexed_contig(selections, flank, cfg["length"]))  # fixed sequence positions
+        if indexed
+        else dict(unindex=motif)  # RFD3 chooses where the fragments go
+    )
     return {
         cfg["run_id"]: dict(
             input=Path(input_path).name,
             ligand="FES",
-            unindex=unindex,
+            **placement,
             length=cfg["length"],
             select_fixed_atoms=fixed,
             allow_ligand_on_existing_chain=True,

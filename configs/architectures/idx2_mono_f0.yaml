@@ -1,0 +1,12 @@
+run_id: idx2_mono_f0
+order: 1
+radius_A: 18.0
+orientation_deg: [0, 0, 0]
+length: 100
+flank: 0
+indexed: true
+designs: 5
+seed: 5100
+rises_A: [20, 25, 30]
+twists_deg: [0, 15, 30, 45]
+layers: 3
