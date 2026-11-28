@@ -1,0 +1,14 @@
+[
+  {
+    "source": "runs/c4_pilot/rfd_outputs/job_00000/job_00000_c4_pilot_0_model_0.cif",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_pilot/rfd_outputs/job_00000/job_00000_c4_pilot_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  }
+]
