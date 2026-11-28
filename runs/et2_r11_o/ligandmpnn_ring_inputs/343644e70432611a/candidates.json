@@ -1,0 +1,22 @@
+[
+  {
+    "design": "1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0",
+    "ring": "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/ring/assembly.pdb",
+    "source": "runs/et2_r11_o/rfd_outputs/job_00000/job_00000_et2_r11_o_0_model_0.cif.gz"
+  },
+  {
+    "design": "2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0",
+    "ring": "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/ring/assembly.pdb",
+    "source": "runs/et2_r11_o/rfd_outputs/job_00004/job_00004_et2_r11_o_0_model_0.cif.gz"
+  },
+  {
+    "design": "e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0",
+    "ring": "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/ring/assembly.pdb",
+    "source": "runs/et2_r11_o/rfd_outputs/job_00002/job_00002_et2_r11_o_0_model_0.cif.gz"
+  },
+  {
+    "design": "0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0",
+    "ring": "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/ring/assembly.pdb",
+    "source": "runs/et2_r11_o/rfd_outputs/job_00003/job_00003_et2_r11_o_0_model_0.cif.gz"
+  }
+]

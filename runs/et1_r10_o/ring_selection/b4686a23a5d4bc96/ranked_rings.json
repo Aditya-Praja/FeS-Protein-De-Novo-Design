@@ -1,0 +1,117 @@
+[
+  {
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "passed": true,
+    "reasons": [],
+    "score": 120.0,
+    "neighbour_contacts": [
+      201,
+      199,
+      200,
+      201
+    ],
+    "min_neighbour_contacts": 199,
+    "rfd3_clashes": 0,
+    "ring_network_components": 1,
+    "ring_network_connected": true,
+    "min_cluster_edge_A": 11.297015843209618,
+    "max_neighbour_cluster_edge_A": 17.66187225081752,
+    "ring_thickness_CA_A": 27.09000015258789,
+    "ring_diameter_CA_A": 59.46589240146953,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "motif_rmsd_A": 0.015316028768144205,
+    "structure": "runs/et1_r10_o/design_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0/662e157ec5982c23/structure.cif"
+  },
+  {
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "passed": true,
+    "reasons": [],
+    "score": 72.0,
+    "neighbour_contacts": [
+      53,
+      52,
+      53,
+      53
+    ],
+    "min_neighbour_contacts": 52,
+    "rfd3_clashes": 0,
+    "ring_network_components": 1,
+    "ring_network_connected": true,
+    "min_cluster_edge_A": 11.297015843209618,
+    "max_neighbour_cluster_edge_A": 17.66187225081752,
+    "ring_thickness_CA_A": 27.380000114440918,
+    "ring_diameter_CA_A": 68.66879180461294,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "motif_rmsd_A": 0.015316028768144205,
+    "structure": "runs/et1_r10_o/design_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0/cf7f22bda61a32c9/structure.cif"
+  },
+  {
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "passed": true,
+    "reasons": [],
+    "score": 71.0,
+    "neighbour_contacts": [
+      52,
+      51,
+      53,
+      53
+    ],
+    "min_neighbour_contacts": 51,
+    "rfd3_clashes": 0,
+    "ring_network_components": 1,
+    "ring_network_connected": true,
+    "min_cluster_edge_A": 11.297015843209618,
+    "max_neighbour_cluster_edge_A": 17.66187225081752,
+    "ring_thickness_CA_A": 29.31599998474121,
+    "ring_diameter_CA_A": 72.79692971412646,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "motif_rmsd_A": 0.015316028768144205,
+    "structure": "runs/et1_r10_o/design_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0/65ac48b168ad505d/structure.cif"
+  },
+  {
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "passed": true,
+    "reasons": [],
+    "score": 69.0,
+    "neighbour_contacts": [
+      49,
+      49,
+      49,
+      50
+    ],
+    "min_neighbour_contacts": 49,
+    "rfd3_clashes": 0,
+    "ring_network_components": 1,
+    "ring_network_connected": true,
+    "min_cluster_edge_A": 11.297015843209618,
+    "max_neighbour_cluster_edge_A": 17.66187225081752,
+    "ring_thickness_CA_A": 31.649999618530273,
+    "ring_diameter_CA_A": 64.06865577834469,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "motif_rmsd_A": 0.015316028768144205,
+    "structure": "runs/et1_r10_o/design_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0/cd6b3eb51b8ed5ac/structure.cif"
+  },
+  {
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "passed": true,
+    "reasons": [],
+    "score": 45.0,
+    "neighbour_contacts": [
+      25,
+      26,
+      28,
+      26
+    ],
+    "min_neighbour_contacts": 25,
+    "rfd3_clashes": 0,
+    "ring_network_components": 1,
+    "ring_network_connected": true,
+    "min_cluster_edge_A": 11.297015843209618,
+    "max_neighbour_cluster_edge_A": 17.66187225081752,
+    "ring_thickness_CA_A": 24.935999870300293,
+    "ring_diameter_CA_A": 72.47146952954054,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "motif_rmsd_A": 0.015316028768144205,
+    "structure": "runs/et1_r10_o/design_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0/6b857adb26510c02/structure.cif"
+  }
+]

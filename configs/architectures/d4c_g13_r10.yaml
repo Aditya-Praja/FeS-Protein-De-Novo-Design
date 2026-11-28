@@ -1,0 +1,14 @@
+run_id: d4c_g13_r10
+order: 4
+dihedral: true
+layer_gap_A: 13.0
+radius_A: 10.0
+orientation_deg: [210, 330, 270]
+length: 100
+flank: 2
+indexed: true
+designs: 5
+seed: 7200
+rises_A: [14]
+twists_deg: [0]
+layers: 2

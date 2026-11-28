@@ -307,3 +307,35 @@ def test_contig_positions_follow_sampled_contig():
 
     with pytest.raises(ValueError):
         rfd3.contig_positions("10P,/0,A1")
+
+
+def test_dihedral_frames_match_rfd3_convention():
+    import numpy as np
+    from fes_wire import symmetry
+
+    frames = symmetry.dihedral_frames(4)
+    assert len(frames) == 8
+    for r in frames:
+        assert np.allclose(r @ r.T, np.eye(3)) and np.isclose(np.linalg.det(r), 1.0)
+    assert np.allclose(frames[0], np.eye(3))
+    # the first flip is a 2-fold rotation about the xy-plane axis at 45 degrees: (r, 0, h) -> (0, r, -h)
+    assert np.allclose(frames[1] @ np.array([11.0, 0.0, 7.0]), [0.0, 11.0, -7.0])
+    try:  # compare with the installed RFD3 when available
+        from rfd3.inference.symmetry.frames import get_dihedral_frames
+    except ImportError:
+        return
+    for ours, (theirs, _) in zip(frames, get_dihedral_frames(4)):
+        assert np.allclose(ours, theirs)
+
+
+def test_ring_selection_ranks_passing_first():
+    from fes_wire import ring_selection
+
+    row = dict(interfaces=[dict(chains=["A", "B"], contacts=30), dict(chains=["B", "C"], contacts=40),
+                           dict(chains=["C", "D"], contacts=50), dict(chains=["D", "A"], contacts=60),
+                           dict(chains=["A", "C"], contacts=0), dict(chains=["B", "D"], contacts=0)])
+    assert ring_selection.neighbour_contacts(row, ["A", "B", "C", "D"]) == [30, 40, 50, 60]
+    rows = [dict(passed=False, score=99.0), dict(passed=True, score=10.0), dict(passed=True, score=50.0)]
+    assert [r["score"] for r in ring_selection.rank(rows)] == [50.0, 10.0, 99.0]
+    assert ring_selection.rfd3_clashes({"model_metadata": {"metrics": {
+        "n_clashing.interresidue_clashes_w_sidechain": 2, "n_clashing.interresidue_clashes_w_backbone": 1}}}) == 3

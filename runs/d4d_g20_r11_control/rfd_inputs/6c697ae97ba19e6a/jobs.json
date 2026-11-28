@@ -1,0 +1,32 @@
+[
+  {
+    "index": 0,
+    "seed": 7300,
+    "inputs": "runs/d4d_g20_r11_control/rfd_inputs/6c697ae97ba19e6a/inputs.json",
+    "out_dir": "runs/d4d_g20_r11_control/rfd_outputs/job_00000"
+  },
+  {
+    "index": 1,
+    "seed": 7301,
+    "inputs": "runs/d4d_g20_r11_control/rfd_inputs/6c697ae97ba19e6a/inputs.json",
+    "out_dir": "runs/d4d_g20_r11_control/rfd_outputs/job_00001"
+  },
+  {
+    "index": 2,
+    "seed": 7302,
+    "inputs": "runs/d4d_g20_r11_control/rfd_inputs/6c697ae97ba19e6a/inputs.json",
+    "out_dir": "runs/d4d_g20_r11_control/rfd_outputs/job_00002"
+  },
+  {
+    "index": 3,
+    "seed": 7303,
+    "inputs": "runs/d4d_g20_r11_control/rfd_inputs/6c697ae97ba19e6a/inputs.json",
+    "out_dir": "runs/d4d_g20_r11_control/rfd_outputs/job_00003"
+  },
+  {
+    "index": 4,
+    "seed": 7304,
+    "inputs": "runs/d4d_g20_r11_control/rfd_inputs/6c697ae97ba19e6a/inputs.json",
+    "out_dir": "runs/d4d_g20_r11_control/rfd_outputs/job_00004"
+  }
+]

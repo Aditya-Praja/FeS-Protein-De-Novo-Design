@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 from copy import deepcopy
 from Bio.PDB.PDBExceptions import PDBException
-from . import motif, symmetry, rfd3, evaluation, cofactor_network, ranking, ligandmpnn_inputs
+from . import motif, symmetry, rfd3, evaluation, cofactor_network, ranking, ligandmpnn_inputs, ring_selection
 from .config import DEFAULT, load_config
 from .state import stage, dump, load, latest, digest
 from .structures import read, write, empty
@@ -68,6 +68,8 @@ def prepare(cfg, run, force):
             "length",
             "flank",
             "indexed",
+            "dihedral",
+            "layer_gap_A",
             "designs",
             "seed",
         )
@@ -339,6 +341,68 @@ def mpnn(cfg, run, force):
     return out
 
 
+def select_rings(cfg, run, force):
+    """Rank single rings (no stacking) by interface, clashes and intra-ring Fe-S connectivity."""
+    processed, ringdir = latest(run, "processed"), latest(run, "ring_evaluation")
+    records = {r["design"]: r for r in load(processed / "designs.json")}
+    ringrows = load(ringdir / "rings.json")
+    with stage(
+        run,
+        "ring_selection",
+        [processed / "designs.json", ringdir / "rings.json"] + [r["structure"] for r in records.values()],
+        cfg,
+        force,
+    ) as (out, cached):
+        if not cached:
+            rows = ring_selection.rank(
+                [ring_selection.evaluate(r, records[r["design"]], cfg) for r in ringrows]
+            )
+            passing = [r for r in rows if r["passed"]]
+            dump(out / "ranked_rings.json", rows)
+            dump(out / "selected.json", passing[: cfg["top_k"]])
+            table(out / "ranked_rings.csv", rows)
+            (out / "summary.md").write_text(
+                f"# Ring selection\n\n{len(passing)} of {len(rows)} rings pass the ring-level criteria "
+                f"(neighbour contacts >= {cfg['ring_min_neighbour_contacts']}, RFD3 clashes <= "
+                f"{cfg['ring_max_rfd3_clashes']}, Fe-S network connected: {cfg['ring_require_network']}).\n\n"
+                "These are geometric proxies. Sequence design, folding, cluster binding and electron transfer are untested.\n"
+            )
+    return out
+
+
+def mpnn_rings(cfg, run, force):
+    """LigandMPNN inputs (ring and monomer contexts) for the selected single rings."""
+    selection, processed = latest(run, "ring_selection"), latest(run, "processed")
+    records = {r["design"]: r for r in load(processed / "designs.json")}
+    selected = load(selection / "selected.json")
+    with stage(
+        run,
+        "ligandmpnn_ring_inputs",
+        [selection / "selected.json", processed / "designs.json"]
+        + [records[s["design"]]["structure"] for s in selected],
+        cfg,
+        force,
+    ) as (out, cached):
+        if not cached:
+            exports = []
+            for row in selected:
+                record = records[row["design"]]
+                ring = read(record["structure"])
+                folder = out / row["design"]
+                write(ring, folder / "ring.cif")
+                ringmap = {c.id: dict(layer=0, subunit=c.id) for c in ring[0]}
+                ring_path = ligandmpnn_inputs.export(ring, ringmap, record["fixed"], folder / "ring")
+                monomer = empty()
+                chain = deepcopy(next(ring.get_chains()))
+                monomer[0].add(chain)
+                ligandmpnn_inputs.export(
+                    monomer, {chain.id: ringmap[chain.id]}, record["fixed"], folder / "monomer"
+                )
+                exports.append(dict(design=row["design"], ring=ring_path, source=record["source"]))
+            dump(out / "candidates.json", exports)
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -355,6 +419,8 @@ def main():
             "evaluate-stacks",
             "rank",
             "prepare-mpnn",
+            "select-rings",
+            "prepare-mpnn-rings",
             "post-rfd",
         ],
     )
@@ -389,7 +455,7 @@ def main():
     cfg = load_config(args.config)
     if args.run_id:
         manifest = load(Path("runs") / args.run_id / "manifest.json")
-        cfg = manifest["config"]
+        cfg = {**DEFAULT, **manifest["config"]}  # fields added after the run was prepared use defaults
     run = Path("runs") / cfg["run_id"]
     functions = {
         "validate-motif": validate,
@@ -400,6 +466,8 @@ def main():
         "evaluate-stacks": stacks,
         "rank": rank,
         "prepare-mpnn": mpnn,
+        "select-rings": select_rings,
+        "prepare-mpnn-rings": mpnn_rings,
     }
     actions = (
         [validate, prepare]

@@ -1,0 +1,14 @@
+run_id: d4b_g15_r11
+order: 4
+dihedral: true
+layer_gap_A: 15.0
+radius_A: 11.0
+orientation_deg: [30, 240, 90]
+length: 100
+flank: 2
+indexed: true
+designs: 5
+seed: 7100
+rises_A: [14]
+twists_deg: [0]
+layers: 2

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "thin3_f2_len60",
+    "atom_count": 1320,
+    "fes_atom_inventory": {
+      "FE1": 4,
+      "FE2": 4,
+      "S1": 4,
+      "S2": 4
+    }
+  }
+]

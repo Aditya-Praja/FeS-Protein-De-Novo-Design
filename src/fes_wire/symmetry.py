@@ -5,6 +5,23 @@ from .structures import read, empty, coords, protein, cofactors, transformed, CH
 from .geometry import z_rotation, contacts
 
 
+def dihedral_frames(order):
+    """Rotation frames of RFD3's Dn convention (rfd3.inference.symmetry.frames.get_dihedral_frames):
+    for each i, the cyclic rotation R_i and R_i @ flip_i, with the 2-fold axis in the xy-plane at
+    angle 360*i/order + 180/order degrees."""
+    frames = []
+    for i in range(order):
+        angle = 2 * np.pi * i / order
+        rot = np.array(
+            [[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]]
+        )
+        phi = angle + np.pi / order
+        axis = np.array([np.cos(phi), np.sin(phi), 0])
+        frames.append(rot)
+        frames.append(rot @ (-np.eye(3) + 2 * np.outer(axis, axis)))
+    return frames
+
+
 def prepare(cfg):
     context, motif = read(cfg["context"]), read(cfg["motif"])
     chains = [c for c in context[0] if protein(c)]
@@ -23,12 +40,17 @@ def prepare(cfg):
     chains[0].add(deepcopy(cofactors(motif)[0]))
     origin = coords(cofactors(motif)[0]).mean(0)
     orientation = Rotation.from_euler("xyz", cfg["orientation_deg"], degrees=True).as_matrix()
-    translation = np.array([cfg["radius_A"], 0.0, 0.0]) - orientation @ origin
+    # Dihedral (Dn): the first ring sits at +layer_gap/2 along the axis and its 2-fold mate at -layer_gap/2.
+    height = cfg.get("layer_gap_A", 16.0) / 2 if cfg.get("dihedral") else 0.0
+    translation = np.array([cfg["radius_A"], 0.0, height]) - orientation @ origin
     placed = transformed(context, orientation, translation)
     ring = empty()
     transforms = []
-    for i in range(cfg["order"]):
-        rotation = z_rotation(i * 360 / cfg["order"])
+    if cfg.get("dihedral"):
+        rotations = dihedral_frames(cfg["order"])
+    else:
+        rotations = [z_rotation(i * 360 / cfg["order"]) for i in range(cfg["order"])]
+    for i, rotation in enumerate(rotations):
         chain = deepcopy(next(placed.get_chains()))
         chain.id = CHAIN_IDS[i]
         for atom in chain.get_atoms():

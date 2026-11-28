@@ -1,0 +1,14 @@
+run_id: d4d_g20_r11_control
+order: 4
+dihedral: true
+layer_gap_A: 20.0
+radius_A: 11.0
+orientation_deg: [270, 45, 0]
+length: 100
+flank: 2
+indexed: true
+designs: 5
+seed: 7300
+rises_A: [14]
+twists_deg: [0]
+layers: 2

@@ -1,0 +1,13 @@
+run_id: thin4_f2_len80
+order: 4
+radius_A: 11.0
+orientation_deg: [270, 45, 0]
+length: 80
+flank: 2
+indexed: true
+designs: 5
+seed: 8300
+# thin-ring test: success = ring thickness (CA extent along the axis) near the rise needed for a <=14 A Fe-S edge
+rises_A: [12, 14, 16, 18, 20]
+twists_deg: [0, 15, 30, 45]
+layers: 3

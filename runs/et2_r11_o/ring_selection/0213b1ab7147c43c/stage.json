@@ -1,0 +1,89 @@
+{
+  "inputs": {
+    "runs/et2_r11_o/design_cache/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/46497bcf4b5c351d/structure.cif": "cac89a07b17ad7ba0b140172fa6aa0780bd1c5905f8e750ead50a3bf124719c3",
+    "runs/et2_r11_o/design_cache/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/731e0897a5e80d2b/structure.cif": "046073ae20164d33b0255b8416e9026dc7020bead334a316e85e3ec220e190d1",
+    "runs/et2_r11_o/design_cache/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/4c4f8b6d0593dee4/structure.cif": "6e1856fbf6153369b64eba563b0b231fa787393233ab78a203942db39c2b54e2",
+    "runs/et2_r11_o/design_cache/599c3b3685c1_job_00001_job_00001_et2_r11_o_0_model_0/a3d0022594152e94/structure.cif": "d9423c60d515b4590e2c66dbfd312f6e58d93b65a4bcef956dd211c461ae18b5",
+    "runs/et2_r11_o/design_cache/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/2291357fb910ee97/structure.cif": "f5b197216ff48bf925c78ae3e4a688f3a98e8a39a9ff90035ace6818f2d419bd",
+    "runs/et2_r11_o/processed/3c430fc9a030595c/designs.json": "de5052525cb9577f51e07d400e91e1c16b2c9ffc61b21a615b47db4b2b28f866",
+    "runs/et2_r11_o/ring_evaluation/477bef2948f5c5e0/rings.json": "96c1cbba25e4e610d606fd995f9b51adba534f4bc8a353f7bd4b59cff8eb7b46"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "et2_r11_o",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      270,
+      45,
+      0
+    ],
+    "length": 100,
+    "flank": 2,
+    "indexed": true,
+    "designs": 5,
+    "seed": 6100,
+    "rises_A": [
+      14,
+      16,
+      18,
+      20,
+      25,
+      30
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "ring_min_neighbour_contacts": 20,
+    "ring_max_rfd3_clashes": 4,
+    "ring_require_network": true,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "config.py": "3ec5db2a36b4af0ee1b366cd5d95ee5437e24b24d33dbba217d11445439ad18d",
+    "rfd3.py": "efb2e78bc71b5b5609259ff58bddd62fb9e506bed9669b30b43e7c2d1216464a",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "ring_selection.py": "1a19cf247886e4c8763c02ebfbe37be720f73192914d4d691daea5a72dc70391",
+    "cli.py": "c6ce131c761bf52da525acf2c2360a167fc165ccce800456fbb9c7b64bfcebe7",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/et2_r11_o/ring_selection/0213b1ab7147c43c/summary.md": "0a46ad612fbb0336724758130629cc18e687eb1f96cfbf332ac1209b2f70b21d",
+    "runs/et2_r11_o/ring_selection/0213b1ab7147c43c/ranked_rings.json": "0008ad4df1bcaa968aa8feb8e813a7578c41da5e0b82522c86aab22be154dd4a",
+    "runs/et2_r11_o/ring_selection/0213b1ab7147c43c/selected.json": "1dd2064059baa911539d7c73f654f6e9da2e284ea47a2ced4198726386fbae39",
+    "runs/et2_r11_o/ring_selection/0213b1ab7147c43c/ranked_rings.csv": "fc4979d12b3eea065e8370a5768e690db948745ac9b4aecc3ed9d42a2e65b539"
+  }
+}

@@ -15,6 +15,8 @@ DEFAULT = dict(
     length=100,
     flank=0,
     indexed=False,
+    dihedral=False,
+    layer_gap_A=16.0,
     designs=2,
     seed=42,
     rises_A=[20.0, 25.0, 30.0],
@@ -29,6 +31,9 @@ DEFAULT = dict(
     min_ring_contacts=1,
     require_network_path=False,
     top_k=5,
+    ring_min_neighbour_contacts=20,
+    ring_max_rfd3_clashes=4,
+    ring_require_network=True,
     weights={"axial_contacts": 1.0, "motif_rmsd_A": -10.0},
 )
 
@@ -54,6 +59,7 @@ def load_config(path):
             raise ValueError(f"{key} must be an integer in [{low}, {high}]")
     for key in (
         "radius_A",
+        "layer_gap_A",
         "clash_A",
         "contact_A",
         "network_edge_A",
@@ -62,7 +68,7 @@ def load_config(path):
     ):
         if not np.isfinite(cfg[key]) or cfg[key] <= 0:
             raise ValueError(f"{key} must be finite and positive")
-    for key in ("min_axial_contacts", "min_ring_contacts"):
+    for key in ("min_axial_contacts", "min_ring_contacts", "ring_min_neighbour_contacts", "ring_max_rfd3_clashes"):
         if type(cfg[key]) is not int or cfg[key] < 0:
             raise ValueError(f"{key} must be a nonnegative integer")
     for key in ("rises_A", "twists_deg", "orientation_deg"):

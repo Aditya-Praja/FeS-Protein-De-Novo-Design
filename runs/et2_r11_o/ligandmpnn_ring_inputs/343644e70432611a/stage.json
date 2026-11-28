@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "runs/et2_r11_o/design_cache/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/46497bcf4b5c351d/structure.cif": "cac89a07b17ad7ba0b140172fa6aa0780bd1c5905f8e750ead50a3bf124719c3",
+    "runs/et2_r11_o/design_cache/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/731e0897a5e80d2b/structure.cif": "046073ae20164d33b0255b8416e9026dc7020bead334a316e85e3ec220e190d1",
+    "runs/et2_r11_o/design_cache/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/4c4f8b6d0593dee4/structure.cif": "6e1856fbf6153369b64eba563b0b231fa787393233ab78a203942db39c2b54e2",
+    "runs/et2_r11_o/design_cache/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/2291357fb910ee97/structure.cif": "f5b197216ff48bf925c78ae3e4a688f3a98e8a39a9ff90035ace6818f2d419bd",
+    "runs/et2_r11_o/processed/3c430fc9a030595c/designs.json": "de5052525cb9577f51e07d400e91e1c16b2c9ffc61b21a615b47db4b2b28f866",
+    "runs/et2_r11_o/ring_selection/0213b1ab7147c43c/selected.json": "1dd2064059baa911539d7c73f654f6e9da2e284ea47a2ced4198726386fbae39"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "et2_r11_o",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      270,
+      45,
+      0
+    ],
+    "length": 100,
+    "flank": 2,
+    "indexed": true,
+    "designs": 5,
+    "seed": 6100,
+    "rises_A": [
+      14,
+      16,
+      18,
+      20,
+      25,
+      30
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "ring_min_neighbour_contacts": 20,
+    "ring_max_rfd3_clashes": 4,
+    "ring_require_network": true,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "config.py": "3ec5db2a36b4af0ee1b366cd5d95ee5437e24b24d33dbba217d11445439ad18d",
+    "rfd3.py": "efb2e78bc71b5b5609259ff58bddd62fb9e506bed9669b30b43e7c2d1216464a",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "ring_selection.py": "1a19cf247886e4c8763c02ebfbe37be720f73192914d4d691daea5a72dc70391",
+    "cli.py": "c6ce131c761bf52da525acf2c2360a167fc165ccce800456fbb9c7b64bfcebe7",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/candidates.json": "49071dc78ec587088c0bbb38ed105d4ebbf8b1a851027d4ca0a2bd00e98cbb32",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/ring.cif": "f1b499106b84b0dd74e9c4196e172493092273fd91aaea026bff6c757029bc1f",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/ring.cif": "d19274c55a8b2aa5a6ab088f78a7a2d4476cc14968f0edfaff39e2b7cabc392f",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/ring.cif": "56da4323141f6955b1de6c2f197bcdb4fa288bd6058af9617f7f06d4365766ee",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/ring.cif": "3becbfeb656804d5ed5202251ffe1e9a3d5d2077a76abd8b6c9201f75f19f2a9",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/monomer/assembly.pdb": "5e238383844311e91ebebd316696cc19c7bd7ea3556c061d0a300066abf23c80",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/monomer/constraints.json": "a695a3a733893433856743734682266c1f7c728154323bea4a83f1bd0b6f9fa8",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/monomer/command.txt": "dd7891b50a1feae950ce172675d5024278f7c0a5989dca9ee3e6d67452a44018",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/ring/assembly.pdb": "2aae023242678e1e48bfd411acda7e84f5a38bfa907e86b15da1be493d50876f",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/ring/constraints.json": "62a3a782ed07a9e3598d61101daadb8187db73aba29b3ae3a340a036f8072423",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/2e37d83dfec0_job_00004_job_00004_et2_r11_o_0_model_0/ring/command.txt": "cfecd34a8380df4e3a10bc89da522a2b5792c26750662f85abad1fe88cd2f885",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/monomer/assembly.pdb": "4668358231494a44aac22b2f19a0f74f6bcd3c33ccb945d4c350b955a85439e1",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/monomer/constraints.json": "35b92b2edb29b990e08b02d71ba8caaccec9a743d2b4a354cc0590b800b16bff",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/monomer/command.txt": "7e7da9cd12253113f2721f509cc4f09d9b16663aacd846f320780af74ca9130d",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/ring/assembly.pdb": "648678be943248e53df0763a665fe6f671724904bfbc7a1fe216583ffda81aea",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/ring/constraints.json": "1769a1573a568a5749095f09c8eb63340fd1b092cf1eb8a51deefec0f4524eca",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/0a6e5455b6be_job_00003_job_00003_et2_r11_o_0_model_0/ring/command.txt": "198a6390d9dab94fcba1817351ccd1cc1203827bc5b1a479310a932605491083",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/monomer/assembly.pdb": "d39fc44838cc058634fd1c5efe31b0d16413eace2f0290826ab38f40e3879c02",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/monomer/constraints.json": "e1cc2923c81a7ce6f4746b6c73ae6a2e15bfdd56c5c00dc1c2032f133d638e6c",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/monomer/command.txt": "7dfe17622c450fb5d1161819f2241e56d18aba14f98f8af8fe9a6d8e16185e75",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/ring/assembly.pdb": "b89d8b6b98cefa5b128509e1111e9d5e0f54e7228c9925c088ad0bfd7af04e06",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/ring/constraints.json": "1dc98f0528520f9d3696e119a3953415789ad9d4bf1604be733bf309837732a2",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/e2f06884e553_job_00002_job_00002_et2_r11_o_0_model_0/ring/command.txt": "7bb33e0ef8e1c9fe05f7e0042195752c6d80d3cd963e42bb2ed71867bc5c29e0",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/monomer/assembly.pdb": "c4a09d67a6ed4cd592dc483e442e2755bf7b9d83326fcb797ab591056f56f14d",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/monomer/constraints.json": "85f26c802f4d17bdf3cbfdbcccce94fc0dda7ae4c71f3e1195c0a947ed9e9047",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/monomer/command.txt": "b572414d26d6a3c5e9d64191f3f80a4744383eda4f5b6b93fc7b8ddd89603fb2",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/ring/assembly.pdb": "8fb7683fa47c6d79d05aee482186c68642ae6857bae43f263be80ee1cd5931e8",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/ring/constraints.json": "60d07805c11a2cde4738daf70f513983646c899e7ec9c800be57557e4b5391c2",
+    "runs/et2_r11_o/ligandmpnn_ring_inputs/343644e70432611a/1250b1484683_job_00000_job_00000_et2_r11_o_0_model_0/ring/command.txt": "ba4a7858b1d42d30f93029b63ecaea9a9ae216e0ae7ce1ff35597216dd615a88"
+  }
+}

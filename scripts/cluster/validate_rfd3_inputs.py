@@ -16,6 +16,8 @@ for name, settings in load(prepared / "inputs.json").items():
     settings["input"] = str((prepared / settings["input"]).resolve())
     array = DesignInputSpecification(**settings).build()
     order = int(settings["symmetry"]["id"][1:]) if "symmetry" in settings else 1
+    if "symmetry" in settings and settings["symmetry"]["id"].upper().startswith("D"):
+        order *= 2  # Dn has 2n subunits
     fes = array[array.res_name == "FES"]
     inventory = dict(zip(*np.unique(fes.atom_name, return_counts=True)))
     if inventory != {"FE1": order, "FE2": order, "S1": order, "S2": order}:

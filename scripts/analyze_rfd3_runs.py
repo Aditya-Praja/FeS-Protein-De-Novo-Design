@@ -73,11 +73,13 @@ def structure_checks(cif_gz, motif_pdb, fixed, tol=2.0):
     pairs = [(n, n + 1) for n in sorted(mapped) if n + 1 in mapped]
     ok = sum(1 for a, b in pairs if mapped[a][0] == mapped[b][0] and abs(mapped[a][1] - mapped[b][1]) == 1)
     rmsd = kabsch_rmsd(np.array([a for a, _ in pairs_xyz]), np.array([b for _, b in pairs_xyz])) if len(pairs_xyz) >= 3 else None
+    thickness = float(np.ptp(xyz[:, 2]))  # CA extent along the ring axis (stacking needs rise >= this)
     return (
         breaks / max(n_chains, 1),
         (ok / len(pairs) if pairs else None),
         len(mapped) / max(len(wanted), 1),
         rmsd,
+        thickness,
     )
 
 
@@ -92,7 +94,7 @@ def main(runs):
         for f in sorted(glob.glob(f"runs/{run}/rfd_outputs/job_*/*_model_*.json")):
             m = json.load(open(f))["metrics"]
             cif = f[:-5] + ".cif.gz"
-            breaks, contiguity, mapped, motif_rmsd = structure_checks(cif, prepared / "symmetric_motif.pdb", fixed)
+            breaks, contiguity, mapped, motif_rmsd, thickness = structure_checks(cif, prepared / "symmetric_motif.pdb", fixed)
             conj = m.get("n_conjoined_residues")
             ins = m.get("insertion_rmsd")
             parts = [m.get("n_clashing.interresidue_clashes_w_sidechain"), m.get("n_clashing.interresidue_clashes_w_backbone")]
@@ -124,6 +126,7 @@ def main(runs):
                     contiguity=blank(contiguity),
                     mapped=blank(mapped),
                     motif_rmsd_A=blank(motif_rmsd),
+                    thickness_A=blank(thickness, 1),
                     usable=int(usable),
                     clean=int(usable and clashes == 0),
                 )
@@ -140,8 +143,8 @@ def main(runs):
         return f"{st.median(values):g}" if values else "n/a"
 
     lines = [
-        "| run | symmetry | radius (Å) | length | flank | placement | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | motif RMSD (Å) | usable | clean |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| run | symmetry | radius (Å) | length | flank | placement | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | motif RMSD (Å) | thickness (Å) | usable | clean |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for run in runs:
         rs = [r for r in rows if r["run"] == run]
@@ -152,7 +155,7 @@ def main(runs):
         radius = "–" if r0["order"] == 1 else f"{r0['radius_A']:g}"
         lines.append(
             f"| `{run}` | {sym} | {radius} | {r0['length']} | {r0['flank']} | {'contig' if r0['indexed'] else 'unindex'} | {len(rs)} | {med(rs,'conjoined')} | "
-            f"{med(rs,'breaks_per_chain')} | {med(rs,'insertion_rmsd_A')} | {med(rs,'clashes')} | {med(rs,'contiguity')} | {med(rs,'motif_rmsd_A')} | "
+            f"{med(rs,'breaks_per_chain')} | {med(rs,'insertion_rmsd_A')} | {med(rs,'clashes')} | {med(rs,'contiguity')} | {med(rs,'motif_rmsd_A')} | {med(rs,'thickness_A')} | "
             f"{sum(r['usable'] for r in rs)}/{len(rs)} | {sum(r['clean'] for r in rs)}/{len(rs)} |"
         )
     (out / "rfd3_run_summary.md").write_text("\n".join(lines) + "\n")

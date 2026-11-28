@@ -1,0 +1,26 @@
+{
+  "d4d_g20_r11_control": {
+    "input": "symmetric_motif.pdb",
+    "ligand": "FES",
+    "contig": "3-54,A38-50,25,A76-80,3-54",
+    "length": 100,
+    "select_fixed_atoms": {
+      "A38-39": "BKBN",
+      "A40": "N,CA,C,O,CB,SG",
+      "A41-44": "BKBN",
+      "A45": "N,CA,C,O,CB,SG",
+      "A46-47": "BKBN",
+      "A48": "N,CA,C,O,CB,SG",
+      "A49-50": "BKBN",
+      "A76-77": "BKBN",
+      "A78": "N,CA,C,O,CB,SG",
+      "A79-80": "BKBN",
+      "FES": "ALL"
+    },
+    "allow_ligand_on_existing_chain": true,
+    "symmetry": {
+      "id": "D4",
+      "is_symmetric_motif": true
+    }
+  }
+}
