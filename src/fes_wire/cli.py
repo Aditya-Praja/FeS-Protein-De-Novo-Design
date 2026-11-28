@@ -8,7 +8,7 @@ from pathlib import Path
 from copy import deepcopy
 from Bio.PDB.PDBExceptions import PDBException
 from . import motif, symmetry, rfd3, evaluation, cofactor_network, ranking, ligandmpnn_inputs
-from .config import load_config
+from .config import DEFAULT, load_config
 from .state import stage, dump, load, latest, digest
 from .structures import read, write, empty
 from .geometry import unique_twists
@@ -66,10 +66,11 @@ def prepare(cfg, run, force):
             "radius_A",
             "orientation_deg",
             "length",
+            "flank",
             "designs",
             "seed",
         )
-        if any(old[k] != cfg[k] for k in generation_keys):
+        if any(old.get(k, DEFAULT[k]) != cfg[k] for k in generation_keys):
             raise ValueError("Generation configuration changed after inference. Use a new run_id")
     with stage(
         run, "rfd_inputs", [validated, cfg["context"], cfg["motif"], cfg["source"]], cfg, force

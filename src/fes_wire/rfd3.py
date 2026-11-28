@@ -17,16 +17,57 @@ REVISION = "a13b299a05897b951ea28b65e977eebb984380bc"
 LIGANDMPNN_REVISION = "26ec57ac976ade5379920dbd43c7f97a91cf82de"
 
 
+def _flank_fragments(selections, flank):
+    """Expand each donor residue by +/- flank and merge into contiguous (chain, start, end) ranges."""
+    spans = {}
+    for label in selections:
+        chain, number = label[0], int(label[1:])
+        spans.setdefault(chain, []).append((number - flank, number + flank))
+    fragments = []
+    for chain, ranges in spans.items():
+        start, end = sorted(ranges)[0]
+        for a, b in sorted(ranges)[1:]:
+            if a <= end + 1:
+                end = max(end, b)
+            else:
+                fragments.append((chain, start, end))
+                start, end = a, b
+        fragments.append((chain, start, end))
+    return fragments
+
+
 def specification(cfg, validation, input_path):
     selections = validation["atom_selections"]
+    flank = int(cfg.get("flank", 0))
     # Source labels refer to one ASU. Symmetric input includes all protein and FES copies.
+    if flank > 0:
+        # Fix contiguous fragments (donor +/- flank) so RFD3 keeps the native sequence spacing.
+        # Donors keep their side-chain atoms fixed; flanking residues fix the backbone only.
+        fragments = _flank_fragments(selections, flank)
+        unindex = ",".join(f"{c}{a}-{b}" for c, a, b in fragments)
+        fixed = {}
+        for chain, start, end in fragments:
+            run_start = start
+            for number in range(start, end + 1):
+                label = f"{chain}{number}"
+                if label in selections:
+                    if run_start < number:
+                        fixed[f"{chain}{run_start}-{number - 1}" if number - 1 > run_start else f"{chain}{run_start}"] = "BKBN"
+                    fixed[label] = selections[label]
+                    run_start = number + 1
+            if run_start <= end:
+                fixed[f"{chain}{run_start}-{end}" if end > run_start else f"{chain}{run_start}"] = "BKBN"
+        fixed["FES"] = "ALL"
+    else:
+        unindex = ",".join(selections)
+        fixed = dict(selections, FES="ALL")
     return {
         cfg["run_id"]: dict(
             input=Path(input_path).name,
             ligand="FES",
-            unindex=",".join(selections),
+            unindex=unindex,
             length=cfg["length"],
-            select_fixed_atoms=dict(selections, FES="ALL"),
+            select_fixed_atoms=fixed,
             allow_ligand_on_existing_chain=True,
             symmetry=dict(id=f"C{cfg['order']}", is_symmetric_motif=True),
         )

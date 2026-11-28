@@ -13,6 +13,7 @@ DEFAULT = dict(
     radius_A=18.0,
     orientation_deg=[0, 0, 0],
     length=100,
+    flank=0,
     designs=2,
     seed=42,
     rises_A=[20.0, 25.0, 30.0],

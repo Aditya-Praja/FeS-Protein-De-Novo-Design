@@ -272,3 +272,17 @@ def test_legacy_length_parser_rejects_partial_nonnumeric():
     spec.loader.exec_module(module)
     with pytest.raises(argparse.ArgumentTypeError):
         module.parse_length_range("20-bad")
+
+
+def test_flank_fragments_merge_and_specification():
+    from fes_wire import rfd3
+
+    selections = {"A40": "N,CA", "A45": "N,CA", "A48": "N,CA", "A78": "N,CA"}
+    assert rfd3._flank_fragments(selections, 2) == [("A", 38, 50), ("A", 76, 80)]
+    cfg = dict(run_id="t", length=100, order=4, flank=2)
+    spec = rfd3.specification(cfg, dict(atom_selections=selections), "x.pdb")["t"]
+    assert spec["unindex"] == "A38-50,A76-80"
+    assert spec["select_fixed_atoms"]["A41-44"] == "BKBN"
+    assert spec["select_fixed_atoms"]["A40"] == "N,CA"
+    cfg["flank"] = 0
+    assert rfd3.specification(cfg, dict(atom_selections=selections), "x.pdb")["t"]["unindex"] == "A40,A45,A48,A78"
