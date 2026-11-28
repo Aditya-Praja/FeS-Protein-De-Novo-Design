@@ -1,0 +1,13 @@
+run_id: et1_r10_o
+order: 4
+radius_A: 10.0
+orientation_deg: [270, 45, 0]
+length: 100
+flank: 2
+indexed: true
+designs: 5
+seed: 6000
+# fine rise grid down to 14 A so the Fe-S network (edge cutoff 14 A) can be tested across layers
+rises_A: [14, 16, 18, 20, 25, 30]
+twists_deg: [0, 15, 30, 45]
+layers: 3

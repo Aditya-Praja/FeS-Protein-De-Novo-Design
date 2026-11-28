@@ -58,6 +58,16 @@ def main(runs):
         for r in passing[:5]:
             print(f"   score {float(r['score']):6.1f}  {r['design'][-26:]}  rise {r['rise_A']} twist {r['twist_deg']}  axial contacts {r['axial_contacts']}  Fe-network spans layers {r['network_spans_layers']}")
         spans = sum(1 for r in passing if r["network_spans_layers"] == "True")
+        by_rise = collections.defaultdict(lambda: [0, 0, 0])  # rise -> [assemblies, pass, network spans]
+        for row in rows:
+            cell = by_rise[float(row["rise_A"])]
+            cell[0] += 1
+            cell[1] += row["passed"] == "True"
+            cell[2] += row["network_spans_layers"] == "True"
+        print("by rise (Å): assemblies / pass / Fe-S network spans layers:")
+        for rise, (n, ok, sp) in sorted(by_rise.items()):
+            print(f"   rise {rise:5.1f}: {n:3d} / {ok:3d} / {sp:3d}")
+        print("fewest network components (1 = all clusters connected):", min(int(r["network_components"]) for r in rows))
         print(f"passing assemblies whose Fe–S network spans the layers: {spans}/{len(passing)}")
 
 

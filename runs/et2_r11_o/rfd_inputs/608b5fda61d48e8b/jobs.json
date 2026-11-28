@@ -1,0 +1,32 @@
+[
+  {
+    "index": 0,
+    "seed": 6100,
+    "inputs": "runs/et2_r11_o/rfd_inputs/608b5fda61d48e8b/inputs.json",
+    "out_dir": "runs/et2_r11_o/rfd_outputs/job_00000"
+  },
+  {
+    "index": 1,
+    "seed": 6101,
+    "inputs": "runs/et2_r11_o/rfd_inputs/608b5fda61d48e8b/inputs.json",
+    "out_dir": "runs/et2_r11_o/rfd_outputs/job_00001"
+  },
+  {
+    "index": 2,
+    "seed": 6102,
+    "inputs": "runs/et2_r11_o/rfd_inputs/608b5fda61d48e8b/inputs.json",
+    "out_dir": "runs/et2_r11_o/rfd_outputs/job_00002"
+  },
+  {
+    "index": 3,
+    "seed": 6103,
+    "inputs": "runs/et2_r11_o/rfd_inputs/608b5fda61d48e8b/inputs.json",
+    "out_dir": "runs/et2_r11_o/rfd_outputs/job_00003"
+  },
+  {
+    "index": 4,
+    "seed": 6104,
+    "inputs": "runs/et2_r11_o/rfd_inputs/608b5fda61d48e8b/inputs.json",
+    "out_dir": "runs/et2_r11_o/rfd_outputs/job_00004"
+  }
+]
