@@ -12,25 +12,27 @@ Files written: `docs/analysis/rfd3_run_summary.md` (table below) and `docs/analy
 
 ## Summary table
 
-| run | symmetry | radius (Å) | length | flank | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | usable | clean |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `c4_pilot` | C4 | 18 | 100 | 0 | 1 | 16 | 7 | 5.48 | 8 | n/a | 0/1 | 0/1 |
-| `c4_production` | C4 | 18 | 100 | 0 | 10 | 16 | 7 | 3.755 | 4 | n/a | 0/10 | 0/10 |
-| `c4_flank2_test` | C4 | 18 | 100 | 2 | 10 | 57 | 21 | 4.195 | 96 | 0.345 | 0/10 | 0/10 |
-| `ctrl1_mono_f2` | monomer | – | 100 | 2 | 5 | 0 | 0 | 0.3 | 2 | 0.94 | 4/5 | 0/5 |
-| `ctrl2_mono_f0` | monomer | – | 100 | 0 | 5 | 0 | 0 | 0.66 | 0 | n/a | 5/5 | 4/5 |
-| `ctrl3_r25_f2` | C4 | 25 | 100 | 2 | 5 | 64 | 20 | 7.01 | 96 | 0.31 | 0/5 | 0/5 |
-| `ctrl4_r25_f0` | C4 | 25 | 100 | 0 | 5 | 16 | 6 | 4.7 | 0 | n/a | 0/5 | 0/5 |
-| `ctrl5_len150_f2` | C4 | 18 | 150 | 2 | 5 | 61 | 23 | 4.79 | 112 | 0.25 | 0/5 | 0/5 |
+| run | symmetry | radius (Å) | length | flank | placement | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | motif RMSD (Å) | usable | clean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `c4_pilot` | C4 | 18 | 100 | 0 | unindex | 1 | 16 | 7 | 5.48 | 8 | n/a | 0 | 0/1 | 0/1 |
+| `c4_production` | C4 | 18 | 100 | 0 | unindex | 10 | 16 | 7 | 3.755 | 4 | n/a | 0.01 | 0/10 | 0/10 |
+| `c4_flank2_test` | C4 | 18 | 100 | 2 | unindex | 10 | 57 | 21 | 4.195 | 96 | 0.345 | 0.03 | 0/10 | 0/10 |
+| `ctrl1_mono_f2` | monomer | – | 100 | 2 | unindex | 5 | 0 | 0 | 0.3 | 2 | 0.94 | 0.01 | 4/5 | 0/5 |
+| `ctrl2_mono_f0` | monomer | – | 100 | 0 | unindex | 5 | 0 | 0 | 0.66 | 0 | n/a | 0.01 | 5/5 | 4/5 |
+| `ctrl3_r25_f2` | C4 | 25 | 100 | 2 | unindex | 5 | 64 | 20 | 7.01 | 96 | 0.31 | 0.04 | 0/5 | 0/5 |
+| `ctrl4_r25_f0` | C4 | 25 | 100 | 0 | unindex | 5 | 16 | 6 | 4.7 | 0 | n/a | 0.01 | 0/5 | 0/5 |
+| `ctrl5_len150_f2` | C4 | 18 | 150 | 2 | unindex | 5 | 61 | 23 | 4.79 | 112 | 0.25 | 0.03 | 0/5 | 0/5 |
 
 Column definitions:
 
-- **conjoined**: RFD3 `n_conjoined_residues`. Number of fixed (unindexed) motif residues whose atoms matched more than one generated residue. Median over designs.
+- **placement**: `unindex` (RFD3 chooses where the fixed fragments go) or `contig` (fragments fixed at set chain positions with native gaps).
+- **conjoined**: RFD3 `n_conjoined_residues`. Number of fixed motif residues whose atoms matched more than one generated residue. Median over designs. RFD3 only reports it for `unindex` runs, so it is blank for `contig` runs.
 - **peptide breaks / chain**: peptide bonds with C(i)-N(i+1) > 1.8 Å, measured directly on the output structure (median).
-- **insertion RMSD**: RFD3 `insertion_rmsd`; how far the generated backbone sits from the fixed motif.
+- **insertion RMSD**: RFD3 `insertion_rmsd`; how far the generated backbone sits from the fixed motif. Blank for `contig` runs.
 - **clashes**: RFD3 inter-residue side-chain plus backbone clashes (median).
 - **contiguity**: for flank runs, the fraction of native neighbouring fixed residues (i, i+1) that sit at consecutive chain positions in the output (1.0 = fragment threaded intact). Not defined for flank 0.
-- **usable**: conjoined = 0 and insertion RMSD < 1.5 Å. **clean**: usable and zero clashes.
+- **motif RMSD**: CA RMSD of the fixed residues after rigid superposition onto the output. It is near 0 for every run because the fixed atoms are written back unchanged, so it confirms the motif is intact but does not discriminate between runs.
+- **usable**: every fixed residue is found in the output, at most 1 peptide break per chain, and (where RFD3 reports them) 0 conjoined residues, insertion RMSD < 1.5 Å and contiguity >= 0.9. **clean**: usable and zero clashes.
 
 Sample sizes are small (5 or 10 designs per run, 1 for `c4_pilot`), so read the counts as directional.
 
