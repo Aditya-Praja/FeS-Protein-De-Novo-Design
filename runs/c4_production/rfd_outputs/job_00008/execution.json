@@ -4,7 +4,7 @@
     "design",
     "inputs=/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/c4_production/job_inputs/job_00008.json",
     "out_dir=runs/c4_production/rfd_outputs/job_00008",
-    "ckpt_path=/home/ap4801/.foundry/checkpoints/rfd3_latest.ckpt",
+    "ckpt_path=/home/ap4801/foundry_checkpoints/rfd3_latest.ckpt",
     "seed=1008",
     "diffusion_batch_size=1",
     "n_batches=1",
@@ -21,6 +21,6 @@
     "inputs": "runs/c4_production/rfd_inputs/04b9a3e046bd9762/inputs.json",
     "out_dir": "runs/c4_production/rfd_outputs/job_00008"
   },
-  "status": "failed",
-  "returncode": 1
+  "status": "complete",
+  "returncode": 0
 }

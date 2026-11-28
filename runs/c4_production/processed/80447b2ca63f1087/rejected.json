@@ -1,0 +1,62 @@
+[
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00000/job_00000_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00001/job_00001_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00002/job_00002_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00003/job_00003_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00004/job_00004_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00005/job_00005_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00006/job_00006_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00007/job_00007_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00008/job_00008_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  },
+  {
+    "source": "runs/c4_production/rfd_outputs/job_00009/job_00009_c4_production_0_model_0.cif.gz",
+    "reasons": [
+      "Ambiguous conjoined motif residues"
+    ]
+  }
+]

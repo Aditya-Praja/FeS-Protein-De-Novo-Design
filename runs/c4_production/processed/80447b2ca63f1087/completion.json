@@ -1,0 +1,7 @@
+{
+  "expected_designs": 100,
+  "discovered": 10,
+  "normalized": 0,
+  "rejected": 10,
+  "expected_count_reached": false
+}
