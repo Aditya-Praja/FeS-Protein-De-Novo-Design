@@ -1,0 +1,26 @@
+{
+  "c4_flank2_test": {
+    "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/c4_flank2_test/rfd_inputs/a11b97d92f27d46e/symmetric_motif.pdb",
+    "ligand": "FES",
+    "unindex": "A38-50,A76-80",
+    "length": 100,
+    "select_fixed_atoms": {
+      "A38-39": "BKBN",
+      "A40": "N,CA,C,O,CB,SG",
+      "A41-44": "BKBN",
+      "A45": "N,CA,C,O,CB,SG",
+      "A46-47": "BKBN",
+      "A48": "N,CA,C,O,CB,SG",
+      "A49-50": "BKBN",
+      "A76-77": "BKBN",
+      "A78": "N,CA,C,O,CB,SG",
+      "A79-80": "BKBN",
+      "FES": "ALL"
+    },
+    "allow_ligand_on_existing_chain": true,
+    "symmetry": {
+      "id": "C4",
+      "is_symmetric_motif": true
+    }
+  }
+}
