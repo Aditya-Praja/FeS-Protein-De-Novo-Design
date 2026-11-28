@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "runs/idx3_c4_f2/stack_evaluation/ec100f70a1dd9921/stacks.json": "fa5cb16ca9ac0c93da6f9742ba82877d317f74c6204de8be5065892ff62d91e2"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "idx3_c4_f2",
+    "order": 4,
+    "radius_A": 18.0,
+    "orientation_deg": [
+      0,
+      0,
+      0
+    ],
+    "length": 100,
+    "flank": 2,
+    "indexed": true,
+    "designs": 5,
+    "seed": 5200,
+    "rises_A": [
+      20,
+      25,
+      30
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "9f32be2235430915991305b988b1c3b7c353794f9b880f18d537d112ce2b2504",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "a3c0f6ce5aefce54c0bc80bf7ea424e73eb41c5bf96b637a70d85c5036c80f9d",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "rfd3.py": "efb2e78bc71b5b5609259ff58bddd62fb9e506bed9669b30b43e7c2d1216464a",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/passing.csv": "06df934609f49c09c777865b273a0db8ffef5cc7ac276acf53004be8f948c3b4",
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/summary.md": "de6fc8bf57513630d86508a86359e31506e0eea3944048d0996e8a0cf0026f9b",
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/distributions.png": "e16dd6d42a4c679f4e9326ead3aef1c9d515c6e17a8483ce73f2d97ba4de425e",
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/all.csv": "c6dd09f2b61c89a177052a43180fa7d2fbda321634f05b7a7950c50a7bcf7b2c",
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/rejected.csv": "e870caac9491d0298ac27258efa0167d299076d8251320b8500c56b48e86eced",
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/selected.json": "8033ce12d32425f0eb26bcc7948019251f719d6c1257b29b4a9092d47ab705c0",
+    "runs/idx3_c4_f2/ranked_candidates/4b2775259b4d27ae/ranked.json": "104c2de9fdbaa723a14f33af5ed23e83fb4ba921c82a9396eabdd36d4656cbdb"
+  }
+}

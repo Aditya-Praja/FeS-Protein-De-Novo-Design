@@ -1,0 +1,268 @@
+{
+  "design": "2923885900ae_job_00002_job_00002_idx4_c4_f0_0_model_0",
+  "reasons": [],
+  "monomers": [
+    {
+      "chain": "A",
+      "secondary_structure_torsion_proxy": {
+        "measured_residues": 98,
+        "alpha_region_fraction": 0.29591836734693877,
+        "beta_region_fraction": 0.47959183673469385
+      },
+      "residues": 100,
+      "missing": [],
+      "chainbreaks": 0,
+      "backbone_clashes": 0,
+      "radius_gyration_A": 11.79006125882535,
+      "compactness_Rg_over_N_cuberoot": 2.5400916973614316
+    },
+    {
+      "chain": "B",
+      "secondary_structure_torsion_proxy": {
+        "measured_residues": 98,
+        "alpha_region_fraction": 0.2857142857142857,
+        "beta_region_fraction": 0.47959183673469385
+      },
+      "residues": 100,
+      "missing": [],
+      "chainbreaks": 0,
+      "backbone_clashes": 0,
+      "radius_gyration_A": 11.789757156097288,
+      "compactness_Rg_over_N_cuberoot": 2.5400261804147646
+    },
+    {
+      "chain": "C",
+      "secondary_structure_torsion_proxy": {
+        "measured_residues": 98,
+        "alpha_region_fraction": 0.2857142857142857,
+        "beta_region_fraction": 0.5
+      },
+      "residues": 100,
+      "missing": [],
+      "chainbreaks": 0,
+      "backbone_clashes": 0,
+      "radius_gyration_A": 11.791679388168928,
+      "compactness_Rg_over_N_cuberoot": 2.540440312760508
+    },
+    {
+      "chain": "D",
+      "secondary_structure_torsion_proxy": {
+        "measured_residues": 98,
+        "alpha_region_fraction": 0.2857142857142857,
+        "beta_region_fraction": 0.4897959183673469
+      },
+      "residues": 100,
+      "missing": [],
+      "chainbreaks": 0,
+      "backbone_clashes": 0,
+      "radius_gyration_A": 11.792905390400778,
+      "compactness_Rg_over_N_cuberoot": 2.540704446934343
+    }
+  ],
+  "interfaces": [
+    {
+      "chains": [
+        "A",
+        "B"
+      ],
+      "contacts": 41,
+      "minimum_A": 3.2025256792760173
+    },
+    {
+      "chains": [
+        "A",
+        "C"
+      ],
+      "contacts": 3,
+      "minimum_A": 4.6001784613663705
+    },
+    {
+      "chains": [
+        "A",
+        "D"
+      ],
+      "contacts": 40,
+      "minimum_A": 3.1095559982545593
+    },
+    {
+      "chains": [
+        "B",
+        "C"
+      ],
+      "contacts": 41,
+      "minimum_A": 3.245054246047601
+    },
+    {
+      "chains": [
+        "B",
+        "D"
+      ],
+      "contacts": 2,
+      "minimum_A": 4.602499914140302
+    },
+    {
+      "chains": [
+        "C",
+        "D"
+      ],
+      "contacts": 41,
+      "minimum_A": 3.2041086326793926
+    }
+  ],
+  "cofactors": [
+    {
+      "chain": "A",
+      "centroid_A": [
+        17.96875,
+        0.00025001540780067444,
+        0.42700003273785114
+      ],
+      "radial_A": 17.968750001739345,
+      "backbone_contacts_within_6A": 147,
+      "minimum_backbone_A": 2.775245593765702,
+      "donors": [
+        {
+          "position": 30,
+          "nearest_Fe_A": 2.207841634750366
+        },
+        {
+          "position": 35,
+          "nearest_Fe_A": 2.395493507385254
+        },
+        {
+          "position": 38,
+          "nearest_Fe_A": 2.2377259731292725
+        },
+        {
+          "position": 68,
+          "nearest_Fe_A": 2.308800220489502
+        }
+      ],
+      "resolved_atom_cofactor_SASA_A2": 0.0
+    },
+    {
+      "chain": "B",
+      "centroid_A": [
+        -0.00025001540780067444,
+        17.96875,
+        0.4272500313818455
+      ],
+      "radial_A": 17.968750001739345,
+      "backbone_contacts_within_6A": 148,
+      "minimum_backbone_A": 2.7589534171218992,
+      "donors": [
+        {
+          "position": 30,
+          "nearest_Fe_A": 2.207841634750366
+        },
+        {
+          "position": 35,
+          "nearest_Fe_A": 2.395493507385254
+        },
+        {
+          "position": 38,
+          "nearest_Fe_A": 2.2377257347106934
+        },
+        {
+          "position": 68,
+          "nearest_Fe_A": 2.308800220489502
+        }
+      ],
+      "resolved_atom_cofactor_SASA_A2": 0.0
+    },
+    {
+      "chain": "C",
+      "centroid_A": [
+        -17.96875,
+        -0.00025001540780067444,
+        0.4270000196993351
+      ],
+      "radial_A": 17.968750001739345,
+      "backbone_contacts_within_6A": 149,
+      "minimum_backbone_A": 2.7873267565782647,
+      "donors": [
+        {
+          "position": 30,
+          "nearest_Fe_A": 2.207841634750366
+        },
+        {
+          "position": 35,
+          "nearest_Fe_A": 2.395493507385254
+        },
+        {
+          "position": 38,
+          "nearest_Fe_A": 2.2377257347106934
+        },
+        {
+          "position": 68,
+          "nearest_Fe_A": 2.308800220489502
+        }
+      ],
+      "resolved_atom_cofactor_SASA_A2": 1.2867963509103797
+    },
+    {
+      "chain": "D",
+      "centroid_A": [
+        0.00025001540780067444,
+        -17.96875,
+        0.42624999769032
+      ],
+      "radial_A": 17.968750001739345,
+      "backbone_contacts_within_6A": 147,
+      "minimum_backbone_A": 2.7927744343228342,
+      "donors": [
+        {
+          "position": 30,
+          "nearest_Fe_A": 2.207841634750366
+        },
+        {
+          "position": 35,
+          "nearest_Fe_A": 2.395493507385254
+        },
+        {
+          "position": 38,
+          "nearest_Fe_A": 2.2377259731292725
+        },
+        {
+          "position": 68,
+          "nearest_Fe_A": 2.308800220489502
+        }
+      ],
+      "resolved_atom_cofactor_SASA_A2": 0.0
+    }
+  ],
+  "motif_rmsd_A": 0.03577651535532359,
+  "symmetry_rmsd_A": 0.028566586949800923,
+  "ring_thickness_CA_A": 31.28200054168701,
+  "ring_diameter_CA_A": 55.55192476554362,
+  "central_radial_clearance_CA_A": 2.297314306247704,
+  "secondary_structure": {
+    "max_ca_deviation": 0.09706473350524902,
+    "n_chainbreaks": 0,
+    "n_clashing.interresidue_clashes_w_sidechain": 4,
+    "n_clashing.interresidue_clashes_w_backbone": 0,
+    "n_clashing.ligand_clashes": 0,
+    "n_clashing.ligand_min_distance": 2.758828639984131,
+    "non_loop_fraction": 0.25,
+    "loop_fraction": 0.75,
+    "helix_fraction": 0.08333333333333333,
+    "sheet_fraction": 0.16666666666666666,
+    "num_ss_elements": 16,
+    "radius_of_gyration": 19.675771792972476,
+    "alanine_content": 0.28,
+    "glycine_content": 0.1,
+    "num_residues": 400,
+    "diffused_com": [
+      -0.000504832889419049,
+      0.0007890054257586598,
+      -2.104909896850586
+    ],
+    "fixed_com": [
+      0.0,
+      0.0,
+      0.0003749302413780242
+    ]
+  },
+  "interface_area_A2": null,
+  "interface_area_status": "Unavailable without a defined full-atom surface model"
+}

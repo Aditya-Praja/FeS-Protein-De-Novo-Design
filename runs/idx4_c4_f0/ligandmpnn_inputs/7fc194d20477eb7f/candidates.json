@@ -1,0 +1,27 @@
+[
+  {
+    "candidate": "1ecf5604e7ac_job_00001_job_00001_idx4_c4_f0_0_model_0_r25_t30",
+    "stack": "runs/idx4_c4_f0/ligandmpnn_inputs/7fc194d20477eb7f/1ecf5604e7ac_job_00001_job_00001_idx4_c4_f0_0_model_0_r25_t30/stack/assembly.pdb",
+    "source": "runs/idx4_c4_f0/rfd_outputs/job_00001/job_00001_idx4_c4_f0_0_model_0.cif.gz"
+  },
+  {
+    "candidate": "1ecf5604e7ac_job_00001_job_00001_idx4_c4_f0_0_model_0_r30_t0",
+    "stack": "runs/idx4_c4_f0/ligandmpnn_inputs/7fc194d20477eb7f/1ecf5604e7ac_job_00001_job_00001_idx4_c4_f0_0_model_0_r30_t0/stack/assembly.pdb",
+    "source": "runs/idx4_c4_f0/rfd_outputs/job_00001/job_00001_idx4_c4_f0_0_model_0.cif.gz"
+  },
+  {
+    "candidate": "fd71a1d32dfb_job_00000_job_00000_idx4_c4_f0_0_model_0_r30_t0",
+    "stack": "runs/idx4_c4_f0/ligandmpnn_inputs/7fc194d20477eb7f/fd71a1d32dfb_job_00000_job_00000_idx4_c4_f0_0_model_0_r30_t0/stack/assembly.pdb",
+    "source": "runs/idx4_c4_f0/rfd_outputs/job_00000/job_00000_idx4_c4_f0_0_model_0.cif.gz"
+  },
+  {
+    "candidate": "fd71a1d32dfb_job_00000_job_00000_idx4_c4_f0_0_model_0_r30_t15",
+    "stack": "runs/idx4_c4_f0/ligandmpnn_inputs/7fc194d20477eb7f/fd71a1d32dfb_job_00000_job_00000_idx4_c4_f0_0_model_0_r30_t15/stack/assembly.pdb",
+    "source": "runs/idx4_c4_f0/rfd_outputs/job_00000/job_00000_idx4_c4_f0_0_model_0.cif.gz"
+  },
+  {
+    "candidate": "1ecf5604e7ac_job_00001_job_00001_idx4_c4_f0_0_model_0_r30_t15",
+    "stack": "runs/idx4_c4_f0/ligandmpnn_inputs/7fc194d20477eb7f/1ecf5604e7ac_job_00001_job_00001_idx4_c4_f0_0_model_0_r30_t15/stack/assembly.pdb",
+    "source": "runs/idx4_c4_f0/rfd_outputs/job_00001/job_00001_idx4_c4_f0_0_model_0.cif.gz"
+  }
+]

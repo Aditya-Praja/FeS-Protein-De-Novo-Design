@@ -1,0 +1,32 @@
+[
+  {
+    "source": "runs/idx3_c4_f2/rfd_outputs/job_00000/job_00000_idx3_c4_f2_0_model_0.cif.gz",
+    "reasons": [
+      "Missing or ambiguous explicit motif mapping B40: None"
+    ]
+  },
+  {
+    "source": "runs/idx3_c4_f2/rfd_outputs/job_00001/job_00001_idx3_c4_f2_0_model_0.cif.gz",
+    "reasons": [
+      "Missing or ambiguous explicit motif mapping B40: None"
+    ]
+  },
+  {
+    "source": "runs/idx3_c4_f2/rfd_outputs/job_00002/job_00002_idx3_c4_f2_0_model_0.cif.gz",
+    "reasons": [
+      "Missing or ambiguous explicit motif mapping B40: None"
+    ]
+  },
+  {
+    "source": "runs/idx3_c4_f2/rfd_outputs/job_00003/job_00003_idx3_c4_f2_0_model_0.cif.gz",
+    "reasons": [
+      "Missing or ambiguous explicit motif mapping B40: None"
+    ]
+  },
+  {
+    "source": "runs/idx3_c4_f2/rfd_outputs/job_00004/job_00004_idx3_c4_f2_0_model_0.cif.gz",
+    "reasons": [
+      "Missing or ambiguous explicit motif mapping B40: None"
+    ]
+  }
+]

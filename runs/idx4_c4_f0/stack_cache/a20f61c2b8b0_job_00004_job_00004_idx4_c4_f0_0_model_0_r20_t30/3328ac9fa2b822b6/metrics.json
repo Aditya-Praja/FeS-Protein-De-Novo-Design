@@ -1,0 +1,52 @@
+{
+  "candidate": "a20f61c2b8b0_job_00004_job_00004_idx4_c4_f0_0_model_0_r20_t30",
+  "design": "a20f61c2b8b0_job_00004_job_00004_idx4_c4_f0_0_model_0",
+  "rise_A": 20,
+  "twist_deg": 30.0,
+  "layers": 3,
+  "order": 4,
+  "reasons": [
+    "A: 1 nonlocal backbone clashes",
+    "B: 1 nonlocal backbone clashes",
+    "C: 1 nonlocal backbone clashes",
+    "D: 1 nonlocal backbone clashes",
+    "Insufficient circumferential contacts A/B",
+    "Insufficient circumferential contacts B/C",
+    "Insufficient circumferential contacts C/D",
+    "Insufficient circumferential contacts D/A",
+    "Interlayer clash 0/1",
+    "Interlayer clash 1/2"
+  ],
+  "axial_contacts": 2843,
+  "layer_pairs": [
+    {
+      "layers": [
+        0,
+        1
+      ],
+      "atom_contacts": 2843,
+      "minimum_A": 0.41556964214691605
+    },
+    {
+      "layers": [
+        0,
+        2
+      ],
+      "atom_contacts": 0,
+      "minimum_A": 18.06149321029129
+    },
+    {
+      "layers": [
+        1,
+        2
+      ],
+      "atom_contacts": 2843,
+      "minimum_A": 0.4155696421469175
+    }
+  ],
+  "motif_rmsd_A": 0.03577651535532359,
+  "symmetry_rmsd_A": 0.030257435264079598,
+  "network_components": 12,
+  "network_spans_layers": false,
+  "network": "runs/idx4_c4_f0/stack_cache/a20f61c2b8b0_job_00004_job_00004_idx4_c4_f0_0_model_0_r20_t30/3328ac9fa2b822b6/network.json"
+}

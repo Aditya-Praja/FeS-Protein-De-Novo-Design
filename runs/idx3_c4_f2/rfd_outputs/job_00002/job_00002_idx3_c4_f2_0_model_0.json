@@ -1,0 +1,98 @@
+{
+    "diffused_index_map": {
+        "A38": "D30",
+        "A39": "D31",
+        "A40": "D32",
+        "A41": "D33",
+        "A42": "D34",
+        "A43": "D35",
+        "A44": "D36",
+        "A45": "D37",
+        "A46": "D38",
+        "A47": "D39",
+        "A48": "D40",
+        "A49": "D41",
+        "A50": "D42",
+        "A76": "D68",
+        "A77": "D69",
+        "A78": "D70",
+        "A79": "D71",
+        "A80": "D72"
+    },
+    "metrics": {
+        "max_ca_deviation": 0.6504151821136475,
+        "n_chainbreaks": 0,
+        "n_clashing.interresidue_clashes_w_sidechain": 1,
+        "n_clashing.interresidue_clashes_w_backbone": 0,
+        "n_clashing.ligand_clashes": 0,
+        "n_clashing.ligand_min_distance": 5.261180877685547,
+        "non_loop_fraction": 0.3170731707317073,
+        "loop_fraction": 0.6829268292682927,
+        "helix_fraction": 0.07317073170731707,
+        "sheet_fraction": 0.24390243902439024,
+        "num_ss_elements": 16,
+        "radius_of_gyration": 19.01236615757637,
+        "alanine_content": 0.33,
+        "glycine_content": 0.14,
+        "num_residues": 400,
+        "diffused_com": [
+            0.00010331794328521937,
+            0.001816948875784874,
+            -6.202691078186035
+        ],
+        "fixed_com": [
+            1.8165225412758446e-07,
+            0.0,
+            -0.0002601260202936828
+        ]
+    },
+    "specification": {
+        "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/idx3_c4_f2/rfd_inputs/02ec3b04f7f2241c/symmetric_motif.pdb",
+        "contig": "3-54,A38-50,25,A76-80,3-54",
+        "length": "100",
+        "ligand": "FES",
+        "allow_ligand_on_existing_chain": true,
+        "extra": {
+            "example": "idx3_c4_f2",
+            "task_name": "job_00002_idx3_c4_f2",
+            "sampled_contig": "29P,A38,A39,A40,A41,A42,A43,A44,A45,A46,A47,A48,A49,A50,25P,A76,A77,A78,A79,A80,28P",
+            "num_tokens_in": 404,
+            "num_residues_in": 404,
+            "num_chains": 8,
+            "num_atoms": 2120,
+            "num_residues": 109,
+            "example_id": "job_00002_idx3_c4_f2_0"
+        },
+        "select_fixed_atoms": {
+            "A38-39": "BKBN",
+            "A40": "N,CA,C,O,CB,SG",
+            "A41-44": "BKBN",
+            "A45": "N,CA,C,O,CB,SG",
+            "A46-47": "BKBN",
+            "A48": "N,CA,C,O,CB,SG",
+            "A49-50": "BKBN",
+            "A76-77": "BKBN",
+            "A78": "N,CA,C,O,CB,SG",
+            "A79-80": "BKBN",
+            "FES": "ALL"
+        },
+        "select_unfixed_sequence": false,
+        "symmetry": {
+            "id": "C4"
+        }
+    },
+    "ckpt_path": "/home/ap4801/foundry_checkpoints/rfd3_latest.ckpt",
+    "seed": 5202,
+    "inference_settings": {
+        "mode": "fast",
+        "execution_path": "legacy",
+        "random_stream": "legacy_global",
+        "pooling": "fp32_mean",
+        "compile_model": true,
+        "compile_cuda_graphs": true,
+        "inference_batch_size": 1,
+        "kernel_backend": "torch",
+        "dense_attention_backend": "vanilla",
+        "inference_cuda_graph": false
+    }
+}
