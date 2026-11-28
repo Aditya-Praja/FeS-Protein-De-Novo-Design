@@ -34,7 +34,7 @@ def specification(cfg, validation, input_path):
 
 
 def discover(folder):
-    return sorted(
+    found = sorted(
         p
         for p in Path(folder).rglob("*")
         if p.is_file()
@@ -42,6 +42,9 @@ def discover(folder):
         and "_noisy_" not in p.name
         and "_denoised_" not in p.name
     )
+    
+    packed = {p.with_name(p.name.removesuffix(".gz")) for p in found if p.name.endswith(".cif.gz")}
+    return [p for p in found if p not in packed]
 
 
 def normalize(path, reference, validation, cfg, destination):

@@ -23,7 +23,7 @@ python -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version' \
 # Clean env: let Foundry choose its own torch/CUDA build so the NVIDIA libraries stay consistent.
 pip install "rc-foundry[rfd3] @ git+https://github.com/RosettaCommons/foundry.git@${FOUNDRY_REV}"
 # Needed by src/fes_wire (not installed by Foundry)
-pip install "biopython==1.85" PyYAML scipy networkx numpy
+pip install "biopython==1.85" PyYAML scipy networkx numpy matplotlib
 
 mkdir -p "$CKPT_DIR"
 [[ -f "$CKPT_DIR/rfd3_latest.ckpt" ]] || foundry install rfd3 --checkpoint-dir "$CKPT_DIR"
