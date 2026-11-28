@@ -1,0 +1,11 @@
+run_id: ctrl5_len150_f2
+order: 4
+radius_A: 18.0
+orientation_deg: [0, 0, 0]
+length: 150
+flank: 2
+designs: 5
+seed: 4400
+rises_A: [20, 25, 30]
+twists_deg: [0, 15, 30, 45]
+layers: 3

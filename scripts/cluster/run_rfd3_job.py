@@ -38,10 +38,10 @@ command = [
     f"seed={job['seed']}",
     "diffusion_batch_size=1",
     "n_batches=1",
-    "inference_sampler.kind=symmetry",
     "prevalidate_inputs=True",
     "skip_existing=True",
     "dump_trajectories=False",
+    *(["inference_sampler.kind=symmetry"] if any("symmetry" in x for x in runtime_spec.values()) else []),
     *shlex.split(os.environ.get("FES_RFD3_EXTRA_ARGS", "")),
 ]
 print(shlex.join(command), flush=True)

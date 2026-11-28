@@ -41,7 +41,7 @@ def load_config(path):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", cfg["run_id"]):
         raise ValueError("run_id must contain only letters, numbers, underscore and hyphen")
     for key, low, high in (
-        ("order", 2, 10),
+        ("order", 1, 10),
         ("length", 10, 2000),
         ("designs", 1, 100000),
         ("layers", 2, 100),

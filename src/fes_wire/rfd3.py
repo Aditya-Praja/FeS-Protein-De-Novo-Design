@@ -69,7 +69,11 @@ def specification(cfg, validation, input_path):
             length=cfg["length"],
             select_fixed_atoms=fixed,
             allow_ligand_on_existing_chain=True,
-            symmetry=dict(id=f"C{cfg['order']}", is_symmetric_motif=True),
+            **(
+                dict(symmetry=dict(id=f"C{cfg['order']}", is_symmetric_motif=True))
+                if cfg["order"] > 1
+                else {}  # order 1 = monomer control without symmetry
+            ),
         )
     }
 
