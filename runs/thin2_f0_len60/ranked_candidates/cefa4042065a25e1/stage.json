@@ -1,0 +1,87 @@
+{
+  "inputs": {
+    "runs/thin2_f0_len60/stack_evaluation/597b2a8fb799752c/stacks.json": "1007194d3e52fbf6908f060b441e38817a9e649d94a871cc85f95cf1016cfe02"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "thin2_f0_len60",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      270,
+      45,
+      0
+    ],
+    "length": 60,
+    "flank": 0,
+    "indexed": true,
+    "dihedral": false,
+    "layer_gap_A": 16.0,
+    "designs": 5,
+    "seed": 8100,
+    "rises_A": [
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "ring_min_neighbour_contacts": 20,
+    "ring_max_rfd3_clashes": 4,
+    "ring_require_network": true,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "db2e6c5e6a3d561add8ca0494df367634f565f94fdcbe330160e0952f8bb8bc1",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "cf953cf1c8ad24748641d43b034198fba6b063837e536c3799fdf7c9e908acf5",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "aab4d6601a83dc8994adf4c1597b977aa6e9ca21848cbbfecfe27aa9e8138959",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "ring_selection.py": "1a19cf247886e4c8763c02ebfbe37be720f73192914d4d691daea5a72dc70391",
+    "rfd3.py": "dc99f2cae83937de9cdf8e1e8cf6cbfbe8c535145d0746915f710a37f3baab07",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/passing.csv": "15948355f16050d425dad66bef3148a38e0f07b38dc6974fc2f7ecd9f2aaa6bf",
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/summary.md": "787a0a6be7e6e64c1599e2c85d622c88de98e36c10889feb0e884f4cdcda6bac",
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/distributions.png": "42ea63502be7a6dedd99e352dfdca57a685680afd9f7a39bf6ae9c9124b457be",
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/all.csv": "c456ce4e08affe3d93c715cce9cdb1f144914361cbf4fc81268ed6f8147a07ba",
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/rejected.csv": "c456ce4e08affe3d93c715cce9cdb1f144914361cbf4fc81268ed6f8147a07ba",
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/selected.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "runs/thin2_f0_len60/ranked_candidates/cefa4042065a25e1/ranked.json": "ab97f7ee6eab916962e5aec361ea39240b4a9dd476ccbefda919582c950a713b"
+  }
+}

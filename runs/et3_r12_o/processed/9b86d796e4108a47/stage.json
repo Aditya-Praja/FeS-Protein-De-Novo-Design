@@ -1,0 +1,89 @@
+{
+  "inputs": {
+    "runs/et3_r12_o/motif_validation/6b1adaa6f223c1ba/validation.json": "757188ea5ea4cd512b03dcca15d77d9fe243eb85974211dce2e26b24d8a90cea",
+    "runs/et3_r12_o/rfd_inputs/d670e6d863f4369b/symmetric_motif.pdb": "eb6615df4e5e5b248c68965a094797b01d284b6c6b0f65aee24606ae9411531d",
+    "runs/et3_r12_o/rfd_outputs/job_00000/job_00000_et3_r12_o_0_model_0.cif.gz": "407d7cc68cbb5da65cd9f98b63f568f2b5e39f32fca93e299b0a66896d136984",
+    "runs/et3_r12_o/rfd_outputs/job_00000/job_00000_et3_r12_o_0_model_0.json": "c05ae203a5b10b81fcfa3daeb54aa75d2238fbc6f901d2a261c1741b4bd8946f",
+    "runs/et3_r12_o/rfd_outputs/job_00001/job_00001_et3_r12_o_0_model_0.cif.gz": "6b26d7a33ac37179d3931bfa17dc55d4997b74dbbe0756938a17dcc5545a764d",
+    "runs/et3_r12_o/rfd_outputs/job_00001/job_00001_et3_r12_o_0_model_0.json": "5e3b686449cde36d8aaeedaa048054594c600ae896e621d1f2b31d1a797c5e5d",
+    "runs/et3_r12_o/rfd_outputs/job_00002/job_00002_et3_r12_o_0_model_0.cif.gz": "8882f9d98c17967e000486631dbf6f3d5b2c0fca82a07dccdf28d9ff56948592",
+    "runs/et3_r12_o/rfd_outputs/job_00002/job_00002_et3_r12_o_0_model_0.json": "9299420bb9d6c31ced001895b792b89936b023685e31c0e405779d2fd5ad01e3",
+    "runs/et3_r12_o/rfd_outputs/job_00003/job_00003_et3_r12_o_0_model_0.cif.gz": "7714a70bcab5e9d183fefb663442be6b8ed6c9848a326a7724b0ad1f785e2916",
+    "runs/et3_r12_o/rfd_outputs/job_00003/job_00003_et3_r12_o_0_model_0.json": "30ed3b9e30b155fe6e6ab547e8e7b2dde018deffae5256dee7f060944c821e0f",
+    "runs/et3_r12_o/rfd_outputs/job_00004/job_00004_et3_r12_o_0_model_0.cif.gz": "5d4cad85b8299dc4cbfbff3ac7e2b91804447e2c3f0512a83d2425c5ea3d939e",
+    "runs/et3_r12_o/rfd_outputs/job_00004/job_00004_et3_r12_o_0_model_0.json": "d42b309e2e50a3c4750996d673debcfe4b7da3818e4041cc8727901b11593bdc"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "et3_r12_o",
+    "order": 4,
+    "radius_A": 12.0,
+    "orientation_deg": [
+      270,
+      45,
+      0
+    ],
+    "length": 100,
+    "flank": 2,
+    "indexed": true,
+    "designs": 5,
+    "seed": 6200,
+    "rises_A": [
+      14,
+      16,
+      18,
+      20,
+      25,
+      30
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "9f32be2235430915991305b988b1c3b7c353794f9b880f18d537d112ce2b2504",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "a3c0f6ce5aefce54c0bc80bf7ea424e73eb41c5bf96b637a70d85c5036c80f9d",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "rfd3.py": "efb2e78bc71b5b5609259ff58bddd62fb9e506bed9669b30b43e7c2d1216464a",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/et3_r12_o/processed/9b86d796e4108a47/designs.json": "13278aa314f0f38834ecab5e13df061c8b9c34ef23ca5985ef40201871d8940e",
+    "runs/et3_r12_o/processed/9b86d796e4108a47/completion.json": "9f2c22d8a5fc04577ddeddf86a6e19e1d1e3cedfd6d7ee1b70ba34cce1318c79",
+    "runs/et3_r12_o/processed/9b86d796e4108a47/rejected.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "runs/et4_r11_default/motif_validation/9ac2881d6e5715ec/validation.json": "757188ea5ea4cd512b03dcca15d77d9fe243eb85974211dce2e26b24d8a90cea",
+    "runs/et4_r11_default/rfd_inputs/75cc5d29bbe6b937/symmetric_motif.pdb": "82f081cee19ddc49530b6a344e17d799bd54645d5bea99beb31ab5f1aa65d243",
+    "runs/et4_r11_default/rfd_outputs/job_00000/job_00000_et4_r11_default_0_model_0.cif.gz": "377ad959c68a57936f8015690056bc97cbefeb8831d4dcabd85eb96725873916",
+    "runs/et4_r11_default/rfd_outputs/job_00000/job_00000_et4_r11_default_0_model_0.json": "f5f33c155a3d1f355ed3928d2a7db89c73851457395b929405129837b11e1487"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "et4_r11_default",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      0,
+      0,
+      0
+    ],
+    "length": 100,
+    "flank": 2,
+    "indexed": true,
+    "designs": 5,
+    "seed": 6300,
+    "rises_A": [
+      14,
+      16,
+      18,
+      20,
+      25,
+      30
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "9f32be2235430915991305b988b1c3b7c353794f9b880f18d537d112ce2b2504",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "a3c0f6ce5aefce54c0bc80bf7ea424e73eb41c5bf96b637a70d85c5036c80f9d",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "rfd3.py": "efb2e78bc71b5b5609259ff58bddd62fb9e506bed9669b30b43e7c2d1216464a",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/et4_r11_default/design_cache/377ad959c68a_job_00000_job_00000_et4_r11_default_0_model_0/bcba3d43788378f1/record.json": "d76764099f853016a04ab25f0f7ed6aa01a81e0b5d59827ef538411330d51a7b",
+    "runs/et4_r11_default/design_cache/377ad959c68a_job_00000_job_00000_et4_r11_default_0_model_0/bcba3d43788378f1/structure.cif": "7f8fdcb046ab72288e1df86f5781cee18aef16bad1f87ac5d580cc10520941b4"
+  }
+}

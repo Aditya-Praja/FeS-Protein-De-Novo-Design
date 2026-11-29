@@ -1,0 +1,5495 @@
+[
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t15",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 496,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 496,
+        "minimum_A": 1.5138777727480943
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 22.076570798328735
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 496,
+        "minimum_A": 1.5138777727480965
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t15/fde189fa5b670ada/network.json",
+    "passed": true,
+    "score": 495.84683971231857
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t45",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 285,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 285,
+        "minimum_A": 2.6013858413966133
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 22.53208225822165
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 285,
+        "minimum_A": 2.6013858413966067
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t45/5c3b16d83c8de6a8/network.json",
+    "passed": true,
+    "score": 284.84683971231857
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t0",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 263,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 263,
+        "minimum_A": 1.9674360536667932
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.482211917153574
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 263,
+        "minimum_A": 1.9674360536667932
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t0/cf04a67d51777200/network.json",
+    "passed": true,
+    "score": 262.84683971231857
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t15",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 244,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 244,
+        "minimum_A": 1.9269674615503067
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.86080510278612
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 244,
+        "minimum_A": 1.9269674615503054
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t15/503c2ebced04c098/network.json",
+    "passed": true,
+    "score": 243.84683971231854
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t15",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 199,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 199,
+        "minimum_A": 2.025103151293359
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.977936253526757
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 199,
+        "minimum_A": 2.02510315129336
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t15/c828eb9e0302b531/network.json",
+    "passed": true,
+    "score": 198.84683971231854
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t30",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 120,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 120,
+        "minimum_A": 3.2926592369859753
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.28586936219948
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 120,
+        "minimum_A": 3.2926592369859753
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t30/529794a504cecb3b/network.json",
+    "passed": true,
+    "score": 119.84683971231856
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t0",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 113,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 113,
+        "minimum_A": 1.688112681978546
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.932027007165367
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 113,
+        "minimum_A": 1.688112681978546
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t0/6ba05a7742e75d2c/network.json",
+    "passed": true,
+    "score": 112.84683971231856
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t45",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 56,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 56,
+        "minimum_A": 2.9265811328620472
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.486472213590925
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 56,
+        "minimum_A": 2.926581132862046
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r30_t45/2f7f95b2f2f26039/network.json",
+    "passed": true,
+    "score": 55.846839712318555
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t45",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 37,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 37,
+        "minimum_A": 4.09937015042316
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.640384930661416
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 37,
+        "minimum_A": 4.099370150423161
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t45/adf986522e25fe96/network.json",
+    "passed": true,
+    "score": 36.846839712318555
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t0",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 36,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 36,
+        "minimum_A": 4.224862575944301
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.642981700704965
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 36,
+        "minimum_A": 4.224862575944301
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t0/80bef6505af6f2d0/network.json",
+    "passed": true,
+    "score": 35.846839712318555
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t15",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 32,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 32,
+        "minimum_A": 3.2934563140832833
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.942995813958255
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 32,
+        "minimum_A": 3.2934563140832878
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t15/7c67f6098fab3596/network.json",
+    "passed": true,
+    "score": 31.846839712318555
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t0",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 16,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 16,
+        "minimum_A": 3.94313789450657
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 32.269165559914896
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 16,
+        "minimum_A": 3.94313789450657
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t0/77e11c5031d9813a/network.json",
+    "passed": true,
+    "score": 15.846839712318555
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t30",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 5,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 5,
+        "minimum_A": 4.574050450643022
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 33.55957878864311
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 5,
+        "minimum_A": 4.574050450643024
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t30/c6d999f37535525f/network.json",
+    "passed": true,
+    "score": 4.8468397123185545
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t15",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [],
+    "axial_contacts": 3,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 3,
+        "minimum_A": 4.974304494886239
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 31.991295423093046
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 3,
+        "minimum_A": 4.974304494886238
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t15/8712650ae04ed1f4/network.json",
+    "passed": true,
+    "score": 2.846839712318555
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t0",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 23837,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 23837,
+        "minimum_A": 0.27026006445548456
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 386,
+        "minimum_A": 1.8616449020986585
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 23837,
+        "minimum_A": 0.27026006445548456
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t0/a3d793e0005ef120/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t15",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 21438,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 21438,
+        "minimum_A": 0.32206087160557295
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 848,
+        "minimum_A": 0.4832060873121586
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 21438,
+        "minimum_A": 0.3220608716055708
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t15/20acfe65be964ab3/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t30",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 23505,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 23505,
+        "minimum_A": 0.24356523288709897
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 962,
+        "minimum_A": 1.5945359624189415
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 23505,
+        "minimum_A": 0.24356523288709697
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t30/182ae38c16336b31/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t45",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 24790,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 24790,
+        "minimum_A": 0.1087004017882263
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 383,
+        "minimum_A": 1.8951912644201772
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 24790,
+        "minimum_A": 0.10870040178823145
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r14_t45/82976db93adb9b5b/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t0",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 18431,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 18431,
+        "minimum_A": 0.26925743981135347
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 69,
+        "minimum_A": 3.1680814067769023
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 18431,
+        "minimum_A": 0.26925743981135347
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t0/b3edf8b0e10ada2c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t15",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 17026,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 17026,
+        "minimum_A": 0.26556002931929845
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 136,
+        "minimum_A": 1.3371167243369733
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 17026,
+        "minimum_A": 0.2655600293192987
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t15/6c1f0008fee46135/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t30",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19400,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19400,
+        "minimum_A": 0.2606983815836302
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 69,
+        "minimum_A": 2.3678362661060084
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19400,
+        "minimum_A": 0.2606983815836306
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t30/55699032c59ddcb5/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t45",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19661,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19661,
+        "minimum_A": 0.294002620931391
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 68,
+        "minimum_A": 3.1559077575159566
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19661,
+        "minimum_A": 0.2940026209313887
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r16_t45/5047e99bef4b3fc2/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t0",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13693,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13693,
+        "minimum_A": 0.32598416900208826
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 4,
+        "minimum_A": 4.612556687887425
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13693,
+        "minimum_A": 0.32598416900208826
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t0/2efea3ce3d4ef9a3/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t15",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13419,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13419,
+        "minimum_A": 0.1831878325556531
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.287332789930505
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13419,
+        "minimum_A": 0.18318783255565269
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t15/eaf8640495ee292c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t30",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 14820,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 14820,
+        "minimum_A": 0.06443752951322537
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 6.362283413290865
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 14820,
+        "minimum_A": 0.06443752951322573
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t30/4c04e150811d4d80/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t45",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 14842,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 14842,
+        "minimum_A": 0.3812315397004809
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 4,
+        "minimum_A": 4.611573991324435
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 14842,
+        "minimum_A": 0.3812315397004793
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r18_t45/618a7028d143d5ba/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t0",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 9146,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 9146,
+        "minimum_A": 0.45353822009153627
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.846252686036511
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 9146,
+        "minimum_A": 0.45353822009153627
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t0/e6b9b801c2cacba5/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t15",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 9446,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 9446,
+        "minimum_A": 0.5655816716104086
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.511153970923171
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 9446,
+        "minimum_A": 0.5655816716104085
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t15/017c308e8a7dd961/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t30",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 10642,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 10642,
+        "minimum_A": 0.30001803668160476
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 9.79965043610706
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 10642,
+        "minimum_A": 0.3000180366816032
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t30/97ffa4dc4f0c3735/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t45",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 10409,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 10409,
+        "minimum_A": 0.19877044817193795
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.844145244475323
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 10409,
+        "minimum_A": 0.19877044817193718
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r20_t45/4e3d1db247f966fb/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t0",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 1676,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 1676,
+        "minimum_A": 1.0080325255562737
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 17.16315989277522
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 1676,
+        "minimum_A": 1.0080325255562737
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t0/dc40ff37c8a796f0/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t15",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 2065,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 2065,
+        "minimum_A": 0.976558474068447
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 17.32481042020469
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 2065,
+        "minimum_A": 0.9765584740684473
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t15/9837fdd7d4025301/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t30",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 2666,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 2666,
+        "minimum_A": 0.43797994371771326
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 18.34920021464983
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 2666,
+        "minimum_A": 0.4379799437177123
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t30/b349aeb1f6c28f57/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t45",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 3390,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 3390,
+        "minimum_A": 0.3927524688663316
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 17.166892711632816
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 3390,
+        "minimum_A": 0.3927524688663293
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r25_t45/86d0bcfafbe1746c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t30",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 385,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 385,
+        "minimum_A": 0.7774660284821303
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 27.88105357343437
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 385,
+        "minimum_A": 0.7774660284821301
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t30/79c0a7fb7a1ffec9/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t45",
+    "design": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 538,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 538,
+        "minimum_A": 1.3850139735898854
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.933292063809066
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 538,
+        "minimum_A": 1.3850139735898865
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.025087831649543372,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0_r30_t45/d9d7daa590eaae58/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t0",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19287,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19287,
+        "minimum_A": 0.06301579086855462
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 104,
+        "minimum_A": 2.7257981441347385
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19287,
+        "minimum_A": 0.06301579086855462
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t0/9dc7ce4eeb8dc2a0/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t15",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 18350,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 18350,
+        "minimum_A": 0.301647010838442
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 64,
+        "minimum_A": 3.922982201669382
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 18350,
+        "minimum_A": 0.30164701083844475
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t15/65c24a3b5926e8a2/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t30",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 17899,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 17899,
+        "minimum_A": 0.22635783297236084
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 8,
+        "minimum_A": 4.195134734183596
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 17899,
+        "minimum_A": 0.22635783297236056
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t30/97260355151c13a9/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t45",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 16928,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 16928,
+        "minimum_A": 0.18532596210089508
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 104,
+        "minimum_A": 2.7354216802782867
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 16928,
+        "minimum_A": 0.18532596210089766
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r14_t45/c0bd6d09b76cb0d5/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t0",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13788,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13788,
+        "minimum_A": 0.3062180141276652
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.4037336057895935
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13788,
+        "minimum_A": 0.3062180141276652
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t0/ad4b39c1e1b69e55/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t15",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13409,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13409,
+        "minimum_A": 0.23780560091867883
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.6251167761861405
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13409,
+        "minimum_A": 0.23780560091867958
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t15/c8d5995d5e025216/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t30",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 12964,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 12964,
+        "minimum_A": 0.30327588116079124
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.6041537636604355
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 12964,
+        "minimum_A": 0.3032758811607904
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t30/73dc5bb0b6e66001/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t45",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 12206,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 12206,
+        "minimum_A": 0.2761959524262167
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.396836969556401
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 12206,
+        "minimum_A": 0.276195952426215
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r16_t45/d4f91241baff3ae8/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t0",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8341,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8341,
+        "minimum_A": 0.31974029674279486
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.970268832933886
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8341,
+        "minimum_A": 0.31974029674279486
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t0/e7af7c8ffcaf508a/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t15",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8831,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8831,
+        "minimum_A": 0.633152919162086
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.779632178351038
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8831,
+        "minimum_A": 0.6331529191620864
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t15/e34ece927135a14e/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t30",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8726,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8726,
+        "minimum_A": 0.18079864811961466
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 11.209046049158363
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8726,
+        "minimum_A": 0.18079864811961613
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t30/ab2623e74816fda0/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t45",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8045,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8045,
+        "minimum_A": 0.6496615332866881
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.946834492987787
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8045,
+        "minimum_A": 0.6496615332866893
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r18_t45/ca8269bf9d145ff9/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t0",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 4001,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 4001,
+        "minimum_A": 0.6312820840261136
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 12.79319037157453
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 4001,
+        "minimum_A": 0.6312820840261136
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t0/1a662aac3b17589c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t15",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 4675,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 4675,
+        "minimum_A": 0.460356623033156
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 12.425577445603382
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 4675,
+        "minimum_A": 0.460356623033159
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t15/6e78005f9a4a916b/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t30",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 5024,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 5024,
+        "minimum_A": 0.30991341953325446
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 14.623909078974796
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 5024,
+        "minimum_A": 0.3099134195332542
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t30/f796f0b3f97216dc/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t45",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 4421,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 4421,
+        "minimum_A": 0.08804850251247376
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 12.765807675735262
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 4421,
+        "minimum_A": 0.08804850251246948
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r20_t45/f50ca9a83fc412a9/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t0",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 369,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 369,
+        "minimum_A": 1.2761317456733017
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 22.545931840938934
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 369,
+        "minimum_A": 1.2761317456733017
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t0/689559466723dcbd/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t30",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 437,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 437,
+        "minimum_A": 1.4676989988773106
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 23.966616892983524
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 437,
+        "minimum_A": 1.4676989988773121
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r25_t30/ec5d29a35fb67611/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t45",
+    "design": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Insufficient axial contacts 0/1",
+      "Insufficient axial contacts 1/2"
+    ],
+    "axial_contacts": 0,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 6.177558166332153
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 32.258870673775455
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 6.177558166332149
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.029035680082081208,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0_r30_t45/6feb64d9ad58bfb5/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t0",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 22675,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 22675,
+        "minimum_A": 0.07767221692400705
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 421,
+        "minimum_A": 2.7880028112554007
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 22675,
+        "minimum_A": 0.07767221692400705
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t0/3c882da0be23f95c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t15",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 20726,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 20726,
+        "minimum_A": 0.06014414108030126
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 63,
+        "minimum_A": 3.8062922708825107
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 20726,
+        "minimum_A": 0.06014414108029583
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t15/f3f58e58a806c0bf/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t30",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19875,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19875,
+        "minimum_A": 0.09715210696238322
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 816,
+        "minimum_A": 0.28717900976751043
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19875,
+        "minimum_A": 0.09715210696238501
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t30/d39929c2b80dfb0f/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t45",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19956,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19956,
+        "minimum_A": 0.15340230695918042
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 425,
+        "minimum_A": 2.7836065747001753
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19956,
+        "minimum_A": 0.15340230695918122
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r14_t45/11af55b086481199/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t0",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 17486,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 17486,
+        "minimum_A": 0.2720253936683247
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.6212265953726375
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 17486,
+        "minimum_A": 0.2720253936683247
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t0/e0ede2db47aa8cdc/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t15",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 15484,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 15484,
+        "minimum_A": 0.4487095509742601
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.0175524181406885
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 15484,
+        "minimum_A": 0.44870955097426124
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t15/61459abc6d27e96d/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t30",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 14622,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 14622,
+        "minimum_A": 0.1623626753554483
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 72,
+        "minimum_A": 3.1343057746324336
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 14622,
+        "minimum_A": 0.162362675355448
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t30/0c7a9e287480fa2e/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t45",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 14688,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 14688,
+        "minimum_A": 0.5410315624997772
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.5997093715252335
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 14688,
+        "minimum_A": 0.5410315624997749
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r16_t45/2cb37100abc9303c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t0",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13380,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13380,
+        "minimum_A": 0.14698657248363142
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.666683454633283
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13380,
+        "minimum_A": 0.14698657248363142
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t0/29bea31617274a0f/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t15",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 11152,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 11152,
+        "minimum_A": 0.45744373506830877
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 10.767266962976109
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 11152,
+        "minimum_A": 0.4574437350683072
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t15/4e6c4cae5b191143/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t30",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 9465,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 9465,
+        "minimum_A": 0.40279505474712046
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 6.842212879136798
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 9465,
+        "minimum_A": 0.40279505474711746
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t30/747efa029d39b746/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t45",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 9417,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 9417,
+        "minimum_A": 0.5628078722679379
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.654521579140539
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 9417,
+        "minimum_A": 0.5628078722679368
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r18_t45/e70e3b92ceb9719d/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t0",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 9646,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 9646,
+        "minimum_A": 0.24182054887194787
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 12.272546904980366
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 9646,
+        "minimum_A": 0.24182054887194787
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t0/8dc905a5548cad4a/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t15",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 7813,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 7813,
+        "minimum_A": 0.31696867968986747
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 13.863728840194831
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 7813,
+        "minimum_A": 0.3169686796898716
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t15/5536f84142838a54/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t30",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 5602,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 5602,
+        "minimum_A": 0.4429566260653045
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 10.761407039878973
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 5602,
+        "minimum_A": 0.4429566260653061
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t30/931e0aa554e99bab/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t45",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 5281,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 5281,
+        "minimum_A": 0.44615233413010874
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 12.265591811326143
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 5281,
+        "minimum_A": 0.4461523341301094
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r20_t45/da3346cbfe1fa537/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t0",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 2553,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 2553,
+        "minimum_A": 0.36891282205043846
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 21.89464366266931
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 2553,
+        "minimum_A": 0.36891282205043846
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t0/6a4172b2baebf5b8/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t15",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 1610,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 1610,
+        "minimum_A": 1.2852241479932474
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 22.534928003014162
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 1610,
+        "minimum_A": 1.285224147993249
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t15/e5c019ad4a3ea091/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t30",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 712,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 712,
+        "minimum_A": 1.3943252377005972
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 20.695117599672752
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 712,
+        "minimum_A": 1.394325237700597
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t30/23747b9bb290af48/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t45",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 1032,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 1032,
+        "minimum_A": 0.8648651910743614
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 21.89302946779466
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 1032,
+        "minimum_A": 0.8648651910743659
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r25_t45/759d3b9ba57dfcea/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t30",
+    "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Insufficient axial contacts 0/1",
+      "Insufficient axial contacts 1/2"
+    ],
+    "axial_contacts": 0,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.28223853929657
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 30.671940001418445
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 5.282238539296569
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02611586696985747,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0_r30_t30/052aa7af3b847702/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t0",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 24845,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 24845,
+        "minimum_A": 0.27249550998785244
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 800,
+        "minimum_A": 0.6545911110805004
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 24845,
+        "minimum_A": 0.27249550998785244
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t0/c6020d3a6cf28b84/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t15",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 26017,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 26017,
+        "minimum_A": 0.3496170049110472
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 468,
+        "minimum_A": 1.405152921056355
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 26017,
+        "minimum_A": 0.3496170049110461
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t15/064ad2cf2c4b5d2e/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t30",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 24331,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 24331,
+        "minimum_A": 0.2639861576930185
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 484,
+        "minimum_A": 1.3824416223923421
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 24331,
+        "minimum_A": 0.26398615769301986
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t30/3662a43ef25219dd/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t45",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 24517,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 24517,
+        "minimum_A": 0.08242332648820408
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 798,
+        "minimum_A": 0.6627704898485961
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 24517,
+        "minimum_A": 0.08242332648820308
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r14_t45/5f8f8259c81ebf2f/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t0",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19304,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19304,
+        "minimum_A": 0.518793708686179
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 36,
+        "minimum_A": 3.9077873965262753
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19304,
+        "minimum_A": 0.518793708686179
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t0/f83d87069638d8f1/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t15",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19839,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19839,
+        "minimum_A": 0.33294897238256044
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 4,
+        "minimum_A": 4.927819181498586
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19839,
+        "minimum_A": 0.33294897238256244
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t15/735fce70ab8c85ec/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t30",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19018,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19018,
+        "minimum_A": 0.30730360469614504
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 16,
+        "minimum_A": 4.366170168220611
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19018,
+        "minimum_A": 0.3073036046961457
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t30/d0f6ee852b7cde55/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t45",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 18969,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 18969,
+        "minimum_A": 0.2949728507885633
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 36,
+        "minimum_A": 3.916589303627922
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 18969,
+        "minimum_A": 0.29497285078856883
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r16_t45/b59858273277f4ee/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t0",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13469,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13469,
+        "minimum_A": 0.5433445359062744
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.878502253525913
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13469,
+        "minimum_A": 0.5433445359062744
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t0/efd96d4a8ed7bd3a/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t15",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 14027,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 14027,
+        "minimum_A": 0.23496504159660636
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 8.637788906070718
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 14027,
+        "minimum_A": 0.23496504159661025
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t15/0b3f493d3c53cb1f/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t30",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13368,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13368,
+        "minimum_A": 0.3245406831855586
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.903598947841656
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13368,
+        "minimum_A": 0.32454068318555834
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t30/bf30ddbfd28d2b49/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t45",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 13536,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 13536,
+        "minimum_A": 0.33528412226877813
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.886396099653407
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 13536,
+        "minimum_A": 0.3352841222687832
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r18_t45/25ec6a824391d4b8/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t0",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8598,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8598,
+        "minimum_A": 0.1873952868415771
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 11.868900251547156
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8598,
+        "minimum_A": 0.1873952868415771
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t0/dbc0e90970102bf4/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t15",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 9119,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 9119,
+        "minimum_A": 0.10551506045586281
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 12.527545349593884
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 9119,
+        "minimum_A": 0.10551506045585894
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t15/24e1d8860971de9f/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t30",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8668,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8668,
+        "minimum_A": 0.41277334512474306
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 11.717118836381337
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8668,
+        "minimum_A": 0.4127733451247434
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t30/fcc68dd0ad73437c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t45",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 8683,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 8683,
+        "minimum_A": 0.45792735545720975
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 11.873657815555978
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 8683,
+        "minimum_A": 0.45792735545721086
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r20_t45/614a5322a4bb285a/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t0",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 2235,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 2235,
+        "minimum_A": 0.33017282488380456
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 21.6347496028987
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 2235,
+        "minimum_A": 0.33017282488380456
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t0/e49aa388974a9385/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t15",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 2293,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 2293,
+        "minimum_A": 0.563334336929801
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 22.064245073145372
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 2293,
+        "minimum_A": 0.5633343369298052
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t15/b98907fab7fabf80/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t30",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 1776,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 1776,
+        "minimum_A": 0.8696518855600949
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 21.403401732595768
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 1776,
+        "minimum_A": 0.8696518855600945
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t30/d1996275179f587d/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t45",
+    "design": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 1498,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 1498,
+        "minimum_A": 0.955477559774018
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 21.634318654970627
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 1498,
+        "minimum_A": 0.95547755977402
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02657705969997495,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0_r25_t45/8daa8e223aa62487/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t0",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 27254,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 27254,
+        "minimum_A": 0.41936265112583265
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 6111,
+        "minimum_A": 0.3872028732931189
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 27254,
+        "minimum_A": 0.41936265112583265
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t0/97aca0810dc04e75/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t15",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 27765,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 27765,
+        "minimum_A": 0.24307623093445996
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 6085,
+        "minimum_A": 0.35641203707082697
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 27765,
+        "minimum_A": 0.2430762309344555
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t15/0cc974169ebd7b14/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t30",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 26884,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 26884,
+        "minimum_A": 0.0841729893400702
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 5657,
+        "minimum_A": 0.3311500267821801
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 26884,
+        "minimum_A": 0.08417298934007128
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t30/42c35b28b5979b92/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t45",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 14,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 27350,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 27350,
+        "minimum_A": 0.1612315615874699
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 6120,
+        "minimum_A": 0.39382986863050085
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 27350,
+        "minimum_A": 0.161231561587468
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 1,
+    "network_spans_layers": true,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r14_t45/ea195866368a0bd5/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t0",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 23231,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 23231,
+        "minimum_A": 0.1681492537019898
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 1507,
+        "minimum_A": 0.6225158258140012
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 23231,
+        "minimum_A": 0.1681492537019898
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t0/5d05462ab9a5f5f5/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t15",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 23536,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 23536,
+        "minimum_A": 0.18522751621662217
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 1403,
+        "minimum_A": 0.38906839558025835
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 23536,
+        "minimum_A": 0.18522751621662512
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t15/232029332adc0ea7/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t30",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 23130,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 23130,
+        "minimum_A": 0.028382247694938557
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 1488,
+        "minimum_A": 0.862792467923783
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 23130,
+        "minimum_A": 0.028382247694937558
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t30/f219cf1ebedab058/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t45",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 16,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 0/2",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 23674,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 23674,
+        "minimum_A": 0.19908634385275462
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 1497,
+        "minimum_A": 0.617353450435463
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 23674,
+        "minimum_A": 0.19908634385275933
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r16_t45/ce9ce3c6c39a6054/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t0",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 19800,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 19800,
+        "minimum_A": 0.23954520958047754
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 48,
+        "minimum_A": 3.587938856640126
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 19800,
+        "minimum_A": 0.23954520958047754
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t0/3afbb71d6e288f54/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t15",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 20170,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 20170,
+        "minimum_A": 0.354210915539606
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 37,
+        "minimum_A": 3.6190641031437223
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 20170,
+        "minimum_A": 0.35421091553960465
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t15/33c3280483f4384d/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t30",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 20060,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 20060,
+        "minimum_A": 0.23102479349681312
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 58,
+        "minimum_A": 2.9261603317295957
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 20060,
+        "minimum_A": 0.23102479349681296
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t30/b723651a7edb0d9c/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t45",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 18,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 20076,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 20076,
+        "minimum_A": 0.23135351430932483
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 48,
+        "minimum_A": 3.5880531690032935
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 20076,
+        "minimum_A": 0.23135351430932904
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r18_t45/2fecbc0082cf634e/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t0",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 17098,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 17098,
+        "minimum_A": 0.20136073342780514
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.285843488962523
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 17098,
+        "minimum_A": 0.20136073342780514
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t0/5010f67f47c333d3/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t15",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 17214,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 17214,
+        "minimum_A": 0.17112448301383737
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.430941661066488
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 17214,
+        "minimum_A": 0.17112448301383915
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t15/194877132bd76fcc/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t30",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 16646,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 16646,
+        "minimum_A": 0.28869459291518107
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 6.693684972004743
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 16646,
+        "minimum_A": 0.28869459291518107
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t30/36eb984d7db1b3fe/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t45",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 20,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 17442,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 17442,
+        "minimum_A": 0.2525281966207812
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 7.302584421759476
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 17442,
+        "minimum_A": 0.2525281966207805
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r20_t45/38d550684b492a84/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t0",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 10444,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 10444,
+        "minimum_A": 0.3178902387435832
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 16.92346071788735
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 10444,
+        "minimum_A": 0.3178902387435832
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t0/28962071c2e4ddba/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t15",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 10384,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 10384,
+        "minimum_A": 0.3662703845479581
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 17.08914526931067
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 10384,
+        "minimum_A": 0.36627038454795796
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t15/a6c058a9d2c68126/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t30",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 10343,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 10343,
+        "minimum_A": 0.29541230583087774
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 16.592932226966983
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 10343,
+        "minimum_A": 0.2954123058308777
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t30/15b565648f434997/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t45",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 25,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 10373,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 10373,
+        "minimum_A": 0.276732818116143
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 16.93008439280416
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 10373,
+        "minimum_A": 0.27673281811614536
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r25_t45/5882d3e5201a7533/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t0",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 0.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 3500,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 3500,
+        "minimum_A": 0.6107085629061041
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.827663520964606
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 3500,
+        "minimum_A": 0.6107085629061041
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t0/0068ae9d523ca4f1/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t15",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 15.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 3611,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 3611,
+        "minimum_A": 0.31217075541388467
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.997386505012535
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 3611,
+        "minimum_A": 0.312170755413885
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t15/43037bb8da152324/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t30",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 30.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 3386,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 3386,
+        "minimum_A": 0.27693802054749084
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.5677507755737
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 3386,
+        "minimum_A": 0.27693802054749095
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t30/3ef7f9271a24e45f/network.json",
+    "passed": false,
+    "score": null
+  },
+  {
+    "candidate": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t45",
+    "design": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0",
+    "rise_A": 30,
+    "twist_deg": 45.0,
+    "layers": 3,
+    "order": 4,
+    "reasons": [
+      "Interlayer clash 0/1",
+      "Interlayer clash 1/2"
+    ],
+    "axial_contacts": 3207,
+    "layer_pairs": [
+      {
+        "layers": [
+          0,
+          1
+        ],
+        "atom_contacts": 3207,
+        "minimum_A": 0.5367063195549442
+      },
+      {
+        "layers": [
+          0,
+          2
+        ],
+        "atom_contacts": 0,
+        "minimum_A": 26.83146987881987
+      },
+      {
+        "layers": [
+          1,
+          2
+        ],
+        "atom_contacts": 3207,
+        "minimum_A": 0.53670631955495
+      }
+    ],
+    "motif_rmsd_A": 0.015316028768144512,
+    "symmetry_rmsd_A": 0.02822909490006915,
+    "network_components": 3,
+    "network_spans_layers": false,
+    "network": "runs/et1_r10_o/stack_cache/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0_r30_t45/9698daecbb573ac4/network.json",
+    "passed": false,
+    "score": null
+  }
+]

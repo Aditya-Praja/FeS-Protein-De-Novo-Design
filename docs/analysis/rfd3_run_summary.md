@@ -1,10 +1,7 @@
-| run | symmetry | radius (Å) | length | flank | placement | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | motif RMSD (Å) | usable | clean |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `c4_production` | C4 | 18 | 100 | 0 | unindex | 10 | 16 | 7 | 3.755 | 4 | n/a | 0.01 | 0/10 | 0/10 |
-| `c4_flank2_test` | C4 | 18 | 100 | 2 | unindex | 10 | 57 | 21 | 4.195 | 96 | 0.345 | 0.03 | 0/10 | 0/10 |
-| `ctrl1_mono_f2` | monomer | – | 100 | 2 | unindex | 5 | 0 | 0 | 0.3 | 2 | 0.94 | 0.01 | 4/5 | 0/5 |
-| `ctrl2_mono_f0` | monomer | – | 100 | 0 | unindex | 5 | 0 | 0 | 0.66 | 0 | n/a | 0.01 | 5/5 | 4/5 |
-| `idx1_mono_f2` | monomer | – | 100 | 2 | contig | 5 | n/a | 0 | n/a | 0 | 1 | 0.01 | 5/5 | 4/5 |
-| `idx2_mono_f0` | monomer | – | 100 | 0 | contig | 5 | n/a | 0 | n/a | 0 | n/a | 0.01 | 5/5 | 3/5 |
-| `idx3_c4_f2` | C4 | 18 | 100 | 2 | contig | 5 | n/a | 0 | n/a | 0 | 1 | 0.03 | 5/5 | 3/5 |
-| `idx4_c4_f0` | C4 | 18 | 100 | 0 | contig | 5 | n/a | 0 | n/a | 4 | n/a | 0.01 | 5/5 | 2/5 |
+| run | symmetry | radius (Å) | length | flank | placement | n | conjoined (median) | peptide breaks / chain | insertion RMSD (Å) | clashes | contiguity | motif RMSD (Å) | thickness (Å) | usable | clean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `et1_r10_o` | C4 | 10 | 100 | 2 | contig | 5 | n/a | 0 | n/a | 0 | 1 | 0.02 | 27.4 | 5/5 | 5/5 |
+| `thin1_f0_len45` | C4 | 11 | 45 | 0 | contig | 5 | n/a | 0 | n/a | 0 | n/a | 0.01 | 23.4 | 5/5 | 3/5 |
+| `thin2_f0_len60` | C4 | 11 | 60 | 0 | contig | 5 | n/a | 0 | n/a | 0 | n/a | 0.01 | 22.8 | 5/5 | 4/5 |
+| `thin3_f2_len60` | C4 | 11 | 60 | 2 | contig | 5 | n/a | 0 | n/a | 0 | 1 | 0.02 | 20 | 5/5 | 3/5 |
+| `thin4_f2_len80` | C4 | 11 | 80 | 2 | contig | 5 | n/a | 0 | n/a | 2 | 1 | 0.02 | 24.2 | 5/5 | 2/5 |

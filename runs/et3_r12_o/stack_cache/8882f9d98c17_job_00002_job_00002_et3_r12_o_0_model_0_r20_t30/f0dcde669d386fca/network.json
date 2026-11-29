@@ -1,0 +1,708 @@
+{
+  "label": "Geometrical proxy for potential electron-transfer pathways",
+  "cutoff_A": 14.0,
+  "nodes": [
+    {
+      "id": 0,
+      "chain": "A",
+      "layer": 0,
+      "subunit": "A",
+      "centroid_A": [
+        11.98425006866455,
+        -0.0012500137090682983,
+        -0.15424999594688416
+      ]
+    },
+    {
+      "id": 1,
+      "chain": "B",
+      "layer": 0,
+      "subunit": "B",
+      "centroid_A": [
+        0.0012500137090682983,
+        11.98425006866455,
+        -0.15424999594688416
+      ]
+    },
+    {
+      "id": 2,
+      "chain": "C",
+      "layer": 0,
+      "subunit": "C",
+      "centroid_A": [
+        -11.98425006866455,
+        0.0012500137090682983,
+        -0.15424999594688416
+      ]
+    },
+    {
+      "id": 3,
+      "chain": "D",
+      "layer": 0,
+      "subunit": "D",
+      "centroid_A": [
+        -0.0012500137090682983,
+        -11.98425006866455,
+        -0.15424999594688416
+      ]
+    },
+    {
+      "id": 4,
+      "chain": "E",
+      "layer": 1,
+      "subunit": "A",
+      "centroid_A": [
+        10.37929001162344,
+        5.9910424907051425,
+        19.845750004053116
+      ]
+    },
+    {
+      "id": 5,
+      "chain": "F",
+      "layer": 1,
+      "subunit": "B",
+      "centroid_A": [
+        -5.9910424907051425,
+        10.37929001162344,
+        19.845750004053116
+      ]
+    },
+    {
+      "id": 6,
+      "chain": "G",
+      "layer": 1,
+      "subunit": "C",
+      "centroid_A": [
+        -10.37929001162344,
+        -5.9910424907051425,
+        19.845750004053116
+      ]
+    },
+    {
+      "id": 7,
+      "chain": "H",
+      "layer": 1,
+      "subunit": "D",
+      "centroid_A": [
+        5.9910424907051425,
+        -10.37929001162344,
+        19.845750004053116
+      ]
+    },
+    {
+      "id": 8,
+      "chain": "I",
+      "layer": 2,
+      "subunit": "A",
+      "centroid_A": [
+        5.99320757795941,
+        10.378039997914367,
+        39.845750004053116
+      ]
+    },
+    {
+      "id": 9,
+      "chain": "J",
+      "layer": 2,
+      "subunit": "B",
+      "centroid_A": [
+        -10.378039997914367,
+        5.99320757795941,
+        39.845750004053116
+      ]
+    },
+    {
+      "id": 10,
+      "chain": "K",
+      "layer": 2,
+      "subunit": "C",
+      "centroid_A": [
+        -5.99320757795941,
+        -10.378039997914367,
+        39.845750004053116
+      ]
+    },
+    {
+      "id": 11,
+      "chain": "L",
+      "layer": 2,
+      "subunit": "D",
+      "centroid_A": [
+        10.378039997914367,
+        -5.99320757795941,
+        39.845750004053116
+      ]
+    }
+  ],
+  "edges": [],
+  "distances": [
+    {
+      "i": 0,
+      "j": 1,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "centroid_distance_A": 23.968500267711416,
+      "minimum_heavy_atom_distance_A": 21.654771203087922,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 0,
+      "j": 4,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 0,
+      "j": 5,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 0,
+      "j": 8,
+      "centroid_distance_A": 41.756703069936215,
+      "minimum_heavy_atom_distance_A": 41.1479948177288,
+      "kind": "axial",
+      "layer_separation": 2
+    },
+    {
+      "i": 0,
+      "j": 9,
+      "centroid_distance_A": 46.21693995539002,
+      "minimum_heavy_atom_distance_A": 44.755455664815045,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 0,
+      "j": 10,
+      "centroid_distance_A": 45.06513900802329,
+      "minimum_heavy_atom_distance_A": 43.06304159457496,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 0,
+      "j": 11,
+      "centroid_distance_A": 40.47818506607178,
+      "minimum_heavy_atom_distance_A": 39.05555774402383,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "centroid_distance_A": 23.968500267711416,
+      "minimum_heavy_atom_distance_A": 21.654771203087922,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 1,
+      "j": 6,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 1,
+      "j": 7,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 1,
+      "j": 8,
+      "centroid_distance_A": 40.47818506607178,
+      "minimum_heavy_atom_distance_A": 39.05555774402383,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 1,
+      "j": 9,
+      "centroid_distance_A": 41.756703069936215,
+      "minimum_heavy_atom_distance_A": 41.1479948177288,
+      "kind": "axial",
+      "layer_separation": 2
+    },
+    {
+      "i": 1,
+      "j": 10,
+      "centroid_distance_A": 46.21693995539002,
+      "minimum_heavy_atom_distance_A": 44.755455664815045,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 1,
+      "j": 11,
+      "centroid_distance_A": 45.06513900802329,
+      "minimum_heavy_atom_distance_A": 43.06304159457496,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 2,
+      "j": 6,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 2,
+      "j": 7,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 2,
+      "j": 8,
+      "centroid_distance_A": 45.06513900802329,
+      "minimum_heavy_atom_distance_A": 43.06304159457496,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 2,
+      "j": 9,
+      "centroid_distance_A": 40.47818506607178,
+      "minimum_heavy_atom_distance_A": 39.05555774402383,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 2,
+      "j": 10,
+      "centroid_distance_A": 41.756703069936215,
+      "minimum_heavy_atom_distance_A": 41.1479948177288,
+      "kind": "axial",
+      "layer_separation": 2
+    },
+    {
+      "i": 2,
+      "j": 11,
+      "centroid_distance_A": 46.21693995539002,
+      "minimum_heavy_atom_distance_A": 44.755455664815045,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 3,
+      "j": 7,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 3,
+      "j": 8,
+      "centroid_distance_A": 46.21693995539002,
+      "minimum_heavy_atom_distance_A": 44.755455664815045,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 3,
+      "j": 9,
+      "centroid_distance_A": 45.06513900802329,
+      "minimum_heavy_atom_distance_A": 43.06304159457496,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 3,
+      "j": 10,
+      "centroid_distance_A": 40.47818506607178,
+      "minimum_heavy_atom_distance_A": 39.05555774402383,
+      "kind": "diagonal",
+      "layer_separation": 2
+    },
+    {
+      "i": 3,
+      "j": 11,
+      "centroid_distance_A": 41.756703069936215,
+      "minimum_heavy_atom_distance_A": 41.1479948177288,
+      "kind": "axial",
+      "layer_separation": 2
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "centroid_distance_A": 16.94828907417032,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "centroid_distance_A": 23.96850026771142,
+      "minimum_heavy_atom_distance_A": 21.654771203087922,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "centroid_distance_A": 16.94828907417032,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 4,
+      "j": 8,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 4,
+      "j": 9,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 4,
+      "j": 10,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 4,
+      "j": 11,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "centroid_distance_A": 16.94828907417032,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 5,
+      "j": 7,
+      "centroid_distance_A": 23.96850026771142,
+      "minimum_heavy_atom_distance_A": 21.654771203087922,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 5,
+      "j": 8,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 5,
+      "j": 9,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 5,
+      "j": 10,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 5,
+      "j": 11,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "centroid_distance_A": 16.94828907417032,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 6,
+      "j": 10,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 6,
+      "j": 11,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 7,
+      "j": 8,
+      "centroid_distance_A": 28.824759388630838,
+      "minimum_heavy_atom_distance_A": 27.417090233895433,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 7,
+      "j": 9,
+      "centroid_distance_A": 30.59420760274935,
+      "minimum_heavy_atom_distance_A": 28.166155024253207,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 7,
+      "j": 10,
+      "centroid_distance_A": 23.315708251537643,
+      "minimum_heavy_atom_distance_A": 21.178726845737323,
+      "kind": "diagonal",
+      "layer_separation": 1
+    },
+    {
+      "i": 7,
+      "j": 11,
+      "centroid_distance_A": 20.93999680618782,
+      "minimum_heavy_atom_distance_A": 20.601231583429676,
+      "kind": "axial",
+      "layer_separation": 1
+    },
+    {
+      "i": 8,
+      "j": 9,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 8,
+      "j": 10,
+      "centroid_distance_A": 23.968500267711413,
+      "minimum_heavy_atom_distance_A": 21.654771203087922,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 8,
+      "j": 11,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 9,
+      "j": 11,
+      "centroid_distance_A": 23.968500267711413,
+      "minimum_heavy_atom_distance_A": 21.654771203087922,
+      "kind": "intraring",
+      "layer_separation": 0
+    },
+    {
+      "i": 10,
+      "j": 11,
+      "centroid_distance_A": 16.948289074170322,
+      "minimum_heavy_atom_distance_A": 14.112157626926557,
+      "kind": "intraring",
+      "layer_separation": 0
+    }
+  ],
+  "components": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9
+    ],
+    [
+      10
+    ],
+    [
+      11
+    ]
+  ],
+  "spans_layers": false
+}

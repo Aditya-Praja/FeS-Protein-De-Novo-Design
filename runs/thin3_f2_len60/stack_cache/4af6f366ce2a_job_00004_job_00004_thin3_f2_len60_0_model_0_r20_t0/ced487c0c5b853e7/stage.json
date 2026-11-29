@@ -1,0 +1,769 @@
+{
+  "inputs": {
+    "runs/thin3_f2_len60/design_cache/4af6f366ce2a_job_00004_job_00004_thin3_f2_len60_0_model_0/51d698bcde256ef2/structure.cif": "d9a6c790c78bfe7e9740d3b5f6c879027c7eee1fe11690e354e6860fd5516307"
+  },
+  "config": {
+    "config": {
+      "source": "data/raw_pdb/1off.pdb",
+      "motif": "data/motifs/1off_2fe2s/motif.pdb",
+      "metadata": "data/motifs/1off_2fe2s/metadata.json",
+      "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+      "run_id": "thin3_f2_len60",
+      "order": 4,
+      "radius_A": 11.0,
+      "orientation_deg": [
+        270,
+        45,
+        0
+      ],
+      "length": 60,
+      "flank": 2,
+      "indexed": true,
+      "dihedral": false,
+      "layer_gap_A": 16.0,
+      "designs": 5,
+      "seed": 8200,
+      "rises_A": [
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "twists_deg": [
+        0,
+        15,
+        30,
+        45
+      ],
+      "layers": 3,
+      "clash_A": 1.5,
+      "contact_A": 5.0,
+      "network_edge_A": 14.0,
+      "max_motif_rmsd_A": 1.0,
+      "max_symmetry_rmsd_A": 1.0,
+      "min_axial_contacts": 1,
+      "min_ring_contacts": 1,
+      "require_network_path": false,
+      "top_k": 5,
+      "ring_min_neighbour_contacts": 20,
+      "ring_max_rfd3_clashes": 4,
+      "ring_require_network": true,
+      "weights": {
+        "axial_contacts": 1.0,
+        "motif_rmsd_A": -10.0
+      }
+    },
+    "record": {
+      "design": "4af6f366ce2a_job_00004_job_00004_thin3_f2_len60_0_model_0",
+      "source": "runs/thin3_f2_len60/rfd_outputs/job_00004/job_00004_thin3_f2_len60_0_model_0.cif.gz",
+      "metadata": "runs/thin3_f2_len60/rfd_outputs/job_00004/job_00004_thin3_f2_len60_0_model_0.json",
+      "structure": "runs/thin3_f2_len60/design_cache/4af6f366ce2a_job_00004_job_00004_thin3_f2_len60_0_model_0/51d698bcde256ef2/structure.cif",
+      "motif_rmsd_A": 0.016803962454815993,
+      "fixed": {
+        "A": [
+          15,
+          20,
+          23,
+          53
+        ],
+        "B": [
+          15,
+          20,
+          23,
+          53
+        ],
+        "C": [
+          15,
+          20,
+          23,
+          53
+        ],
+        "D": [
+          15,
+          20,
+          23,
+          53
+        ]
+      },
+      "original_to_output": {
+        "A40": "A15",
+        "A45": "A20",
+        "A48": "A23",
+        "A78": "A53",
+        "B40": "D15",
+        "B45": "D20",
+        "B48": "D23",
+        "B78": "D53",
+        "C40": "C15",
+        "C45": "C20",
+        "C48": "C23",
+        "C78": "C53",
+        "D40": "B15",
+        "D45": "B20",
+        "D48": "B23",
+        "D78": "B53"
+      },
+      "output_to_canonical": {
+        "A1": "A1",
+        "A2": "A2",
+        "A3": "A3",
+        "A4": "A4",
+        "A5": "A5",
+        "A6": "A6",
+        "A7": "A7",
+        "A8": "A8",
+        "A9": "A9",
+        "A10": "A10",
+        "A11": "A11",
+        "A12": "A12",
+        "A13": "A13",
+        "A14": "A14",
+        "A15": "A15",
+        "A16": "A16",
+        "A17": "A17",
+        "A18": "A18",
+        "A19": "A19",
+        "A20": "A20",
+        "A21": "A21",
+        "A22": "A22",
+        "A23": "A23",
+        "A24": "A24",
+        "A25": "A25",
+        "A26": "A26",
+        "A27": "A27",
+        "A28": "A28",
+        "A29": "A29",
+        "A30": "A30",
+        "A31": "A31",
+        "A32": "A32",
+        "A33": "A33",
+        "A34": "A34",
+        "A35": "A35",
+        "A36": "A36",
+        "A37": "A37",
+        "A38": "A38",
+        "A39": "A39",
+        "A40": "A40",
+        "A41": "A41",
+        "A42": "A42",
+        "A43": "A43",
+        "A44": "A44",
+        "A45": "A45",
+        "A46": "A46",
+        "A47": "A47",
+        "A48": "A48",
+        "A49": "A49",
+        "A50": "A50",
+        "A51": "A51",
+        "A52": "A52",
+        "A53": "A53",
+        "A54": "A54",
+        "A55": "A55",
+        "A56": "A56",
+        "A57": "A57",
+        "A58": "A58",
+        "A59": "A59",
+        "A60": "A60",
+        "D1": "B1",
+        "D2": "B2",
+        "D3": "B3",
+        "D4": "B4",
+        "D5": "B5",
+        "D6": "B6",
+        "D7": "B7",
+        "D8": "B8",
+        "D9": "B9",
+        "D10": "B10",
+        "D11": "B11",
+        "D12": "B12",
+        "D13": "B13",
+        "D14": "B14",
+        "D15": "B15",
+        "D16": "B16",
+        "D17": "B17",
+        "D18": "B18",
+        "D19": "B19",
+        "D20": "B20",
+        "D21": "B21",
+        "D22": "B22",
+        "D23": "B23",
+        "D24": "B24",
+        "D25": "B25",
+        "D26": "B26",
+        "D27": "B27",
+        "D28": "B28",
+        "D29": "B29",
+        "D30": "B30",
+        "D31": "B31",
+        "D32": "B32",
+        "D33": "B33",
+        "D34": "B34",
+        "D35": "B35",
+        "D36": "B36",
+        "D37": "B37",
+        "D38": "B38",
+        "D39": "B39",
+        "D40": "B40",
+        "D41": "B41",
+        "D42": "B42",
+        "D43": "B43",
+        "D44": "B44",
+        "D45": "B45",
+        "D46": "B46",
+        "D47": "B47",
+        "D48": "B48",
+        "D49": "B49",
+        "D50": "B50",
+        "D51": "B51",
+        "D52": "B52",
+        "D53": "B53",
+        "D54": "B54",
+        "D55": "B55",
+        "D56": "B56",
+        "D57": "B57",
+        "D58": "B58",
+        "D59": "B59",
+        "D60": "B60",
+        "C1": "C1",
+        "C2": "C2",
+        "C3": "C3",
+        "C4": "C4",
+        "C5": "C5",
+        "C6": "C6",
+        "C7": "C7",
+        "C8": "C8",
+        "C9": "C9",
+        "C10": "C10",
+        "C11": "C11",
+        "C12": "C12",
+        "C13": "C13",
+        "C14": "C14",
+        "C15": "C15",
+        "C16": "C16",
+        "C17": "C17",
+        "C18": "C18",
+        "C19": "C19",
+        "C20": "C20",
+        "C21": "C21",
+        "C22": "C22",
+        "C23": "C23",
+        "C24": "C24",
+        "C25": "C25",
+        "C26": "C26",
+        "C27": "C27",
+        "C28": "C28",
+        "C29": "C29",
+        "C30": "C30",
+        "C31": "C31",
+        "C32": "C32",
+        "C33": "C33",
+        "C34": "C34",
+        "C35": "C35",
+        "C36": "C36",
+        "C37": "C37",
+        "C38": "C38",
+        "C39": "C39",
+        "C40": "C40",
+        "C41": "C41",
+        "C42": "C42",
+        "C43": "C43",
+        "C44": "C44",
+        "C45": "C45",
+        "C46": "C46",
+        "C47": "C47",
+        "C48": "C48",
+        "C49": "C49",
+        "C50": "C50",
+        "C51": "C51",
+        "C52": "C52",
+        "C53": "C53",
+        "C54": "C54",
+        "C55": "C55",
+        "C56": "C56",
+        "C57": "C57",
+        "C58": "C58",
+        "C59": "C59",
+        "C60": "C60",
+        "B1": "D1",
+        "B2": "D2",
+        "B3": "D3",
+        "B4": "D4",
+        "B5": "D5",
+        "B6": "D6",
+        "B7": "D7",
+        "B8": "D8",
+        "B9": "D9",
+        "B10": "D10",
+        "B11": "D11",
+        "B12": "D12",
+        "B13": "D13",
+        "B14": "D14",
+        "B15": "D15",
+        "B16": "D16",
+        "B17": "D17",
+        "B18": "D18",
+        "B19": "D19",
+        "B20": "D20",
+        "B21": "D21",
+        "B22": "D22",
+        "B23": "D23",
+        "B24": "D24",
+        "B25": "D25",
+        "B26": "D26",
+        "B27": "D27",
+        "B28": "D28",
+        "B29": "D29",
+        "B30": "D30",
+        "B31": "D31",
+        "B32": "D32",
+        "B33": "D33",
+        "B34": "D34",
+        "B35": "D35",
+        "B36": "D36",
+        "B37": "D37",
+        "B38": "D38",
+        "B39": "D39",
+        "B40": "D40",
+        "B41": "D41",
+        "B42": "D42",
+        "B43": "D43",
+        "B44": "D44",
+        "B45": "D45",
+        "B46": "D46",
+        "B47": "D47",
+        "B48": "D48",
+        "B49": "D49",
+        "B50": "D50",
+        "B51": "D51",
+        "B52": "D52",
+        "B53": "D53",
+        "B54": "D54",
+        "B55": "D55",
+        "B56": "D56",
+        "B57": "D57",
+        "B58": "D58",
+        "B59": "D59",
+        "B60": "D60"
+      },
+      "cofactor_reconstructed": false,
+      "reconstruction_uncertainty_A": null,
+      "canonical_rotation": [
+        [
+          0.9999999990492112,
+          4.360708069356509e-05,
+          -2.828395134598297e-18
+        ],
+        [
+          -4.360708069356508e-05,
+          0.9999999990492111,
+          -1.110222407934882e-16
+        ],
+        [
+          2.8332364931005636e-18,
+          -1.110222406879294e-16,
+          0.9999999999999996
+        ]
+      ],
+      "canonical_translation": [
+        -5.146500768377702e-19,
+        -2.0201422374170892e-17,
+        0.07758333782354983
+      ],
+      "model_metadata": {
+        "diffused_index_map": {
+          "A38": "D13",
+          "A39": "D14",
+          "A40": "D15",
+          "A41": "D16",
+          "A42": "D17",
+          "A43": "D18",
+          "A44": "D19",
+          "A45": "D20",
+          "A46": "D21",
+          "A47": "D22",
+          "A48": "D23",
+          "A49": "D24",
+          "A50": "D25",
+          "A76": "D51",
+          "A77": "D52",
+          "A78": "D53",
+          "A79": "D54",
+          "A80": "D55"
+        },
+        "metrics": {
+          "max_ca_deviation": 0.08453536033630371,
+          "n_chainbreaks": 0,
+          "n_clashing.interresidue_clashes_w_sidechain": 4,
+          "n_clashing.interresidue_clashes_w_backbone": 0,
+          "n_clashing.ligand_clashes": 0,
+          "n_clashing.ligand_min_distance": 5.679542064666748,
+          "non_loop_fraction": 0.11904761904761904,
+          "loop_fraction": 0.8809523809523809,
+          "helix_fraction": 0.0,
+          "sheet_fraction": 0.11904761904761904,
+          "num_ss_elements": 4,
+          "radius_of_gyration": 17.161073049742097,
+          "alanine_content": 0.26666666666666666,
+          "glycine_content": 0.13333333333333333,
+          "num_residues": 240,
+          "diffused_com": [
+            0.0011179118882864714,
+            0.0011691085528582335,
+            1.5823686122894287
+          ],
+          "fixed_com": [
+            1.8165225412758446e-07,
+            0.0,
+            0.0013776506530120969
+          ]
+        },
+        "specification": {
+          "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/thin3_f2_len60/rfd_inputs/3d0a720258eb7979/symmetric_motif.pdb",
+          "contig": "3-14,A38-50,25,A76-80,3-14",
+          "length": "60",
+          "ligand": "FES",
+          "allow_ligand_on_existing_chain": true,
+          "extra": {
+            "example": "thin3_f2_len60",
+            "task_name": "job_00004_thin3_f2_len60",
+            "sampled_contig": "12P,A38,A39,A40,A41,A42,A43,A44,A45,A46,A47,A48,A49,A50,25P,A76,A77,A78,A79,A80,5P",
+            "num_tokens_in": 244,
+            "num_residues_in": 244,
+            "num_chains": 8,
+            "num_atoms": 1320,
+            "num_residues": 69,
+            "example_id": "job_00004_thin3_f2_len60_0"
+          },
+          "select_fixed_atoms": {
+            "A38-39": "BKBN",
+            "A40": "N,CA,C,O,CB,SG",
+            "A41-44": "BKBN",
+            "A45": "N,CA,C,O,CB,SG",
+            "A46-47": "BKBN",
+            "A48": "N,CA,C,O,CB,SG",
+            "A49-50": "BKBN",
+            "A76-77": "BKBN",
+            "A78": "N,CA,C,O,CB,SG",
+            "A79-80": "BKBN",
+            "FES": "ALL"
+          },
+          "select_unfixed_sequence": false,
+          "symmetry": {
+            "id": "C4"
+          }
+        },
+        "ckpt_path": "/home/ap4801/foundry_checkpoints/rfd3_latest.ckpt",
+        "seed": 8204,
+        "inference_settings": {
+          "mode": "fast",
+          "execution_path": "legacy",
+          "random_stream": "legacy_global",
+          "pooling": "fp32_mean",
+          "compile_model": true,
+          "compile_cuda_graphs": true,
+          "inference_batch_size": 1,
+          "kernel_backend": "torch",
+          "dense_attention_backend": "vanilla",
+          "inference_cuda_graph": false
+        }
+      }
+    },
+    "ring": {
+      "design": "4af6f366ce2a_job_00004_job_00004_thin3_f2_len60_0_model_0",
+      "reasons": [],
+      "monomers": [
+        {
+          "chain": "A",
+          "secondary_structure_torsion_proxy": {
+            "measured_residues": 58,
+            "alpha_region_fraction": 0.1724137931034483,
+            "beta_region_fraction": 0.5172413793103449
+          },
+          "residues": 60,
+          "missing": [],
+          "chainbreaks": 0,
+          "backbone_clashes": 0,
+          "radius_gyration_A": 9.938611191351164,
+          "compactness_Rg_over_N_cuberoot": 2.538683833608175
+        },
+        {
+          "chain": "B",
+          "secondary_structure_torsion_proxy": {
+            "measured_residues": 58,
+            "alpha_region_fraction": 0.1724137931034483,
+            "beta_region_fraction": 0.5344827586206896
+          },
+          "residues": 60,
+          "missing": [],
+          "chainbreaks": 0,
+          "backbone_clashes": 0,
+          "radius_gyration_A": 9.934993611571649,
+          "compactness_Rg_over_N_cuberoot": 2.537759771772349
+        },
+        {
+          "chain": "C",
+          "secondary_structure_torsion_proxy": {
+            "measured_residues": 58,
+            "alpha_region_fraction": 0.1724137931034483,
+            "beta_region_fraction": 0.5172413793103449
+          },
+          "residues": 60,
+          "missing": [],
+          "chainbreaks": 0,
+          "backbone_clashes": 0,
+          "radius_gyration_A": 9.937249251216379,
+          "compactness_Rg_over_N_cuberoot": 2.538335944417628
+        },
+        {
+          "chain": "D",
+          "secondary_structure_torsion_proxy": {
+            "measured_residues": 58,
+            "alpha_region_fraction": 0.1724137931034483,
+            "beta_region_fraction": 0.5172413793103449
+          },
+          "residues": 60,
+          "missing": [],
+          "chainbreaks": 0,
+          "backbone_clashes": 0,
+          "radius_gyration_A": 9.94036857364507,
+          "compactness_Rg_over_N_cuberoot": 2.5391327331508893
+        }
+      ],
+      "interfaces": [
+        {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "contacts": 35,
+          "minimum_A": 3.079992223805359
+        },
+        {
+          "chains": [
+            "A",
+            "C"
+          ],
+          "contacts": 0,
+          "minimum_A": 7.866842447943229
+        },
+        {
+          "chains": [
+            "A",
+            "D"
+          ],
+          "contacts": 34,
+          "minimum_A": 3.07942209290749
+        },
+        {
+          "chains": [
+            "B",
+            "C"
+          ],
+          "contacts": 33,
+          "minimum_A": 3.0725842669912455
+        },
+        {
+          "chains": [
+            "B",
+            "D"
+          ],
+          "contacts": 0,
+          "minimum_A": 7.874474239738621
+        },
+        {
+          "chains": [
+            "C",
+            "D"
+          ],
+          "contacts": 35,
+          "minimum_A": 3.0665240513197327
+        }
+      ],
+      "cofactors": [
+        {
+          "chain": "A",
+          "centroid_A": [
+            10.98425006866455,
+            -0.0007500052452087402,
+            -0.15424999594688416
+          ],
+          "radial_A": 10.984250094269752,
+          "backbone_contacts_within_6A": 145,
+          "minimum_backbone_A": 3.238893462444094,
+          "donors": [
+            {
+              "position": 15,
+              "nearest_Fe_A": 2.2622873783111572
+            },
+            {
+              "position": 20,
+              "nearest_Fe_A": 2.383964776992798
+            },
+            {
+              "position": 23,
+              "nearest_Fe_A": 2.2994022369384766
+            },
+            {
+              "position": 53,
+              "nearest_Fe_A": 2.3208673000335693
+            }
+          ],
+          "resolved_atom_cofactor_SASA_A2": 0.0
+        },
+        {
+          "chain": "B",
+          "centroid_A": [
+            0.0007500052452087402,
+            10.98425006866455,
+            -0.15424999594688416
+          ],
+          "radial_A": 10.984250094269752,
+          "backbone_contacts_within_6A": 145,
+          "minimum_backbone_A": 3.238893462444094,
+          "donors": [
+            {
+              "position": 15,
+              "nearest_Fe_A": 2.2622873783111572
+            },
+            {
+              "position": 20,
+              "nearest_Fe_A": 2.383964776992798
+            },
+            {
+              "position": 23,
+              "nearest_Fe_A": 2.2994022369384766
+            },
+            {
+              "position": 53,
+              "nearest_Fe_A": 2.3208673000335693
+            }
+          ],
+          "resolved_atom_cofactor_SASA_A2": 0.0
+        },
+        {
+          "chain": "C",
+          "centroid_A": [
+            -10.98425006866455,
+            0.0007500052452087402,
+            -0.15424999594688416
+          ],
+          "radial_A": 10.984250094269752,
+          "backbone_contacts_within_6A": 145,
+          "minimum_backbone_A": 3.238893462444094,
+          "donors": [
+            {
+              "position": 15,
+              "nearest_Fe_A": 2.2622873783111572
+            },
+            {
+              "position": 20,
+              "nearest_Fe_A": 2.383964776992798
+            },
+            {
+              "position": 23,
+              "nearest_Fe_A": 2.2994022369384766
+            },
+            {
+              "position": 53,
+              "nearest_Fe_A": 2.3208673000335693
+            }
+          ],
+          "resolved_atom_cofactor_SASA_A2": 0.0
+        },
+        {
+          "chain": "D",
+          "centroid_A": [
+            -0.0007500052452087402,
+            -10.98425006866455,
+            -0.15424999594688416
+          ],
+          "radial_A": 10.984250094269752,
+          "backbone_contacts_within_6A": 145,
+          "minimum_backbone_A": 3.238893462444094,
+          "donors": [
+            {
+              "position": 15,
+              "nearest_Fe_A": 2.2622873783111572
+            },
+            {
+              "position": 20,
+              "nearest_Fe_A": 2.383964776992798
+            },
+            {
+              "position": 23,
+              "nearest_Fe_A": 2.2994022369384766
+            },
+            {
+              "position": 53,
+              "nearest_Fe_A": 2.3208673000335693
+            }
+          ],
+          "resolved_atom_cofactor_SASA_A2": 0.0
+        }
+      ],
+      "motif_rmsd_A": 0.016803962454815993,
+      "symmetry_rmsd_A": 0.026889922309047198,
+      "ring_thickness_CA_A": 23.090999603271484,
+      "ring_diameter_CA_A": 48.86517823251477,
+      "central_radial_clearance_CA_A": 4.814361546747635,
+      "secondary_structure": {
+        "max_ca_deviation": 0.08453536033630371,
+        "n_chainbreaks": 0,
+        "n_clashing.interresidue_clashes_w_sidechain": 4,
+        "n_clashing.interresidue_clashes_w_backbone": 0,
+        "n_clashing.ligand_clashes": 0,
+        "n_clashing.ligand_min_distance": 5.679542064666748,
+        "non_loop_fraction": 0.11904761904761904,
+        "loop_fraction": 0.8809523809523809,
+        "helix_fraction": 0.0,
+        "sheet_fraction": 0.11904761904761904,
+        "num_ss_elements": 4,
+        "radius_of_gyration": 17.161073049742097,
+        "alanine_content": 0.26666666666666666,
+        "glycine_content": 0.13333333333333333,
+        "num_residues": 240,
+        "diffused_com": [
+          0.0011179118882864714,
+          0.0011691085528582335,
+          1.5823686122894287
+        ],
+        "fixed_com": [
+          1.8165225412758446e-07,
+          0.0,
+          0.0013776506530120969
+        ]
+      },
+      "interface_area_A2": null,
+      "interface_area_status": "Unavailable without a defined full-atom surface model"
+    },
+    "rise": 20,
+    "twist": 0.0
+  },
+  "code": {
+    "cli.py": "db2e6c5e6a3d561add8ca0494df367634f565f94fdcbe330160e0952f8bb8bc1",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "cf953cf1c8ad24748641d43b034198fba6b063837e536c3799fdf7c9e908acf5",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "aab4d6601a83dc8994adf4c1597b977aa6e9ca21848cbbfecfe27aa9e8138959",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "ring_selection.py": "1a19cf247886e4c8763c02ebfbe37be720f73192914d4d691daea5a72dc70391",
+    "rfd3.py": "dc99f2cae83937de9cdf8e1e8cf6cbfbe8c535145d0746915f710a37f3baab07",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/thin3_f2_len60/stack_cache/4af6f366ce2a_job_00004_job_00004_thin3_f2_len60_0_model_0_r20_t0/ced487c0c5b853e7/network.json": "b2cef93601c88d94d737943fd9d74bc1f6ef5070d0e9e366c58de60c5ba5de18",
+    "runs/thin3_f2_len60/stack_cache/4af6f366ce2a_job_00004_job_00004_thin3_f2_len60_0_model_0_r20_t0/ced487c0c5b853e7/metrics.json": "98a70084e24339ee0c75532e50ad97cff9a35b531fa0d8b17a2b7405f32a5f03"
+  }
+}

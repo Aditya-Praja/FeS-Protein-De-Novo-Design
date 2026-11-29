@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "runs/et1_r10_o/motif_validation/58b0257a42f4f258/validation.json": "757188ea5ea4cd512b03dcca15d77d9fe243eb85974211dce2e26b24d8a90cea",
+    "runs/et1_r10_o/rfd_inputs/667b6c8365a2c498/symmetric_motif.pdb": "cf4d1d93960427f74696465a908ff98606f5cc7a00af2dd302815c359f8e63c2",
+    "runs/et1_r10_o/rfd_outputs/job_00001/job_00001_et1_r10_o_0_model_0.cif.gz": "945d8e5f09011cdef943678798550c5116aadb44cd3f1c6740e22a84133e0601",
+    "runs/et1_r10_o/rfd_outputs/job_00001/job_00001_et1_r10_o_0_model_0.json": "1d826154c9e2fd3835ef4ac59d961b99d3b2c243dc817c02dab6f5b813c5e916"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "et1_r10_o",
+    "order": 4,
+    "radius_A": 10.0,
+    "orientation_deg": [
+      270,
+      45,
+      0
+    ],
+    "length": 100,
+    "flank": 2,
+    "indexed": true,
+    "designs": 5,
+    "seed": 6000,
+    "rises_A": [
+      14,
+      16,
+      18,
+      20,
+      25,
+      30
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "9f32be2235430915991305b988b1c3b7c353794f9b880f18d537d112ce2b2504",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "bc50ecc7dc0e4ca4ebb995048f3416de3fa44fe749d8571df69792ad50259eef",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "a3c0f6ce5aefce54c0bc80bf7ea424e73eb41c5bf96b637a70d85c5036c80f9d",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "rfd3.py": "efb2e78bc71b5b5609259ff58bddd62fb9e506bed9669b30b43e7c2d1216464a",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/et1_r10_o/design_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0/24718ca7ee62c4f3/record.json": "46bd5994625340d7c14c71173c5215fb7a4f65f7a25b33887e1da35f813de2eb",
+    "runs/et1_r10_o/design_cache/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0/24718ca7ee62c4f3/structure.cif": "f13118ac292539441e7c33d2360a52cdbd3e427145e48e5e1a590876945b45de"
+  }
+}
