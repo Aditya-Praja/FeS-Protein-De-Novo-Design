@@ -1,0 +1,32 @@
+[
+  {
+    "index": 0,
+    "seed": 9300,
+    "inputs": "runs/thin8_f0_len40_slack20/rfd_inputs/bf6e18d604a68d01/inputs.json",
+    "out_dir": "runs/thin8_f0_len40_slack20/rfd_outputs/job_00000"
+  },
+  {
+    "index": 1,
+    "seed": 9301,
+    "inputs": "runs/thin8_f0_len40_slack20/rfd_inputs/bf6e18d604a68d01/inputs.json",
+    "out_dir": "runs/thin8_f0_len40_slack20/rfd_outputs/job_00001"
+  },
+  {
+    "index": 2,
+    "seed": 9302,
+    "inputs": "runs/thin8_f0_len40_slack20/rfd_inputs/bf6e18d604a68d01/inputs.json",
+    "out_dir": "runs/thin8_f0_len40_slack20/rfd_outputs/job_00002"
+  },
+  {
+    "index": 3,
+    "seed": 9303,
+    "inputs": "runs/thin8_f0_len40_slack20/rfd_inputs/bf6e18d604a68d01/inputs.json",
+    "out_dir": "runs/thin8_f0_len40_slack20/rfd_outputs/job_00003"
+  },
+  {
+    "index": 4,
+    "seed": 9304,
+    "inputs": "runs/thin8_f0_len40_slack20/rfd_inputs/bf6e18d604a68d01/inputs.json",
+    "out_dir": "runs/thin8_f0_len40_slack20/rfd_outputs/job_00004"
+  }
+]

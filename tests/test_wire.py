@@ -339,3 +339,11 @@ def test_ring_selection_ranks_passing_first():
     assert [r["score"] for r in ring_selection.rank(rows)] == [50.0, 10.0, 99.0]
     assert ring_selection.rfd3_clashes({"model_metadata": {"metrics": {
         "n_clashing.interresidue_clashes_w_sidechain": 2, "n_clashing.interresidue_clashes_w_backbone": 1}}}) == 3
+
+
+def test_indexed_contig_gap_slack_shortens_only_long_loops():
+    from fes_wire import rfd3
+
+    selections = {"A40": "N,CA", "A45": "N,CA", "A48": "N,CA", "A78": "N,CA"}
+    contig = rfd3._indexed_contig(selections, 0, 45, gap_slack=15)
+    assert contig == "3-18,A40,4,A45,2,A48,14-29,A78,3-18"  # the 4- and 2-residue spacers stay native

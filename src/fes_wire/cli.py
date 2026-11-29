@@ -68,6 +68,7 @@ def prepare(cfg, run, force):
             "length",
             "flank",
             "indexed",
+            "gap_slack",
             "dihedral",
             "layer_gap_A",
             "designs",

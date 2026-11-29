@@ -36,28 +36,31 @@ def _flank_fragments(selections, flank):
     return fragments
 
 
-def _indexed_contig(selections, flank, length):
+def _indexed_contig(selections, flank, length, gap_slack=0):
     """RFD3 contig that fixes the donor fragments at native spacing (native gaps between fragments).
 
     Returns e.g. '3-54,A38-50,25,A76-80,3-54' for length 100: free lead/tail segments share the
-    residues left over after the fixed fragments and the native gaps.
+    residues left over after the fixed fragments and the native gaps. With gap_slack > 0, native gaps of
+    10 or more residues become ranges (gap - gap_slack to gap), letting RFD3 shorten long loops;
+    short gaps (< 10) always keep their native length.
     """
     fragments = _flank_fragments(selections, flank)
     if len({c for c, _, _ in fragments}) != 1:
         raise ValueError("Indexed contig supports a single source chain")
     fragments = sorted(fragments, key=lambda f: f[1])
     chain = fragments[0][0]
-    parts, fixed, gaps = [], 0, 0
+    parts, fixed, gaps_min = [], 0, 0
     for i, (_, a, b) in enumerate(fragments):
         if i:
             gap = a - fragments[i - 1][2] - 1
             if gap < 1:
                 raise ValueError("Fragments must be separated by at least one residue")
-            parts.append(str(gap))
-            gaps += gap
+            low = max(5, gap - gap_slack) if gap_slack and gap >= 10 else gap
+            parts.append(str(gap) if low == gap else f"{low}-{gap}")
+            gaps_min += low
         parts.append(f"{chain}{a}-{b}" if b > a else f"{chain}{a}")
         fixed += b - a + 1
-    free = length - fixed - gaps
+    free = length - fixed - gaps_min
     if free < 6:
         raise ValueError(f"length {length} leaves only {free} free residues for the motif contig")
     edge = f"3-{free - 3}"
@@ -91,7 +94,7 @@ def specification(cfg, validation, input_path):
         motif = ",".join(selections)
         fixed = dict(selections, FES="ALL")
     placement = (
-        dict(contig=_indexed_contig(selections, flank, cfg["length"]))  # fixed sequence positions
+        dict(contig=_indexed_contig(selections, flank, cfg["length"], int(cfg.get("gap_slack", 0))))  # fixed sequence positions
         if indexed
         else dict(unindex=motif)  # RFD3 chooses where the fragments go
     )

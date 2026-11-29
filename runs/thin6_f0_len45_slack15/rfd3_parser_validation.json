@@ -1,0 +1,12 @@
+[
+  {
+    "name": "thin6_f0_len45_slack15",
+    "atom_count": 932,
+    "fes_atom_inventory": {
+      "FE1": 4,
+      "FE2": 4,
+      "S1": 4,
+      "S2": 4
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "index": 0,
+    "seed": 9100,
+    "inputs": "runs/thin6_f0_len45_slack15/rfd_inputs/e11bceb66680fc85/inputs.json",
+    "out_dir": "runs/thin6_f0_len45_slack15/rfd_outputs/job_00000"
+  },
+  {
+    "index": 1,
+    "seed": 9101,
+    "inputs": "runs/thin6_f0_len45_slack15/rfd_inputs/e11bceb66680fc85/inputs.json",
+    "out_dir": "runs/thin6_f0_len45_slack15/rfd_outputs/job_00001"
+  },
+  {
+    "index": 2,
+    "seed": 9102,
+    "inputs": "runs/thin6_f0_len45_slack15/rfd_inputs/e11bceb66680fc85/inputs.json",
+    "out_dir": "runs/thin6_f0_len45_slack15/rfd_outputs/job_00002"
+  },
+  {
+    "index": 3,
+    "seed": 9103,
+    "inputs": "runs/thin6_f0_len45_slack15/rfd_inputs/e11bceb66680fc85/inputs.json",
+    "out_dir": "runs/thin6_f0_len45_slack15/rfd_outputs/job_00003"
+  },
+  {
+    "index": 4,
+    "seed": 9104,
+    "inputs": "runs/thin6_f0_len45_slack15/rfd_inputs/e11bceb66680fc85/inputs.json",
+    "out_dir": "runs/thin6_f0_len45_slack15/rfd_outputs/job_00004"
+  }
+]

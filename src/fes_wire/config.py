@@ -15,6 +15,7 @@ DEFAULT = dict(
     length=100,
     flank=0,
     indexed=False,
+    gap_slack=0,
     dihedral=False,
     layer_gap_A=16.0,
     designs=2,
@@ -68,7 +69,7 @@ def load_config(path):
     ):
         if not np.isfinite(cfg[key]) or cfg[key] <= 0:
             raise ValueError(f"{key} must be finite and positive")
-    for key in ("min_axial_contacts", "min_ring_contacts", "ring_min_neighbour_contacts", "ring_max_rfd3_clashes"):
+    for key in ("min_axial_contacts", "min_ring_contacts", "ring_min_neighbour_contacts", "ring_max_rfd3_clashes", "gap_slack"):
         if type(cfg[key]) is not int or cfg[key] < 0:
             raise ValueError(f"{key} must be a nonnegative integer")
     for key in ("rises_A", "twists_deg", "orientation_deg"):

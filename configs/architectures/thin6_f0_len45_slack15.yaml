@@ -1,0 +1,14 @@
+run_id: thin6_f0_len45_slack15
+order: 4
+radius_A: 11.0
+orientation_deg: [330, 330, 0]
+length: 45
+flank: 0
+indexed: true
+gap_slack: 15
+designs: 5
+seed: 9100
+# thin-ring follow-up: Cys-only motif, orientation that lets the Fe-S network span layers up to a 17 A rise
+rises_A: [14, 16, 17, 18, 20]
+twists_deg: [0, 15, 30, 45]
+layers: 3
