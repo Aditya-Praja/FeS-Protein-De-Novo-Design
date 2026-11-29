@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# LigandMPNN sequence design for one run's selected rings. Submit from the repo root:
+# LigandMPNN sequence design for one run's selected rings, using Foundry's mpnn CLI in the pinned RFD3 env.
+# One-time:  foundry install ligandmpnn --checkpoint-dir ~/foundry_checkpoints
+# Submit from the repo root (do not pass --partition on Della):
 #   sbatch --export=ALL,FES_RUN_ID=et1_r10_o cluster/slurm/ligandmpnn.sbatch
-# Needs LIGANDMPNN_REPO and LIGANDMPNN_CHECKPOINT exported; do not pass --partition on Della.
+# Optional: FES_MPNN_CONTEXT=monomer to design a single chain instead of the tied ring.
 #SBATCH --job-name=fes-ligandmpnn
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -13,9 +15,9 @@
 #SBATCH --error=logs/ligandmpnn-%j.err
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
-: "${FES_RUN_ID:?Set FES_RUN_ID}" "${LIGANDMPNN_REPO:?}" "${LIGANDMPNN_CHECKPOINT:?}"
-module load anaconda3/2026.7
-eval "$(conda shell.bash hook)"
-conda activate ligandmpnn
+: "${FES_RUN_ID:?Set FES_RUN_ID}"
+: "${RFD3_ENV:?Set RFD3_ENV to the pinned inference environment}"
+[[ -x "$RFD3_ENV/bin/mpnn" ]] || { echo "No mpnn CLI in $RFD3_ENV" >&2; exit 2; }
+export PATH="$RFD3_ENV/bin:$PATH"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 python scripts/cluster/run_ligandmpnn.py --run-id "$FES_RUN_ID" --context "${FES_MPNN_CONTEXT:-ring}"

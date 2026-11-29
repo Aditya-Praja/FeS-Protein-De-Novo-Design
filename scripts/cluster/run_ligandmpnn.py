@@ -1,15 +1,19 @@
-"""Run LigandMPNN on the ring (or monomer) contexts prepared by `fes-wire prepare-mpnn-rings`.
+"""Run LigandMPNN sequence design on the ring/monomer contexts from `fes-wire prepare-mpnn-rings`.
 
-usage (repo root; LIGANDMPNN_REPO and LIGANDMPNN_CHECKPOINT exported):
-  python scripts/cluster/run_ligandmpnn.py --run-id et1_r10_o [--context ring|monomer] [--dry-run]
+Uses Foundry's bundled `mpnn` CLI, so it needs no extra environment beyond the pinned RFD3 env:
+    foundry install ligandmpnn --checkpoint-dir ~/foundry_checkpoints
 
-Reads each design's constraints.json (fixed Cys residues, symmetry-tied positions), adds sampling settings and
-runs run.py once per design. Sequences are written to <context folder>/future_sequences/seqs/*.fa.
-Designs are designed with all four chains tied, so the four chains of a ring get identical sequences.
+usage (repo root):
+    python scripts/cluster/run_ligandmpnn.py --run-id et1_r10_o [--context ring|monomer] [--dry-run]
+
+The coordinating Cys are held fixed and, for the ring context, the chains are tied as a homo-oligomer so all
+subunits receive one sequence. Outputs land in <context>/future_sequences/: a .fa of sequences (with
+LigandMPNN confidence and sequence-recovery in the headers) and per-sequence .cif structures.
 """
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +21,7 @@ from pathlib import Path
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--run-id", required=True)
 parser.add_argument("--context", choices=["ring", "monomer"], default="ring")
+parser.add_argument("--stage", default="ligandmpnn_ring_inputs", help="stage holding the prepared contexts")
 parser.add_argument("--batch-size", type=int, default=8)
 parser.add_argument("--batches", type=int, default=4, help="sequences per design = batch-size x batches")
 parser.add_argument("--temperature", type=float, default=0.1)
@@ -24,36 +29,62 @@ parser.add_argument("--seed", type=int, default=111)
 parser.add_argument("--dry-run", action="store_true")
 args = parser.parse_args()
 
-repo, checkpoint = os.environ.get("LIGANDMPNN_REPO"), os.environ.get("LIGANDMPNN_CHECKPOINT")
-if not args.dry_run and not (repo and checkpoint and Path(checkpoint).is_file() and (Path(repo) / "run.py").is_file()):
-    sys.exit("Set LIGANDMPNN_REPO (clone containing run.py) and LIGANDMPNN_CHECKPOINT (an existing .pt file)")
-repo = repo or "${LIGANDMPNN_REPO}"
-checkpoint = checkpoint or "${LIGANDMPNN_CHECKPOINT}"
+checkpoint = os.environ.get(
+    "LIGANDMPNN_CHECKPOINT", str(Path.home() / "foundry_checkpoints" / "ligandmpnn_v_32_010_25.pt")
+)
+executable = shutil.which("mpnn")
+if not args.dry_run:
+    if not executable:
+        sys.exit("`mpnn` not on PATH. Activate the pinned RFD3 environment (it ships Foundry's mpnn CLI)")
+    if not Path(checkpoint).is_file():
+        sys.exit(f"Missing {checkpoint}. Run: foundry install ligandmpnn --checkpoint-dir ~/foundry_checkpoints")
 
-pointer = json.loads(Path("runs", args.run_id, "ligandmpnn_ring_inputs.json").read_text())
+pointer = json.loads(Path("runs", args.run_id, f"{args.stage}.json").read_text())
 folder = Path(pointer["directory"])
 candidates = json.loads((folder / "candidates.json").read_text())
 if not candidates:
-    sys.exit("No selected designs. Run `fes-wire select-rings` and `prepare-mpnn-rings` first")
-failed = 0
+    sys.exit("No selected designs. Run `fes-wire select-rings` then `prepare-mpnn-rings` first")
+
+failed = []
 for item in candidates:
-    constraints = json.loads((folder / item["design"] / args.context / "constraints.json").read_text())
+    design = item.get("design") or item["candidate"]
+    context = folder / design / args.context
+    constraints = json.loads((context / "constraints.json").read_text())
+    structure = context / "assembly.pdb"
+    out_dir = context / "future_sequences"
+    chains = sorted({label[0] for label in constraints["equivalent_positions"][0]})
     command = [
-        x.replace("${LIGANDMPNN_REPO}", repo).replace("${LIGANDMPNN_CHECKPOINT}", checkpoint)
-        for x in constraints["command_argv"]
-    ]
-    command[0] = sys.executable  # same interpreter as this script
-    command += [
+        executable or "mpnn",
+        "--model_type", "ligand_mpnn",
+        "--checkpoint_path", checkpoint,
+        "--is_legacy_weights", "True",
+        "--structure_path", str(structure),
+        "--out_directory", str(out_dir),
+        # Foundry's mpnn wants comma-separated residue ids, unlike the original tool's space-separated list
+        "--fixed_residues", ",".join(constraints["fixed_residues"]),
         "--batch_size", str(args.batch_size),
         "--number_of_batches", str(args.batches),
         "--temperature", str(args.temperature),
         "--seed", str(args.seed),
     ]
-    print(f"[{item['design']}] {len(constraints['fixed_residues'])} fixed residues, "
-          f"{len(constraints['equivalent_positions'])} tied position groups", flush=True)
+    if len(chains) > 1:  # tie the subunits; a single-chain monomer context takes no symmetry argument
+        command += ["--homo_oligomer_chains", json.dumps([chains])]
+    print(
+        f"[{design}] {args.context}: {len(constraints['fixed_residues'])} fixed residues, "
+        f"chains {''.join(chains)}, {args.batch_size * args.batches} sequences",
+        flush=True,
+    )
     if args.dry_run:
-        print("   ", " ".join(command)[:260], "...")
+        print("   ", " ".join(command)[:240], "...")
         continue
-    failed += subprocess.run(command, check=False).returncode != 0
-print(f"done: {len(candidates) - failed}/{len(candidates)} designs ran" if not args.dry_run else "dry run only")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if subprocess.run(command, check=False).returncode:
+        failed.append(design)
+
+if args.dry_run:
+    print("dry run only")
+elif failed:
+    print(f"FAILED for {len(failed)}/{len(candidates)}: {', '.join(failed)}")
+else:
+    print(f"done: {len(candidates)}/{len(candidates)} designs designed; sequences under {folder}/<design>/{args.context}/future_sequences")
 sys.exit(1 if failed else 0)

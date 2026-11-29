@@ -155,7 +155,9 @@ def evaluate_stack(assembly, mapping, cfg):
     for i, j in combinations(layers, 2):
         count, minimum = contacts(by_layer[i], by_layer[j], cfg["contact_A"])
         pairs.append(dict(layers=[i, j], atom_contacts=count, minimum_A=minimum))
-        if minimum is not None and minimum < cfg["clash_A"]:
+        # Separate, stricter threshold between layers: clash_A (1.5 A) is a bond-length-scale cutoff and
+        # passes assemblies whose layers still overlap. Real heavy-atom contacts are about 3.2-4.0 A.
+        if minimum is not None and minimum < cfg.get("interlayer_clash_A", cfg["clash_A"]):
             reasons.append(f"Interlayer clash {i}/{j}")
         if j == i + 1 and count < cfg["min_axial_contacts"]:
             reasons.append(f"Insufficient axial contacts {i}/{j}")
