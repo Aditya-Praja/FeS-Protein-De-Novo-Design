@@ -1,0 +1,20 @@
+{
+  "thin8_f0_len40_slack20": {
+    "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/thin8_f0_len40_slack20/rfd_inputs/bf6e18d604a68d01/symmetric_motif.pdb",
+    "ligand": "FES",
+    "contig": "3-18,A40,4,A45,2,A48,9-29,A78,3-18",
+    "length": 40,
+    "select_fixed_atoms": {
+      "A40": "N,CA,C,O,CB,SG",
+      "A45": "N,CA,C,O,CB,SG",
+      "A48": "N,CA,C,O,CB,SG",
+      "A78": "N,CA,C,O,CB,SG",
+      "FES": "ALL"
+    },
+    "allow_ligand_on_existing_chain": true,
+    "symmetry": {
+      "id": "C4",
+      "is_symmetric_motif": true
+    }
+  }
+}

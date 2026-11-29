@@ -1,0 +1,48 @@
+{
+  "candidate": "ecc13ec7cf88_job_00001_job_00001_thin7_f0_len35_slack20_0_model_0_r20_t0",
+  "design": "ecc13ec7cf88_job_00001_job_00001_thin7_f0_len35_slack20_0_model_0",
+  "rise_A": 20,
+  "twist_deg": 0.0,
+  "layers": 3,
+  "order": 4,
+  "reasons": [
+    "Insufficient circumferential contacts A/B",
+    "Insufficient circumferential contacts B/C",
+    "Insufficient circumferential contacts C/D",
+    "Insufficient circumferential contacts D/A",
+    "Interlayer clash 0/1",
+    "Interlayer clash 1/2"
+  ],
+  "axial_contacts": 2221,
+  "layer_pairs": [
+    {
+      "layers": [
+        0,
+        1
+      ],
+      "atom_contacts": 2221,
+      "minimum_A": 0.6883577675438008
+    },
+    {
+      "layers": [
+        0,
+        2
+      ],
+      "atom_contacts": 0,
+      "minimum_A": 12.951869870967007
+    },
+    {
+      "layers": [
+        1,
+        2
+      ],
+      "atom_contacts": 2221,
+      "minimum_A": 0.6883577675438008
+    }
+  ],
+  "motif_rmsd_A": 0.02449028932318143,
+  "symmetry_rmsd_A": 0.02421399881686845,
+  "network_components": 3,
+  "network_spans_layers": false,
+  "network": "runs/thin7_f0_len35_slack20/stack_cache/ecc13ec7cf88_job_00001_job_00001_thin7_f0_len35_slack20_0_model_0_r20_t0/4c8c62295e515413/network.json"
+}

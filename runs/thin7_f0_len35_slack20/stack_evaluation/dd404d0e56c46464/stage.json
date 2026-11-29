@@ -1,0 +1,89 @@
+{
+  "inputs": {
+    "runs/thin7_f0_len35_slack20/design_cache/47b23bf927d7_job_00002_job_00002_thin7_f0_len35_slack20_0_model_0/f4101ed9a0cc2489/structure.cif": "abfbc003dc7aa39c06ddd4ce802c1c85ff85e4743ac0a371ff59f55d6979e390",
+    "runs/thin7_f0_len35_slack20/design_cache/6ae9f9b35bf2_job_00004_job_00004_thin7_f0_len35_slack20_0_model_0/df0c4fb97da229c7/structure.cif": "10135d3f1621a0ec9e8aa8f49b89e684d558d9fe6f934e2d354030629ffac7c9",
+    "runs/thin7_f0_len35_slack20/design_cache/e675726939f7_job_00000_job_00000_thin7_f0_len35_slack20_0_model_0/bd77aabdc64aead8/structure.cif": "4e1b10dd3f920a45711b51e02afba44d5956b62dc81f85c8876acdab6acb53d4",
+    "runs/thin7_f0_len35_slack20/design_cache/ecc13ec7cf88_job_00001_job_00001_thin7_f0_len35_slack20_0_model_0/959982fc19e5d44c/structure.cif": "abb8a3e90137ba59a13c41ada581348cc8895e713fd0e46b423394f6890ccca5",
+    "runs/thin7_f0_len35_slack20/design_cache/f1715368c8c7_job_00003_job_00003_thin7_f0_len35_slack20_0_model_0/becf0bada10ac75c/structure.cif": "ec8883a2ecb773d0680798ef1797d27da0f16b513edd44b758172cf1c9b08fc2",
+    "runs/thin7_f0_len35_slack20/processed/0a59459e55e65930/designs.json": "c4de988bb4ef2d3bba636ed5e8dfcdf18dc0b54eb8d80313f9f345df9fcd3cda",
+    "runs/thin7_f0_len35_slack20/ring_evaluation/e27e39aec1457def/rings.json": "871a2ef3416c3a037a12847854c40cefed9ed6b3758737e4950d3e441ee1f7cd"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "thin7_f0_len35_slack20",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      330,
+      330,
+      0
+    ],
+    "length": 35,
+    "flank": 0,
+    "indexed": true,
+    "gap_slack": 20,
+    "dihedral": false,
+    "layer_gap_A": 16.0,
+    "designs": 5,
+    "seed": 9200,
+    "rises_A": [
+      14,
+      16,
+      17,
+      18,
+      20
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "ring_min_neighbour_contacts": 20,
+    "ring_max_rfd3_clashes": 4,
+    "ring_require_network": true,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "70ecc42bcf869d7b6abb50e4f23cd39f3d1e78c5daebc06f2298bf5650ced91f",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "cf953cf1c8ad24748641d43b034198fba6b063837e536c3799fdf7c9e908acf5",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "f82bdece3a8cf289876a6183aa7811d22b3820802dd593638c52c6f8f1249ea9",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "ring_selection.py": "1a19cf247886e4c8763c02ebfbe37be720f73192914d4d691daea5a72dc70391",
+    "rfd3.py": "fd933b6f14034bf3da0045a2f997c9edc08a2cc8347fee90d7e10727ed3cd61c",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/thin7_f0_len35_slack20/stack_evaluation/dd404d0e56c46464/stacks.json": "9ab782d5e3743d4a9f58729323d22a414aa6168707b15d455d72d2380079ad74",
+    "runs/thin7_f0_len35_slack20/stack_evaluation/dd404d0e56c46464/stacks.csv": "1e4faa9948a93abfd95312ca6987d4f20a85eb3f8e93013ba2ea011bfd12bbc5"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "candidate": "f1715368c8c7_job_00003_job_00003_thin7_f0_len35_slack20_0_model_0_r16_t15",
+  "design": "f1715368c8c7_job_00003_job_00003_thin7_f0_len35_slack20_0_model_0",
+  "rise_A": 16,
+  "twist_deg": 15.0,
+  "layers": 3,
+  "order": 4,
+  "reasons": [
+    "Interlayer clash 0/1",
+    "Interlayer clash 1/2"
+  ],
+  "axial_contacts": 3419,
+  "layer_pairs": [
+    {
+      "layers": [
+        0,
+        1
+      ],
+      "atom_contacts": 3419,
+      "minimum_A": 0.7352461981889781
+    },
+    {
+      "layers": [
+        0,
+        2
+      ],
+      "atom_contacts": 0,
+      "minimum_A": 11.61670537707622
+    },
+    {
+      "layers": [
+        1,
+        2
+      ],
+      "atom_contacts": 3419,
+      "minimum_A": 0.7352461981889751
+    }
+  ],
+  "motif_rmsd_A": 0.02449028932318143,
+  "symmetry_rmsd_A": 0.02425122062842298,
+  "network_components": 1,
+  "network_spans_layers": true,
+  "network": "runs/thin7_f0_len35_slack20/stack_cache/f1715368c8c7_job_00003_job_00003_thin7_f0_len35_slack20_0_model_0_r16_t15/e97ed8458d1cf4ef/network.json"
+}

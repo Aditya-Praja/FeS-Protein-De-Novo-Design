@@ -1,0 +1,86 @@
+{
+  "inputs": {
+    "runs/thin7_f0_len35_slack20/motif_validation/9390060fe3538536/validation.json": "757188ea5ea4cd512b03dcca15d77d9fe243eb85974211dce2e26b24d8a90cea",
+    "runs/thin7_f0_len35_slack20/rfd_inputs/2785a7673026e01f/symmetric_motif.pdb": "5a77fd19ffba0bf3d27ccb02326ee3d27432a496f1e2bff552d61af71f129911",
+    "runs/thin7_f0_len35_slack20/rfd_outputs/job_00003/job_00003_thin7_f0_len35_slack20_0_model_0.cif.gz": "f1715368c8c76aab66ce5bf06511368cab0420721d876b636be2bdcd9366c56f",
+    "runs/thin7_f0_len35_slack20/rfd_outputs/job_00003/job_00003_thin7_f0_len35_slack20_0_model_0.json": "e5dfaa404ceb210a9f4e2b19968935b33038663fbecd89542aa70e63f75950e8"
+  },
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "thin7_f0_len35_slack20",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      330,
+      330,
+      0
+    ],
+    "length": 35,
+    "flank": 0,
+    "indexed": true,
+    "gap_slack": 20,
+    "dihedral": false,
+    "layer_gap_A": 16.0,
+    "designs": 5,
+    "seed": 9200,
+    "rises_A": [
+      14,
+      16,
+      17,
+      18,
+      20
+    ],
+    "twists_deg": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "layers": 3,
+    "clash_A": 1.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "ring_min_neighbour_contacts": 20,
+    "ring_max_rfd3_clashes": 4,
+    "ring_require_network": true,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "code": {
+    "cli.py": "70ecc42bcf869d7b6abb50e4f23cd39f3d1e78c5daebc06f2298bf5650ced91f",
+    "ranking.py": "5b674a3ea67695ec7b00e534cff51b6b3ac596495709d60441517f333fc4a120",
+    "ligandmpnn_inputs.py": "4fa15dea4373d8d7ab49b4e955654da6198f9358f0b602979b0d6f1472fc0902",
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "symmetry.py": "cf953cf1c8ad24748641d43b034198fba6b063837e536c3799fdf7c9e908acf5",
+    "cofactor_network.py": "9fef8433e9c445740729428c58b3ac7cc0800dfb9433687b003097358673c48a",
+    "geometry.py": "ddb4047ef339993eb3a776b4488b28dc53eedeb47b4b9210a616bc20c1297463",
+    "config.py": "f82bdece3a8cf289876a6183aa7811d22b3820802dd593638c52c6f8f1249ea9",
+    "structures.py": "58cee5ad0725208affc32c6ac19fd1a421a5f818a4f34643a43229b23754ee99",
+    "evaluation.py": "3e5749e95ef7710bab9e7fb3ad5bc3d792348163375b820f67614d520b623aaf",
+    "state.py": "d74184c35f789d3358249b1e01e85e88b4443660fef9de26484aa33c195923e5",
+    "ring_selection.py": "1a19cf247886e4c8763c02ebfbe37be720f73192914d4d691daea5a72dc70391",
+    "rfd3.py": "fd933b6f14034bf3da0045a2f997c9edc08a2cc8347fee90d7e10727ed3cd61c",
+    "motif.py": "ba5187ef9a0c5d2a838bc3f913569985e02f4d370d0cc017d3419dd862598b0f"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "biopython": "1.85"
+  },
+  "status": "complete",
+  "outputs": {
+    "runs/thin7_f0_len35_slack20/design_cache/f1715368c8c7_job_00003_job_00003_thin7_f0_len35_slack20_0_model_0/becf0bada10ac75c/record.json": "53630012c24debfcc0d87a7f10d7213307e815b9505071adf8e8ea32f5e37d17",
+    "runs/thin7_f0_len35_slack20/design_cache/f1715368c8c7_job_00003_job_00003_thin7_f0_len35_slack20_0_model_0/becf0bada10ac75c/structure.cif": "ec8883a2ecb773d0680798ef1797d27da0f16b513edd44b758172cf1c9b08fc2"
+  }
+}
