@@ -1,0 +1,125 @@
+"""Fold LigandMPNN-designed sequences with RF3 and check they return to the designed ring.
+
+This is the independent test of the geometric pipeline: the prediction starts from sequence plus the
+Fe2S2 composition, with no structural template, so it does not see the designed backbone.
+
+usage (repo root, pinned RFD3 env active):
+  foundry install rf3 --checkpoint-dir ~/foundry_checkpoints        # one-time
+  python scripts/cluster/validate_designs.py --run-id et1_r10_o [--top 4] [--prepare-only]
+
+For each design it takes the best `--top` sequences by LigandMPNN confidence, writes one RF3 input JSON
+per run, and calls `rf3 fold`. Predictions land in runs/<run>/validation/<stage hash>/predictions/.
+Compare them with scripts/compare_predictions.py.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--run-id", required=True)
+parser.add_argument("--context", choices=["ring", "monomer"], default="ring")
+parser.add_argument("--stage", default="ligandmpnn_ring_inputs")
+parser.add_argument("--top", type=int, default=4, help="sequences per design, best confidence first")
+parser.add_argument("--order", type=int, default=4, help="protein chains per ring")
+parser.add_argument("--bond-cys", action="store_true",
+                    help="declare Cys SG-Fe coordination bonds instead of letting RF3 place the cluster unaided")
+parser.add_argument("--prepare-only", action="store_true", help="write the RF3 input JSON and stop")
+args = parser.parse_args()
+
+CHAINS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def read_fasta(path):
+    """[(header, sequence)] from a LigandMPNN FASTA; the first record is the input sequence."""
+    records, name, chunks = [], None, []
+    for line in Path(path).read_text().splitlines():
+        if line.startswith(">"):
+            if name is not None:
+                records.append((name, "".join(chunks)))
+            name, chunks = line[1:], []
+        elif line.strip():
+            chunks.append(line.strip())
+    if name is not None:
+        records.append((name, "".join(chunks)))
+    return records
+
+
+def confidence(header):
+    for field in header.split(","):
+        key, _, value = field.partition("=")
+        if key.strip() == "confidence":
+            return float(value)
+    return float("nan")
+
+
+pointer = json.loads(Path("runs", args.run_id, f"{args.stage}.json").read_text())
+folder = Path(pointer["directory"])
+candidates = json.loads((folder / "candidates.json").read_text())
+
+entries, index = [], []
+for item in candidates:
+    design = item.get("design") or item["candidate"]
+    context = folder / design / args.context
+    fasta = context / "future_sequences" / "assembly.fa"
+    if not fasta.is_file():
+        print(f"  skipping {design}: no sequences yet ({fasta})", file=sys.stderr)
+        continue
+    constraints = json.loads((context / "constraints.json").read_text())
+    fixed = constraints["fixed_residues"]
+    records = [r for r in read_fasta(fasta) if "sequence_recovery" in r[0]]  # drop the input record
+    records.sort(key=lambda r: -confidence(r[0]))
+    n_chains = len({label[0] for label in constraints["equivalent_positions"][0]})
+    for rank, (header, sequence) in enumerate(records[: args.top]):
+        # The tied chains repeat one sequence; take a single subunit back out.
+        subunit = sequence[: len(sequence) // n_chains] if n_chains > 1 else sequence
+        protein_chains = list(CHAINS[: args.order])
+        ligand_chains = list(CHAINS[args.order : 2 * args.order])
+        name = f"{design}__seq{rank}"
+        entry = {
+            "name": name,
+            "components": [
+                {"seq": subunit, "chain_id": protein_chains},
+                {"ccd_code": "FES", "chain_id": ligand_chains},
+            ],
+        }
+        if args.bond_cys:
+            positions = sorted(int(label[1:]) for label in fixed if label[0] == protein_chains[0])
+            entry["bonds"] = [
+                [f"{chain}/CYS/{position}/SG", f"{ligand}/FES/1/{'FE1' if n < 2 else 'FE2'}"]
+                for chain, ligand in zip(protein_chains, ligand_chains)
+                for n, position in enumerate(positions)
+            ]
+        entries.append(entry)
+        index.append(dict(name=name, design=design, rank=rank, header=header,
+                          subunit_length=len(subunit), confidence=confidence(header)))
+
+if not entries:
+    sys.exit("No designed sequences found. Run scripts/cluster/run_ligandmpnn.py first")
+
+out = Path("runs", args.run_id, "validation")
+out.mkdir(parents=True, exist_ok=True)
+inputs_path, index_path = out / f"rf3_inputs_{args.context}.json", out / f"rf3_index_{args.context}.json"
+inputs_path.write_text(json.dumps(entries, indent=1))
+index_path.write_text(json.dumps(index, indent=1))
+print(f"{len(entries)} sequences from {len(candidates)} designs -> {inputs_path}")
+if args.prepare_only:
+    sys.exit(0)
+
+checkpoint = os.environ.get("RF3_CHECKPOINT")
+if not checkpoint:  # foundry names the file e.g. rf3_foundry_01_24_latest_remapped.ckpt
+    found = sorted((Path.home() / "foundry_checkpoints").glob("rf3*.ckpt"))
+    checkpoint = str(found[-1]) if found else ""
+if not checkpoint or not Path(checkpoint).is_file():
+    sys.exit("No RF3 checkpoint. Run: foundry install rf3 --checkpoint-dir ~/foundry_checkpoints "
+             "(or set RF3_CHECKPOINT)")
+if not shutil.which("rf3"):
+    sys.exit("`rf3` not on PATH. Activate the pinned RFD3 environment")
+predictions = out / f"predictions_{args.context}"
+command = ["rf3", "fold", f"inputs={inputs_path}", f"out_dir={predictions}",
+           f"ckpt_path={checkpoint}", "skip_existing=True"]
+print(" ".join(command), flush=True)
+sys.exit(subprocess.run(command, check=False).returncode)
