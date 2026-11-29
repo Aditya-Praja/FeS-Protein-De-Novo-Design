@@ -27,10 +27,18 @@ def main(runs):
         for r in bad:
             print("  ", r["design"][-34:], "->", "; ".join(r["reasons"])[:200])
         for r in rings:
-            interfaces = [i["contacts"] for i in r["interfaces"]]
+            # Only chains that are neighbours around the ring: diagonal pairs (A/C, B/D) are 0 by geometry
+            # and dragged the reported minimum to 0 for every design.
+            chains = [m["chain"] for m in r["monomers"]]
+            by_pair = {frozenset(i["chains"]): i["contacts"] for i in r["interfaces"]}
+            neighbours = [
+                by_pair[frozenset((chains[i], chains[(i + 1) % len(chains)]))]
+                for i in range(len(chains))
+            ]
             print(
-                f"   {r['design'][-26:]}  symRMSD {r['symmetry_rmsd_A']:.3f}  ring contacts min/max {min(interfaces)}/{max(interfaces)}"
-                f"  diameter {r['ring_diameter_CA_A']:.1f}  thickness {r['ring_thickness_CA_A']:.1f}"
+                f"   {r['design'][-26:]}  symRMSD {r['symmetry_rmsd_A']:.3f}  neighbour contacts min/max "
+                f"{min(neighbours)}/{max(neighbours)}  diameter {r['ring_diameter_CA_A']:.1f}"
+                f"  thickness {r['ring_thickness_CA_A']:.1f}"
             )
         rows = list(csv.DictReader(open(latest(run, "ranked_candidates") / "all.csv")))
         per = collections.defaultdict(lambda: [0, 0])
