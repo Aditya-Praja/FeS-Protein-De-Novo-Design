@@ -3,7 +3,9 @@
 usage: python scripts/compare_predictions.py --run-id et1_r10_o      (repo root, pinned env)
 
 Writes docs/analysis/<run>_validation.csv and prints a table. For each prediction it reports:
-  plddt            mean predicted-confidence annotation from the B-factor column (higher is better)
+  plddt/ptm/iptm   RF3's own confidence summary (0-1). plddt is local per-residue confidence; ptm is
+                   fold confidence; iptm is confidence in the chain-chain arrangement, so it is the one
+                   that speaks to the ring assembly. Low iptm means RF3 does not believe the oligomer.
   ring_rmsd_A      CA RMSD of the whole ring, predicted onto designed, after rigid superposition
   chain_rmsd_A     best per-chain CA RMSD (fold accuracy of one subunit, ignoring ring assembly)
   cys_fe_A         largest "nearest Fe" distance over the coordinating Cys SG atoms in the prediction
@@ -70,10 +72,14 @@ def main():
         if not found:
             rows.append(dict(item, status="no prediction"))
             continue
+        summary = {}
+        for path in glob.glob(str(Path(found[0]).parent / "*_summary_confidences.json")):
+            summary = json.loads(Path(path).read_text())
+            break
         predicted = load(found[0])
         reference = load(designs[item["design"]]["structure"])
         pred_chains, ref_chains = protein_chains(predicted), protein_chains(reference)
-        plddt = float(np.mean([a.bfactor for a in predicted.get_atoms()]))
+        plddt = summary.get("overall_plddt", float(np.mean([a.bfactor for a in predicted.get_atoms()])))
         pred_ring = np.concatenate([ca_coords(c) for c in pred_chains])
         ref_ring = np.concatenate([ca_coords(c) for c in ref_chains])
         ring_rmsd = kabsch(pred_ring, ref_ring) if pred_ring.shape == ref_ring.shape else None
@@ -103,7 +109,9 @@ def main():
             edge = pairs[len(fes) - 1] if len(pairs) >= len(fes) else pairs[-1]  # ring has n neighbour pairs
         rows.append(dict(
             item, status="ok", n_chains=len(pred_chains), n_clusters=len(fes),
-            plddt=round(plddt, 1),
+            plddt=round(float(plddt), 3),
+            ptm=None if "ptm" not in summary else round(summary["ptm"], 3),
+            iptm=None if "iptm" not in summary else round(summary["iptm"], 3),
             ring_rmsd_A=None if ring_rmsd is None else round(ring_rmsd, 2),
             chain_rmsd_A=None if chain_rmsd is None else round(chain_rmsd, 2),
             cys_fe_A=None if cys_fe is None else round(cys_fe, 2),
@@ -119,15 +127,15 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
-    print(f"{'design':>20} {'seq':>4} {'conf':>5} {'plddt':>6} {'ringRMSD':>9} {'chainRMSD':>10} "
-          f"{'cys-Fe':>7} {'edge':>6} {'net':>4} {'site':>5}")
+    print(f"{'design':>20} {'seq':>4} {'conf':>5} {'plddt':>6} {'ptm':>5} {'iptm':>5} {'ringRMSD':>9} "
+          f"{'chainRMSD':>10} {'cys-Fe':>7} {'edge':>6} {'net':>4} {'site':>5}")
     for r in rows:
         if r["status"] != "ok":
             print(f"{r['design'][-20:]:>20} {r['rank']:>4}   ---  {r['status']}")
             continue
         fmt = lambda v, w=9, p=2: f"{v:>{w}.{p}f}" if isinstance(v, float) else f"{'n/a':>{w}}"
-        print(f"{r['design'][-20:]:>20} {r['rank']:>4} {r['confidence']:>5.2f} {r['plddt']:>6.1f} "
-              f"{fmt(r['ring_rmsd_A'])} {fmt(r['chain_rmsd_A'], 10)} {fmt(r['cys_fe_A'], 7)} "
+        print(f"{r['design'][-20:]:>20} {r['rank']:>4} {r['confidence']:>5.2f} {r['plddt']:>6.2f} "
+              f"{fmt(r.get('ptm'), 5)} {fmt(r.get('iptm'), 5)} {fmt(r['ring_rmsd_A'])} {fmt(r['chain_rmsd_A'], 10)} {fmt(r['cys_fe_A'], 7)} "
               f"{fmt(r['cluster_edge_A'], 6, 1)} {str(r['network_ok']):>4} {str(r['cys_site_ok']):>5}")
     print(f"\nwrote docs/analysis/{args.run_id}_validation.csv")
 
