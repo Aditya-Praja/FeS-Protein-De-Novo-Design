@@ -1,0 +1,78 @@
+{
+    "diffused_index_map": {
+        "A40": "H7",
+        "A45": "H12",
+        "A48": "H15",
+        "A78": "H43"
+    },
+    "metrics": {
+        "max_ca_deviation": 0.0946645736694336,
+        "n_chainbreaks": 0,
+        "n_clashing.interresidue_clashes_w_sidechain": 0,
+        "n_clashing.interresidue_clashes_w_backbone": 0,
+        "n_clashing.ligand_clashes": 0,
+        "n_clashing.ligand_min_distance": 2.9034178256988525,
+        "non_loop_fraction": 0.08705357142857142,
+        "loop_fraction": 0.9129464285714286,
+        "helix_fraction": 0.0,
+        "sheet_fraction": 0.08705357142857142,
+        "num_ss_elements": 8,
+        "radius_of_gyration": 22.48825716892362,
+        "alanine_content": 0.31666666666666665,
+        "glycine_content": 0.18333333333333332,
+        "num_residues": 480,
+        "diffused_com": [
+            0.00020490217139013112,
+            0.0012472536182031035,
+            -0.0003477586433291435
+        ],
+        "fixed_com": [
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "specification": {
+        "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4h_g14_len60/rfd_inputs/5a0162210f16e310/symmetric_motif.pdb",
+        "contig": "3-38,A40,4,A45,2,A48,9-29,A78,3-38",
+        "length": "60",
+        "ligand": "FES",
+        "allow_ligand_on_existing_chain": true,
+        "extra": {
+            "example": "d4h_g14_len60",
+            "task_name": "job_00005_d4h_g14_len60",
+            "sampled_contig": "6P,A40,4P,A45,2P,A48,27P,A78,17P",
+            "num_tokens_in": 488,
+            "num_residues_in": 488,
+            "num_chains": 16,
+            "num_atoms": 2464,
+            "num_residues": 77,
+            "example_id": "job_00005_d4h_g14_len60_0"
+        },
+        "select_fixed_atoms": {
+            "A40": "N,CA,C,O,CB,SG",
+            "A45": "N,CA,C,O,CB,SG",
+            "A48": "N,CA,C,O,CB,SG",
+            "A78": "N,CA,C,O,CB,SG",
+            "FES": "ALL"
+        },
+        "select_unfixed_sequence": false,
+        "symmetry": {
+            "id": "D4"
+        }
+    },
+    "ckpt_path": "/home/ap4801/foundry_checkpoints/rfd3_latest.ckpt",
+    "seed": 7705,
+    "inference_settings": {
+        "mode": "fast",
+        "execution_path": "legacy",
+        "random_stream": "legacy_global",
+        "pooling": "fp32_mean",
+        "compile_model": true,
+        "compile_cuda_graphs": true,
+        "inference_batch_size": 1,
+        "kernel_backend": "torch",
+        "dense_attention_backend": "vanilla",
+        "inference_cuda_graph": false
+    }
+}

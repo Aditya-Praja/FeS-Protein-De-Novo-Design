@@ -1,6 +1,6 @@
 {
   "d4e_small_probe": {
-    "input": "/Users/adityaprajapati/Documents/De Novo Design/Fe-S-De-Novo-Design/runs/d4e_small_probe/rfd_inputs/19dd50850bf380fd/symmetric_motif.pdb",
+    "input": "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4e_small_probe/rfd_inputs/19dd50850bf380fd/symmetric_motif.pdb",
     "ligand": "FES",
     "contig": "3-18,A40,4,A45,2,A48,9-29,A78,3-18",
     "length": 40,
