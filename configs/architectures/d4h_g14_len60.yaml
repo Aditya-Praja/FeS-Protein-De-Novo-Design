@@ -1,0 +1,18 @@
+run_id: d4h_g14_len60
+order: 4
+dihedral: true
+layer_gap_A: 14.0
+radius_A: 11.0
+orientation_deg: [210, 330, 270]
+length: 60
+flank: 0
+indexed: true
+gap_slack: 20
+designs: 10
+seed: 7700
+# Scaled from d4e_small_probe, the first D4 design that gave a clean two-ring assembly
+# (3.41 A inter-ring contact, 11.6 A cross-ring cluster edge, Fe-S network connected).
+# Screen with scripts/analyze_dihedral_runs.py, not process-rfd.
+rises_A: [14]
+twists_deg: [0]
+layers: 2

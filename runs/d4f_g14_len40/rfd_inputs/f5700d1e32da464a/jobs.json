@@ -1,0 +1,62 @@
+[
+  {
+    "index": 0,
+    "seed": 7500,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00000"
+  },
+  {
+    "index": 1,
+    "seed": 7501,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00001"
+  },
+  {
+    "index": 2,
+    "seed": 7502,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00002"
+  },
+  {
+    "index": 3,
+    "seed": 7503,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00003"
+  },
+  {
+    "index": 4,
+    "seed": 7504,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00004"
+  },
+  {
+    "index": 5,
+    "seed": 7505,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00005"
+  },
+  {
+    "index": 6,
+    "seed": 7506,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00006"
+  },
+  {
+    "index": 7,
+    "seed": 7507,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00007"
+  },
+  {
+    "index": 8,
+    "seed": 7508,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00008"
+  },
+  {
+    "index": 9,
+    "seed": 7509,
+    "inputs": "runs/d4f_g14_len40/rfd_inputs/f5700d1e32da464a/inputs.json",
+    "out_dir": "runs/d4f_g14_len40/rfd_outputs/job_00009"
+  }
+]
