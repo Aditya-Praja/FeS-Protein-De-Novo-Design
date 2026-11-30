@@ -1,0 +1,33 @@
+[
+ {
+  "name": "job_00000__seq0",
+  "components": [
+   {
+    "seq": "GPDMDIPARNCANGVCIACVLPAMMNQGIGGCFLEEMKEI",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P"
+    ]
+   }
+  ]
+ }
+]

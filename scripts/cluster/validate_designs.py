@@ -21,7 +21,8 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--run-id", required=True)
-parser.add_argument("--context", choices=["ring", "monomer"], default="ring")
+parser.add_argument("--context", default="ring",
+                    help="prepared context: ring, monomer, or assembly (D-symmetric; use --order 8 for D4)")
 parser.add_argument("--stage", default="ligandmpnn_ring_inputs")
 parser.add_argument("--top", type=int, default=4, help="sequences per design, best confidence first")
 parser.add_argument("--order", type=int, default=4, help="protein chains per ring")

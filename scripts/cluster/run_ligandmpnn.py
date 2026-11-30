@@ -20,7 +20,8 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--run-id", required=True)
-parser.add_argument("--context", choices=["ring", "monomer"], default="ring")
+parser.add_argument("--context", default="ring",
+                    help="subfolder holding the prepared context: ring, monomer, or assembly (D-symmetric)")
 parser.add_argument("--stage", default="ligandmpnn_ring_inputs", help="stage holding the prepared contexts")
 parser.add_argument("--batch-size", type=int, default=8)
 parser.add_argument("--batches", type=int, default=4, help="sequences per design = batch-size x batches")

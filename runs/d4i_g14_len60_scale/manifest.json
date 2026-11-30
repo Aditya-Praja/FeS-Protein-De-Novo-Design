@@ -1,0 +1,50 @@
+{
+  "config": {
+    "source": "data/raw_pdb/1off.pdb",
+    "motif": "data/motifs/1off_2fe2s/motif.pdb",
+    "metadata": "data/motifs/1off_2fe2s/metadata.json",
+    "context": "data/motifs/1off_2fe2s_f2/rfdiffusion_input.pdb",
+    "run_id": "d4i_g14_len60_scale",
+    "order": 4,
+    "radius_A": 11.0,
+    "orientation_deg": [
+      210,
+      330,
+      270
+    ],
+    "length": 60,
+    "flank": 0,
+    "indexed": true,
+    "gap_slack": 20,
+    "dihedral": true,
+    "layer_gap_A": 14.0,
+    "designs": 50,
+    "seed": 7800,
+    "rises_A": [
+      14
+    ],
+    "twists_deg": [
+      0
+    ],
+    "layers": 2,
+    "clash_A": 1.5,
+    "interlayer_clash_A": 2.5,
+    "contact_A": 5.0,
+    "network_edge_A": 14.0,
+    "max_motif_rmsd_A": 1.0,
+    "max_symmetry_rmsd_A": 1.0,
+    "min_axial_contacts": 1,
+    "min_ring_contacts": 1,
+    "require_network_path": false,
+    "top_k": 5,
+    "ring_min_neighbour_contacts": 20,
+    "ring_max_rfd3_clashes": 4,
+    "ring_require_network": true,
+    "weights": {
+      "axial_contacts": 1.0,
+      "motif_rmsd_A": -10.0
+    }
+  },
+  "inputs": "runs/d4i_g14_len60_scale/rfd_inputs/d2ab03fbdeb49603",
+  "rfd3_revision": "a13b299a05897b951ea28b65e977eebb984380bc"
+}

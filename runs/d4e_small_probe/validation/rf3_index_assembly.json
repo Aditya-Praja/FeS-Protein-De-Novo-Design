@@ -1,0 +1,10 @@
+[
+ {
+  "name": "job_00000__seq0",
+  "design": "job_00000",
+  "rank": 0,
+  "header": "assembly_b0_d1, confidence=0.9279, ligand_interface_confidence=0.9067, sequence_recovery=0.3889, ligand_interface_sequence_recovery=0.2222",
+  "subunit_length": 40,
+  "confidence": 0.9279
+ }
+]

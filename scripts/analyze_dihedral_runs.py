@@ -23,7 +23,9 @@ from fes_wire import cofactor_network  # noqa: E402
 from fes_wire.structures import BACKBONE, cofactors, coords, protein, read  # noqa: E402
 
 EDGE_CUTOFF = 14.0
-CLASH = 1.5
+CLASH = 2.5          # closest allowed approach between the two rings; 1.5 A passes overlapping layers
+MIN_CROSS_CONTACTS = 10  # a connected cluster network means little if no protein bridges the rings
+MAX_CROSS_CONTACTS = 1000  # far above this the two "rings" are interdigitated, not stacked layers
 
 
 def analyze(structure, cfg):
@@ -106,7 +108,13 @@ def main(runs):
                 and result["breaks_per_chain"] <= 1
                 and result["min_atom_distance_between_rings_A"] >= CLASH
             )
+            # A real two-ring assembly also needs protein actually bridging the rings, and not so much
+            # contact that the layers have merged into one body.
+            result["real_interface"] = int(
+                MIN_CROSS_CONTACTS <= result["backbone_contacts_between_rings"] <= MAX_CROSS_CONTACTS
+            )
             result["usable_and_connected"] = int(result["usable"] and result["network_connected"])
+            result["qualifying"] = int(result["usable_and_connected"] and result["real_interface"])
             rows.append(result)
     out = Path("docs/analysis")
     out.mkdir(parents=True, exist_ok=True)
@@ -116,8 +124,8 @@ def main(runs):
         writer.writerows(rows)
     med = lambda rs, k: f"{st.median(r[k] for r in rs):g}"
     lines = [
-        "| run | gap (Å) | radius (Å) | n | breaks / chain | min atom distance between rings (Å) | cross-ring cluster edge (Å) | cross-ring contacts | ring thickness (Å) | usable | usable + Fe-S connected |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| run | gap (Å) | radius (Å) | n | breaks / chain | min atom distance between rings (Å) | cross-ring cluster edge (Å) | cross-ring contacts | ring thickness (Å) | usable | usable + Fe-S connected | qualifying |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for run in runs:
         rs = [r for r in rows if r["run"] == run]
@@ -126,7 +134,8 @@ def main(runs):
                 f"| `{run}` | {rs[0]['layer_gap_A']:g} | {rs[0]['radius_A']:g} | {len(rs)} | {med(rs,'breaks_per_chain')} | "
                 f"{med(rs,'min_atom_distance_between_rings_A')} | {med(rs,'min_cluster_edge_between_rings_A')} | "
                 f"{med(rs,'backbone_contacts_between_rings')} | {med(rs,'thickness_ring0_A')} | "
-                f"{sum(r['usable'] for r in rs)}/{len(rs)} | {sum(r['usable_and_connected'] for r in rs)}/{len(rs)} |"
+                f"{sum(r['usable'] for r in rs)}/{len(rs)} | {sum(r['usable_and_connected'] for r in rs)}/{len(rs)} | "
+                f"**{sum(r['qualifying'] for r in rs)}/{len(rs)}** |"
             )
     (out / "d4_run_summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

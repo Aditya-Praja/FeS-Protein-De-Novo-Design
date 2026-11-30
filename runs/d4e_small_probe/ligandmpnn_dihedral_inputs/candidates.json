@@ -1,0 +1,10 @@
+[
+  {
+    "design": "job_00000",
+    "assembly": "runs/d4e_small_probe/ligandmpnn_dihedral_inputs/job_00000/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 4.0,
+    "min_distance_between_rings_A": 2.62,
+    "cross_ring_cluster_edge_A": 11.6
+  }
+]

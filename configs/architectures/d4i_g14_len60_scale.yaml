@@ -1,0 +1,18 @@
+run_id: d4i_g14_len60_scale
+order: 4
+dihedral: true
+layer_gap_A: 14.0
+radius_A: 11.0
+orientation_deg: [210, 330, 270]
+length: 60
+flank: 0
+indexed: true
+gap_slack: 20
+designs: 50
+seed: 7800
+# Scale-up of d4h_g14_len60, the best D4 setting: 6/10 designs had a real cross-ring interface
+# (>=10 backbone contacts) with clean packing (>=2.5 A closest approach) and a connected Fe-S network.
+# Screen with scripts/analyze_dihedral_runs.py, not process-rfd.
+rises_A: [14]
+twists_deg: [0]
+layers: 2
