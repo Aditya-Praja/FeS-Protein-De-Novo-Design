@@ -1,0 +1,17 @@
+run_id: d4e_small_probe
+order: 4
+dihedral: true
+layer_gap_A: 14.0
+radius_A: 11.0
+orientation_deg: [210, 330, 270]
+length: 40
+flank: 0
+indexed: true
+gap_slack: 20
+designs: 1
+seed: 7400
+# Cheap D4 probe: 8 chains x 40 residues (320) instead of 800, to tell a D4 logic failure
+# from a size/memory failure. Screen with scripts/analyze_dihedral_runs.py, not process-rfd.
+rises_A: [14]
+twists_deg: [0]
+layers: 2
