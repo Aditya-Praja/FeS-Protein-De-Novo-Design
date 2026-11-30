@@ -169,3 +169,5 @@ runs/**/rfd_outputs/
 runs/**/design_cache/
 runs/**/ring_cache/
 runs/**/stack_cache/
+
+docs/analysis/projet_log.md
