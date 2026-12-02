@@ -61,7 +61,23 @@ def main():
 
     run = Path("runs", args.run_id)
     index = json.loads((run / "validation" / f"rf3_index_{args.context}.json").read_text())
-    designs = {r["design"]: r for r in json.loads((Path(json.loads((run / "processed.json").read_text())["directory"]) / "designs.json").read_text())}
+    # C-symmetric runs go through `process-rfd`, which normalises each design and records it in
+    # designs.json. D-symmetric runs never do (process-rfd expects C<order>), so fall back to the raw
+    # RFD3 output for the design's job directory.
+    designs = {}
+    pointer = run / "processed.json"
+    if pointer.is_file():
+        folder = Path(json.loads(pointer.read_text())["directory"])
+        designs = {r["design"]: r["structure"] for r in json.loads((folder / "designs.json").read_text())}
+
+    def reference_path(design):
+        if design in designs:
+            return designs[design]
+        found = sorted(glob.glob(str(run / "rfd_outputs" / design / "*_model_*.cif.gz")))
+        if not found:
+            raise FileNotFoundError(f"No reference structure for {design}")
+        return found[0]
+
     predictions = run / "validation" / f"predictions_{args.context}"
     rows = []
     for item in index:
@@ -77,7 +93,7 @@ def main():
             summary = json.loads(Path(path).read_text())
             break
         predicted = load(found[0])
-        reference = load(designs[item["design"]]["structure"])
+        reference = load(reference_path(item["design"]))
         pred_chains, ref_chains = protein_chains(predicted), protein_chains(reference)
         plddt = summary.get("overall_plddt", float(np.mean([a.bfactor for a in predicted.get_atoms()])))
         pred_ring = np.concatenate([ca_coords(c) for c in pred_chains])
