@@ -124,22 +124,38 @@ if args.prepare_only:
 # foundry names the file e.g. rf3_foundry_01_24_latest_remapped.ckpt, but installs it under whichever
 # --checkpoint-dir it was given. This repo uses two conventions (configs/cluster/della.env points at
 # ~/.foundry/checkpoints, cluster/setup_della_env.sh at ~/foundry_checkpoints), so look in both.
-CHECKPOINT_DIRS = [
-    Path.home() / "foundry_checkpoints",
-    Path.home() / ".foundry" / "checkpoints",
-    Path("/scratch/gpfs") / os.environ.get("USER", "") / "foundry_checkpoints",
-]
+def checkpoint_dirs():
+    """Home conventions, plus any foundry_checkpoints/ above the repo (clusters nest scratch per group,
+    e.g. /scratch/gpfs/<group>/<user>, so the location cannot be guessed from $USER alone)."""
+    dirs = [Path.home() / "foundry_checkpoints", Path.home() / ".foundry" / "checkpoints"]
+    for ancestor in Path.cwd().resolve().parents:
+        dirs.append(ancestor / "foundry_checkpoints")
+        if ancestor == Path(ancestor.root):
+            break
+    seen, unique = set(), []
+    for d in dirs:
+        if d not in seen:
+            seen.add(d)
+            unique.append(d)
+    return unique
+
+
+CHECKPOINT_DIRS = checkpoint_dirs()
 checkpoint = os.environ.get("RF3_CHECKPOINT", "")
 if not checkpoint:
     found = sorted(p for directory in CHECKPOINT_DIRS for p in directory.glob("rf3*.ckpt"))
     checkpoint = str(found[-1]) if found else ""
 if not checkpoint or not Path(checkpoint).is_file():
-    searched = "\n".join(f"  {d}" + ("" if d.is_dir() else "   (no such directory)") for d in CHECKPOINT_DIRS)
+    searched = "\n".join(f"  {d}" + ("" if d.is_dir() else "   (no such directory)")
+                         for d in CHECKPOINT_DIRS if d.is_dir() or d.parent.is_dir())
+    writable = next((a for a in Path.cwd().resolve().parents if os.access(a, os.W_OK)), Path.home())
     sys.exit(
-        f"No RF3 checkpoint found. Searched $RF3_CHECKPOINT and:\n{searched}\n"
-        "If it is installed elsewhere:  export RF3_CHECKPOINT=/path/to/rf3_*.ckpt\n"
-        "To find it:  find ~ /scratch/gpfs/$USER -name 'rf3*.ckpt' -size +1G 2>/dev/null\n"
-        "To install:  foundry install rf3 --checkpoint-dir /scratch/gpfs/$USER/foundry_checkpoints"
+        f"No RF3 checkpoint found. Searched $RF3_CHECKPOINT and:\n{searched}\n\n"
+        "If it is installed elsewhere:\n"
+        "  find ~ $(df --output=target . | tail -1) -name 'rf3*.ckpt' -size +1G 2>/dev/null\n"
+        "  export RF3_CHECKPOINT=/path/to/rf3_*.ckpt\n\n"
+        f"To install it (~3 GB; this directory is writable and on the same filesystem as the repo):\n"
+        f"  foundry install rf3 --checkpoint-dir {writable}/foundry_checkpoints"
     )
 print(f"RF3 checkpoint: {checkpoint}", flush=True)
 if not shutil.which("rf3"):
