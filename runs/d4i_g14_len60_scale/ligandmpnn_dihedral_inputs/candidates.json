@@ -1,0 +1,82 @@
+[
+  {
+    "design": "job_00039",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00039/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 410.0,
+    "min_distance_between_rings_A": 2.41,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00008",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00008/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 398.0,
+    "min_distance_between_rings_A": 2.32,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00049",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00049/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 370.0,
+    "min_distance_between_rings_A": 2.33,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00003",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00003/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 279.0,
+    "min_distance_between_rings_A": 2.36,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00030",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00030/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 276.0,
+    "min_distance_between_rings_A": 2.77,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00024",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00024/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 260.0,
+    "min_distance_between_rings_A": 2.22,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00035",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00035/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 130.0,
+    "min_distance_between_rings_A": 2.37,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00016",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00016/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 124.0,
+    "min_distance_between_rings_A": 2.48,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00048",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00048/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 78.0,
+    "min_distance_between_rings_A": 3.0,
+    "cross_ring_cluster_edge_A": 11.6
+  },
+  {
+    "design": "job_00012",
+    "assembly": "runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs/job_00012/assembly/assembly.pdb",
+    "chains": 8,
+    "cross_ring_contacts": 68.0,
+    "min_distance_between_rings_A": 2.89,
+    "cross_ring_cluster_edge_A": 11.6
+  }
+]
