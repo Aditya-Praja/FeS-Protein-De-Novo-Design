@@ -27,6 +27,8 @@ parser.add_argument("--batch-size", type=int, default=8)
 parser.add_argument("--batches", type=int, default=4, help="sequences per design = batch-size x batches")
 parser.add_argument("--temperature", type=float, default=0.1)
 parser.add_argument("--seed", type=int, default=111)
+parser.add_argument("--resume", action="store_true",
+                    help="skip designs that already have sequences, instead of redesigning them")
 parser.add_argument("--dry-run", action="store_true")
 args = parser.parse_args()
 
@@ -47,12 +49,23 @@ if not candidates:
     sys.exit("No selected designs. Run `fes-wire select-rings` then `prepare-mpnn-rings` first")
 
 failed = []
+skipped = []
 for item in candidates:
     design = item.get("design") or item["candidate"]
     context = folder / design / args.context
     constraints = json.loads((context / "constraints.json").read_text())
     structure = context / "assembly.pdb"
     out_dir = context / "future_sequences"
+    # `mpnn` appends to its .fa, so a re-run over a populated directory silently doubles the records
+    # (identical ones, since the seed is fixed). Resume skips finished designs; otherwise start clean.
+    existing = sorted(out_dir.glob("*.fa")) if out_dir.is_dir() else []
+    if existing and any(f.stat().st_size for f in existing):
+        if args.resume:
+            skipped.append(design)
+            print(f"[{design}] {args.context}: already designed, skipping (--resume)", flush=True)
+            continue
+        if not args.dry_run:
+            shutil.rmtree(out_dir)
     chains = sorted({label[0] for label in constraints["equivalent_positions"][0]})
     command = [
         executable or "mpnn",
@@ -82,10 +95,12 @@ for item in candidates:
     if subprocess.run(command, check=False).returncode:
         failed.append(design)
 
+note = f" ({len(skipped)} skipped, already designed)" if skipped else ""
 if args.dry_run:
     print("dry run only")
 elif failed:
-    print(f"FAILED for {len(failed)}/{len(candidates)}: {', '.join(failed)}")
+    print(f"FAILED for {len(failed)}/{len(candidates)}: {', '.join(failed)}{note}")
 else:
-    print(f"done: {len(candidates)}/{len(candidates)} designs designed; sequences under {folder}/<design>/{args.context}/future_sequences")
+    print(f"done: {len(candidates) - len(skipped)}/{len(candidates)} designs designed{note}; "
+          f"sequences under {folder}/<design>/{args.context}/future_sequences")
 sys.exit(1 if failed else 0)
