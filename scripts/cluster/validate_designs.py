@@ -25,6 +25,8 @@ parser.add_argument("--context", default="ring",
                     help="prepared context: ring, monomer, or assembly (D-symmetric; use --order 8 for D4)")
 parser.add_argument("--stage", default="ligandmpnn_ring_inputs")
 parser.add_argument("--top", type=int, default=4, help="sequences per design, best confidence first")
+parser.add_argument("--designs", default="",
+                    help="comma-separated design ids to fold (default: every design in candidates.json)")
 parser.add_argument("--order", type=int, default=4, help="protein chains per ring")
 parser.add_argument("--bond-cys", action="store_true",
                     help="declare Cys SG-Fe coordination bonds instead of letting RF3 place the cluster unaided")
@@ -61,9 +63,18 @@ pointer = json.loads(Path("runs", args.run_id, f"{args.stage}.json").read_text()
 folder = Path(pointer["directory"])
 candidates = json.loads((folder / "candidates.json").read_text())
 
+wanted = {d.strip() for d in args.designs.split(",") if d.strip()}
+if wanted:
+    known = {item.get("design") or item["candidate"] for item in candidates}
+    missing = wanted - known
+    if missing:
+        sys.exit(f"Not in {folder}/candidates.json: {', '.join(sorted(missing))}")
+
 entries, index = [], []
 for item in candidates:
     design = item.get("design") or item["candidate"]
+    if wanted and design not in wanted:
+        continue
     context = folder / design / args.context
     fasta = context / "future_sequences" / "assembly.fa"
     if not fasta.is_file():
