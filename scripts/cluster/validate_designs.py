@@ -121,13 +121,27 @@ print(f"{len(entries)} sequences from {len(candidates)} designs -> {inputs_path}
 if args.prepare_only:
     sys.exit(0)
 
-checkpoint = os.environ.get("RF3_CHECKPOINT")
-if not checkpoint:  # foundry names the file e.g. rf3_foundry_01_24_latest_remapped.ckpt
-    found = sorted((Path.home() / "foundry_checkpoints").glob("rf3*.ckpt"))
+# foundry names the file e.g. rf3_foundry_01_24_latest_remapped.ckpt, but installs it under whichever
+# --checkpoint-dir it was given. This repo uses two conventions (configs/cluster/della.env points at
+# ~/.foundry/checkpoints, cluster/setup_della_env.sh at ~/foundry_checkpoints), so look in both.
+CHECKPOINT_DIRS = [
+    Path.home() / "foundry_checkpoints",
+    Path.home() / ".foundry" / "checkpoints",
+    Path("/scratch/gpfs") / os.environ.get("USER", "") / "foundry_checkpoints",
+]
+checkpoint = os.environ.get("RF3_CHECKPOINT", "")
+if not checkpoint:
+    found = sorted(p for directory in CHECKPOINT_DIRS for p in directory.glob("rf3*.ckpt"))
     checkpoint = str(found[-1]) if found else ""
 if not checkpoint or not Path(checkpoint).is_file():
-    sys.exit("No RF3 checkpoint. Run: foundry install rf3 --checkpoint-dir ~/foundry_checkpoints "
-             "(or set RF3_CHECKPOINT)")
+    searched = "\n".join(f"  {d}" + ("" if d.is_dir() else "   (no such directory)") for d in CHECKPOINT_DIRS)
+    sys.exit(
+        f"No RF3 checkpoint found. Searched $RF3_CHECKPOINT and:\n{searched}\n"
+        "If it is installed elsewhere:  export RF3_CHECKPOINT=/path/to/rf3_*.ckpt\n"
+        "To find it:  find ~ /scratch/gpfs/$USER -name 'rf3*.ckpt' -size +1G 2>/dev/null\n"
+        "To install:  foundry install rf3 --checkpoint-dir /scratch/gpfs/$USER/foundry_checkpoints"
+    )
+print(f"RF3 checkpoint: {checkpoint}", flush=True)
 if not shutil.which("rf3"):
     sys.exit("`rf3` not on PATH. Activate the pinned RFD3 environment")
 predictions = out / f"predictions_{args.context}"
