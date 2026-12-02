@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 # RF3 structure prediction of LigandMPNN-designed sequences, to test they fold back to the designed ring.
-# One-time:  foundry install rf3 --checkpoint-dir ~/foundry_checkpoints
+# One-time, and note the checkpoint is ~3 GB so /home may be too small:
+#   foundry install rf3 --checkpoint-dir /scratch/gpfs/$USER/foundry_checkpoints
+#   export RF3_CHECKPOINT=/scratch/gpfs/$USER/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt
 # Submit from the repo root (do not pass --partition on Della):
-#   sbatch --export=ALL,FES_RUN_ID=et1_r10_o cluster/slurm/validate.sbatch
-# Optional: FES_TOP=4 sequences per design.
+#   C4 ring:  sbatch --export=ALL,FES_RUN_ID=et1_r10_o cluster/slurm/validate.sbatch
+#   D4 stack: sbatch --export=ALL,FES_RUN_ID=d4i_g14_len60_scale,FES_CONTEXT=assembly,\
+#                FES_STAGE=ligandmpnn_dihedral_inputs,FES_ORDER=8,FES_DESIGNS=job_00049,job_00016 \
+#                cluster/slurm/validate.sbatch
+# Optional: FES_TOP (sequences per design, default 4), FES_BOND_CYS=1 to declare Cys SG-Fe coordination.
+# FES_ORDER must match the assembly: 4 for a C4 ring, 8 for a D4 stack. The default of 4 would silently
+# fold a four-chain ring from an eight-chain design.
 #SBATCH --job-name=fes-validate
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -20,5 +27,12 @@ cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
 [[ -x "$RFD3_ENV/bin/rf3" ]] || { echo "No rf3 CLI in $RFD3_ENV" >&2; exit 2; }
 export PATH="$RFD3_ENV/bin:$PATH"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
-python scripts/cluster/validate_designs.py --run-id "$FES_RUN_ID" --top "${FES_TOP:-4}"
-python scripts/compare_predictions.py --run-id "$FES_RUN_ID"
+context="${FES_CONTEXT:-ring}"
+args=(--run-id "$FES_RUN_ID" --top "${FES_TOP:-4}" --context "$context" --order "${FES_ORDER:-4}")
+# Plain `[[ ... ]] && args+=(...)` under `set -e` is a trap: the list returns non-zero when the test fails.
+if [[ -n "${FES_STAGE:-}" ]]; then args+=(--stage "$FES_STAGE"); fi
+if [[ -n "${FES_DESIGNS:-}" ]]; then args+=(--designs "$FES_DESIGNS"); fi
+if [[ -n "${FES_BOND_CYS:-}" ]]; then args+=(--bond-cys); fi
+
+python scripts/cluster/validate_designs.py "${args[@]}"
+python scripts/compare_predictions.py --run-id "$FES_RUN_ID" --context "$context"
