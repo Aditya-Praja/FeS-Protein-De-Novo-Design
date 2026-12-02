@@ -9,8 +9,10 @@ usage (repo root, pinned env):
   python scripts/prepare_mpnn_dihedral.py --run-id RUN_ID [--top 10]
   python scripts/cluster/run_ligandmpnn.py --run-id RUN_ID --stage ligandmpnn_dihedral_inputs --context assembly
 
-Selection: usable, Fe-S network connected, at least --min-contacts cross-ring backbone contacts and at
-least --min-distance A between the rings; ranked by cross-ring contacts.
+Selection: the `qualifying` column from analyze_dihedral_runs.py (usable, Fe-S network connected, a real
+cross-ring interface, two distinct layers, no interpenetration), ranked by cross-ring contacts.
+--min-contacts raises the interface floor above the screen's; the screen owns every other criterion, so
+the two stages cannot disagree about what qualifies.
 """
 import argparse
 import csv
@@ -31,20 +33,20 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--metrics", default="docs/analysis/d4_design_metrics.csv")
-    parser.add_argument("--min-contacts", type=float, default=10,
-                        help="minimum cross-ring backbone contacts (a real interface)")
-    parser.add_argument("--min-distance", type=float, default=2.5,
-                        help="minimum closest approach between the rings, in Angstrom")
+    parser.add_argument("--min-contacts", type=float, default=0,
+                        help="raise the cross-ring interface floor above the screen's (default: the screen's)")
     args = parser.parse_args()
 
     rows = [r for r in csv.DictReader(open(args.metrics)) if r["run"] == args.run_id]
     if not rows:
         sys.exit(f"No rows for {args.run_id} in {args.metrics}. Run scripts/analyze_dihedral_runs.py first")
+    if "qualifying" not in rows[0]:
+        sys.exit(f"{args.metrics} predates the `qualifying` column. Re-run scripts/analyze_dihedral_runs.py")
+
     def qualifies(row):
         return (
-            row["usable_and_connected"] == "1"
+            row["qualifying"] == "1"
             and float(row["backbone_contacts_between_rings"]) >= args.min_contacts
-            and float(row["min_atom_distance_between_rings_A"]) >= args.min_distance
         )
 
     selected = sorted(
@@ -52,9 +54,10 @@ def main():
         key=lambda r: -float(r["backbone_contacts_between_rings"]),
     )[: args.top]
     if not selected:
+        qualifying = sum(r["qualifying"] == "1" for r in rows)
         sys.exit(
-            f"No qualifying designs in {args.run_id} ({len(rows)} examined; needed >={args.min_contacts} "
-            f"cross-ring contacts and >={args.min_distance} A separation)"
+            f"No designs selected in {args.run_id}: {len(rows)} examined, {qualifying} qualifying, "
+            f"none with >={args.min_contacts} cross-ring contacts"
         )
 
     out = Path("runs", args.run_id, "ligandmpnn_dihedral_inputs")

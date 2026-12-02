@@ -23,9 +23,18 @@ from fes_wire import cofactor_network  # noqa: E402
 from fes_wire.structures import BACKBONE, cofactors, coords, protein, read  # noqa: E402
 
 EDGE_CUTOFF = 14.0
-CLASH = 2.5          # closest allowed approach between the two rings; 1.5 A passes overlapping layers
+# Clashes are counted, not thresholded on the single closest pair. On unrelaxed RFD3 backbones the
+# closest approach is anti-correlated with interface size (Spearman -0.40, p=0.004 over d4i's 50
+# designs): the largest interfaces carry a handful of merely tight backbone contacts, so a cutoff on
+# the minimum rejects the best designs and keeps floor-level ones. Interpenetration shows up instead
+# as many pairs below CLASH, which is what MAX_CLASH_PAIRS gates on.
+CLASH = 2.2          # a heavy-atom pair this close is a real overlap, not a tight contact
+MAX_CLASH_PAIRS = 0  # interpenetrated layers give tens of such pairs; clean interfaces give none
 MIN_CROSS_CONTACTS = 10  # a connected cluster network means little if no protein bridges the rings
 MAX_CROSS_CONTACTS = 1000  # far above this the two "rings" are interdigitated, not stacked layers
+# Thickness above this and a "ring" is a subunit smeared along z rather than a layer, which inflates
+# cross-ring contacts without making a stack. Scaled to the layer gap the run was built at.
+MAX_THICKNESS_PER_GAP = 2.0
 
 
 def analyze(structure, cfg):
@@ -41,7 +50,9 @@ def analyze(structure, cfg):
     atoms = {k: np.array([a.coord for c in members[k] for a in c.get_atoms()]) for k in (0, 1)}
     bb = {k: np.array([a.coord for c in members[k] for r in protein(c) for a in r if a.name in BACKBONE]) for k in (0, 1)}
     thickness = {k: float(np.ptp(np.array([a.coord[2] for c in members[k] for r in protein(c) for a in r if a.name == "CA"]))) for k in (0, 1)}
-    min_between = float(cKDTree(atoms[0]).query(atoms[1])[0].min())
+    separation = cKDTree(atoms[0]).query(atoms[1])[0]
+    min_between = float(separation.min())
+    clash_pairs = int((separation < CLASH).sum())
     contacts_between = int(sum(len(x) for x in cKDTree(bb[0]).query_ball_tree(cKDTree(bb[1]), 5.0)))
     # cluster graph: layer = ring, subunit = azimuth index around the axis
     centers = [coords(c).mean(0) for c in clusters]
@@ -61,6 +72,7 @@ def analyze(structure, cfg):
         thickness_ring0_A=round(thickness[0], 1),
         thickness_ring1_A=round(thickness[1], 1),
         min_atom_distance_between_rings_A=round(min_between, 2),
+        clash_pairs_between_rings=clash_pairs,
         backbone_contacts_between_rings=contacts_between,
         min_cluster_edge_within_ring_A=round(min(kinds["intra"]), 1),
         min_cluster_edge_between_rings_A=round(min(kinds["cross"]), 1),
@@ -106,7 +118,13 @@ def main(runs):
                 result["chains"] == 2 * cfg["order"]
                 and result["motif_found"] == 1.0
                 and result["breaks_per_chain"] <= 1
-                and result["min_atom_distance_between_rings_A"] >= CLASH
+                and result["clash_pairs_between_rings"] <= MAX_CLASH_PAIRS
+            )
+            # Two layers, not one subunit stretched across the gap.
+            gap = result["layer_gap_A"]
+            result["layers_distinct"] = int(
+                gap is not None
+                and max(result["thickness_ring0_A"], result["thickness_ring1_A"]) <= MAX_THICKNESS_PER_GAP * gap
             )
             # A real two-ring assembly also needs protein actually bridging the rings, and not so much
             # contact that the layers have merged into one body.
@@ -114,7 +132,9 @@ def main(runs):
                 MIN_CROSS_CONTACTS <= result["backbone_contacts_between_rings"] <= MAX_CROSS_CONTACTS
             )
             result["usable_and_connected"] = int(result["usable"] and result["network_connected"])
-            result["qualifying"] = int(result["usable_and_connected"] and result["real_interface"])
+            result["qualifying"] = int(
+                result["usable_and_connected"] and result["real_interface"] and result["layers_distinct"]
+            )
             rows.append(result)
     out = Path("docs/analysis")
     out.mkdir(parents=True, exist_ok=True)
@@ -124,17 +144,20 @@ def main(runs):
         writer.writerows(rows)
     med = lambda rs, k: f"{st.median(r[k] for r in rs):g}"
     lines = [
-        "| run | gap (Å) | radius (Å) | n | breaks / chain | min atom distance between rings (Å) | cross-ring cluster edge (Å) | cross-ring contacts | ring thickness (Å) | usable | usable + Fe-S connected | qualifying |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| run | gap (Å) | radius (Å) | n | breaks / chain | min atom distance between rings (Å) | clash pairs | cross-ring cluster edge (Å) | cross-ring contacts | ring thickness (Å) | clashing | too thick | no interface | qualifying |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for run in runs:
         rs = [r for r in rows if r["run"] == run]
         if rs:
             lines.append(
                 f"| `{run}` | {rs[0]['layer_gap_A']:g} | {rs[0]['radius_A']:g} | {len(rs)} | {med(rs,'breaks_per_chain')} | "
-                f"{med(rs,'min_atom_distance_between_rings_A')} | {med(rs,'min_cluster_edge_between_rings_A')} | "
+                f"{med(rs,'min_atom_distance_between_rings_A')} | {med(rs,'clash_pairs_between_rings')} | "
+                f"{med(rs,'min_cluster_edge_between_rings_A')} | "
                 f"{med(rs,'backbone_contacts_between_rings')} | {med(rs,'thickness_ring0_A')} | "
-                f"{sum(r['usable'] for r in rs)}/{len(rs)} | {sum(r['usable_and_connected'] for r in rs)}/{len(rs)} | "
+                f"{sum(r['clash_pairs_between_rings'] > MAX_CLASH_PAIRS for r in rs)}/{len(rs)} | "
+                f"{sum(not r['layers_distinct'] for r in rs)}/{len(rs)} | "
+                f"{sum(not r['real_interface'] for r in rs)}/{len(rs)} | "
                 f"**{sum(r['qualifying'] for r in rs)}/{len(rs)}** |"
             )
     (out / "d4_run_summary.md").write_text("\n".join(lines) + "\n")
