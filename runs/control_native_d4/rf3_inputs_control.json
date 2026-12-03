@@ -1,0 +1,56 @@
+[
+ {
+  "name": "1A92_native",
+  "components": [
+   {
+    "seq": "GREDILEQWVSGRKKLEELERDLRKLKKKIKKLEEDNPWLGNIKGIIGKY",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2Z4P_native",
+  "components": [
+   {
+    "seq": "MVTAFILMVTAAGKEREVMEKLLAMPEVKEAYVVYGEYDLIVKVETDTLKDLDQFITEKIRKMPEIQMTSTMIAI",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "7YDO_native",
+  "components": [
+   {
+    "seq": "MPFLSRLFHYGVDLALVSTCVAGIRRSSGISFEVEKIHNEDVKTAVEKYLNFGEWAFDQSSAFLGSSTWFKKV",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ }
+]

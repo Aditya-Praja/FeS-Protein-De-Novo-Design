@@ -7,6 +7,8 @@
 # /scratch/gpfs/$USER path here was wrong; validate_designs.py now derives it from the repo location.
 # Submit from the repo root (do not pass --partition on Della):
 #   C4 ring:  sbatch --export=ALL,FES_RUN_ID=et1_r10_o cluster/slurm/validate.sbatch
+#   Native D4 control (FES_CONTROL=1 ignores every other FES_* variable):
+#             sbatch --export=ALL,FES_CONTROL=1 cluster/slurm/validate.sbatch
 #   D4 stack: sbatch --export=ALL,FES_RUN_ID=d4i_g14_len60_scale,FES_CONTEXT=assembly,\
 #                FES_STAGE=ligandmpnn_dihedral_inputs,FES_ORDER=8,FES_DESIGNS=job_00049,job_00016 \
 #                cluster/slurm/validate.sbatch
@@ -38,6 +40,12 @@ cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
 [[ -x "$RFD3_ENV/bin/rf3" ]] || { echo "No rf3 CLI in $RFD3_ENV" >&2; exit 2; }
 export PATH="$RFD3_ENV/bin:$PATH"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+# The native-octamer control is a different script with no run id: it answers whether RF3 can score any
+# real D4 octamer under these conditions, so it must run the same `rf3 fold` call and then stop.
+if [[ -n "${FES_CONTROL:-}" ]]; then
+    python scripts/control_native_oligomer.py
+    exit $?
+fi
 context="${FES_CONTEXT:-ring}"
 args=(--run-id "$FES_RUN_ID" --top "${FES_TOP:-4}" --context "$context" --order "${FES_ORDER:-4}")
 # Plain `[[ ... ]] && args+=(...)` under `set -e` is a trap: the list returns non-zero when the test fails.
