@@ -91,18 +91,53 @@ def assembly_rmsd(pred_chains, ref_chains):
     return rmsd
 
 
-def symmetry(chain_coords):
+def angular_error(in_plane, heights, rings):
+    """Worst deviation from ideal angular spacing, measured RING BY RING.
+
+    Pooling every chain's angle and comparing to 360/n is wrong for a dihedral stack: the two rings of a
+    real D4 octamer are STAGGERED, not eclipsed. 1A92's upper ring is rotated ~15 deg against its lower one
+    and 2Z4P's ~24 deg, so the pooled spacings read 66-86 deg of "error" on three crystal structures that
+    are each a perfect 90 deg C4 ring per layer. Split by height first, then test each layer.
+
+    `rings` comes from the reference or the known symmetry, never from the structure being judged: a
+    prediction that collapses a flat 4-ring into two stacked pairs would otherwise be scored as two
+    well-formed 2-rings and pass.
+    """
+    if rings < 1 or len(in_plane) % rings:
+        return None
+    per_ring = len(in_plane) // rings
+    if per_ring < 3:
+        return None
+    order = np.argsort(heights)
+    worst = 0.0
+    for layer in range(rings):
+        index = order[layer * per_ring : (layer + 1) * per_ring]
+        vectors = in_plane[index]
+        reference = vectors[0] / np.linalg.norm(vectors[0])
+        perpendicular = np.cross(np.cross(reference, vectors[1]), reference)
+        perpendicular = perpendicular / np.linalg.norm(perpendicular)
+        angles = np.sort(np.degrees(np.arctan2(vectors @ perpendicular, vectors @ reference)) % 360)
+        spacing = np.diff(np.concatenate([angles, [angles[0] + 360]]))
+        worst = max(worst, float(np.abs(spacing - 360.0 / per_ring).max()))
+    return worst
+
+
+def symmetry(chain_coords, rings=None):
     """(layer gap, radial sd, worst angular error) of chain centroids about the stack axis.
 
     The stack axis is the SMALLEST-variance principal axis: these assemblies are wider than they are tall, so
     the largest-variance axis lies in the ring plane and makes an exact D4 look unlayered. radial sd is 0 for
     a true ring; `network_ok` has passed on assemblies with it above 3 A.
 
-    angle_err_deg is the reason radial sd is not enough. On et1 the five best predictions all had radial sd
-    0.15-0.38 and a ring radius within 0.5-2.9 A of the design, yet they were a DIMER OF DIMERS, not a C4
-    ring: chain angles came in opposite pairs (0/182 and 61/242 degrees) with heights alternating +/-6 A.
-    Two dimers at one radius keep radial sd near zero, so only the angular spacing exposes it. For an
-    n-fold ring the centroids must sit 360/n degrees apart; this returns the largest deviation from that.
+    angle_err_deg is the reason radial sd is not enough. On et1 the predictions of the two designs whose
+    subunit folds had radial sd 0.15-0.86 A -- reported as near-perfect rings -- while actually being a
+    DIMER OF DIMERS: centroid angles in opposite pairs (0/182 and 61/242 deg) with heights alternating +/-6 A
+    instead of the designed 90/180/270/360 deg at height 0. Two dimers at one radius keep radial spread near
+    zero by construction, so only the angular spacing exposes them.
+
+    `rings` is how many stacked rings the DESIGN has (1 for C4, 2 for D4). Pass the reference's value when
+    scoring a prediction; left None it is inferred from this structure's own layering, which is only correct
+    for the reference itself.
     """
     centroids = np.array([c.mean(0) for c in chain_coords])
     if len(centroids) < 4:
@@ -115,18 +150,9 @@ def symmetry(chain_coords):
     gap = float(order[half:].min() - order[:half].max())
     in_plane = x - np.outer(projection, axis)
     radial = np.linalg.norm(in_plane, axis=1)
-
-    # Angular spacing in the ring plane. A D4 stack is two rings of n/2, so compare against the ring size,
-    # not the chain count: both layers project onto the same set of angles.
-    ring_n = len(centroids) if gap < 1.0 else len(centroids) // 2
-    reference = in_plane[0] / np.linalg.norm(in_plane[0])
-    perpendicular = np.cross(axis, reference)
-    angles = np.sort(np.degrees(np.arctan2(in_plane @ perpendicular, in_plane @ reference)) % 360)
-    spacing = np.diff(np.concatenate([angles, [angles[0] + 360]]))
-    # For a stack, each angle is visited twice, so the gaps alternate ~0 and ~360/ring_n; keep the non-zero.
-    spacing = spacing[spacing > 1.0] if ring_n < len(centroids) else spacing
-    angle_err = float(np.abs(spacing - 360.0 / ring_n).max()) if len(spacing) else None
-    return gap, float(radial.std()), angle_err
+    if rings is None:
+        rings = 1 if gap < 1.0 else 2
+    return gap, float(radial.std()), angular_error(in_plane, projection, rings)
 
 
 def clusters(model):
@@ -180,8 +206,11 @@ def main():
         pred_ca = [ca_coords(c) for c in pred_chains]
         ref_ca = [ca_coords(c) for c in ref_chains]
         ring_rmsd = assembly_rmsd(pred_ca, ref_ca) if pred_ca and ref_ca else None
-        layer_gap, radial_sd, angle_err = symmetry(pred_ca)
+        # Score the prediction against the DESIGN's architecture: take the ring count from the reference,
+        # so a collapsed 4-ring is not re-read as two tidy 2-rings and passed.
         ref_gap, ref_radial_sd, ref_angle_err = symmetry(ref_ca)
+        ref_rings = 1 if (ref_gap is not None and ref_gap < 1.0) else 2
+        layer_gap, radial_sd, angle_err = symmetry(pred_ca, rings=ref_rings)
         chain_rmsd = None
         if pred_chains and ref_chains:
             a, b = ca_coords(pred_chains[0]), ca_coords(ref_chains[0])

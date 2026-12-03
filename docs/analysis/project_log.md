@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `e3f87d1a` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `4bdedd25` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -433,13 +433,15 @@ open, not lost.
 Action 2a, done. LigandMPNN at current defaults on all 5 `et1_r10_o` rings (100-residue subunit, C4,
 4 × 100 = 400 residues), 10 sequences each folded template-free and MSA-free. `docs/analysis/et1_r10_o_validation.csv`.
 
-| design | best chain RMSD | median | <4.6 Å | median pLDDT | best angle error |
-|---|---|---|---|---|---|
-| `job_00002` | **1.92 Å** | 3.42 | 9/10 | 0.760 | 92.7° |
-| `job_00001` | 3.99 Å | 5.69 | 5/10 | 0.718 | 90.6° |
-| `job_00000` | 4.63 Å | 5.85 | 0/10 | 0.696 | 8.2° |
-| `job_00003` | 7.54 Å | 12.75 | 0/10 | 0.669 | 2.7° |
-| `job_00004` | 9.22 Å | 13.50 | 0/10 | 0.685 | 1.2° |
+| design | best chain RMSD | median | <4.6 Å | median pLDDT | median angle error | median pucker |
+|---|---|---|---|---|---|---|
+| `job_00002` | **1.92 Å** | 3.42 | 9/10 | 0.760 | 21.8° | 9.8 Å |
+| `job_00001` | 3.99 Å | 5.69 | 5/10 | 0.718 | 25.6° | 5.8 Å |
+| `job_00000` | 4.63 Å | 5.85 | 0/10 | 0.696 | 13.6° | 6.6 Å |
+| `job_00003` | 7.54 Å | 12.75 | 0/10 | 0.669 | 19.5° | 3.1 Å |
+| `job_00004` | 9.22 Å | 13.50 | 0/10 | 0.685 | 29.9° | 4.3 Å |
+
+Designed reference: 0.0° angular error, 0.0 Å pucker.
 
 **The C4 branch is not refuted.** `job_00002` folds 9/10 under 4.6 Å with a best of 1.92 Å — the same class as
 `d4i job_00049` (9/10 at 1.33–2.54 Å). The earlier 5.51 Å figure came from one sequence of `job_00000`, which
@@ -448,30 +450,61 @@ these 10 folds put at 4.63–9.13 Å: that design is mediocre, and it was never 
 Five of 50 folds pass all three design criteria at once (chain RMSD < 4.6 Å, Cys–Fe < 2.8 Å, cluster edge
 < 14 Å): `job_00002` seq4 (2.10 / 2.63 / 12.4) and seq2 (3.49 / 2.61 / 11.2), `job_00001` seq5, seq0 and seq9.
 
-**But the ring is a dimer of dimers, in 20 of 20 folds of the two designs that fold.** Chain centroid angles
-come in opposite pairs — 0/182° and 61/242°, say — with heights alternating ±2 to ±7.7 Å, instead of the
-designed 90/180/270/360° at height 0. Measured ring radius is right (16.1–18.1 Å against a designed
-18.6–19.0 Å; `job_00002` seq2 is 0.5 Å off), and the subunit is right, but the topology is S4/D2, not C4.
+**The ring is recovered approximately, never cleanly.** Measured ring radius is right (16.1–18.1 Å against
+a designed 18.6–19.0 Å; `job_00002` seq2 is 0.5 Å off) and the subunit is right, but the 4-fold geometry is
+degraded on both axes that define it: chains are pulled out of even 90° spacing by a median 21.5°, and the
+ring puckers out of plane by a median 6.0 Å where the design is flat at 0.0 Å.
 
-#### Metric 12: `radial_sd_A` cannot see this, and nothing in the pipeline could
+**No fold of 50 is both a good subunit and a clean ring** (chain RMSD < 4.6 Å, angular error < 15°, pucker
+< 2 Å). Relaxing planarity gives 3 of 50, all `job_00002`: seq5 (1.92 Å, 3.2°, 4.1 Å pucker), seq7 (3.99 Å,
+9.4°, 9.2 Å) and seq9 (4.53 Å, 6.1°, 7.3 Å). The five folds that pass the three *design* criteria
+(chain RMSD, Cys–Fe, cluster edge) are a disjoint set, at 22–30° and 3.5–14.5 Å pucker. So the subunit, the
+cluster site and the ring symmetry are each reachable, and nothing yet reaches all of them at once.
 
-The five best folds had `radial_sd` 0.15–0.38 Å against a designed 0.00 — i.e. reported as near-perfect rings.
-Two dimers placed at one radius have a uniform radius, so radial spread is blind to them by construction.
-`ring_rmsd_A` did flag it (11.99–27.83 Å) but gives no diagnosis, and after the round-5 experience a large
-assembly RMSD on its own is not trustworthy. Added `angle_err_deg` to `scripts/compare_predictions.py`: the
-largest deviation of centroid angular spacing from 360/n, which is 0.0° on every designed reference and
-≥90.6° on all 20 folds of `job_00001`/`job_00002`. For a D4 stack it compares against the ring size, not the
-chain count, since both layers project onto the same angles.
+Pucker correlates with chain RMSD at Spearman −0.41, p = 0.003 — the better the subunit, the *more* puckered
+the ring — while angular error does not (+0.12, p = 0.43). With n = 5 designs behind 50 folds that correlation
+is not strong evidence, and it is the sort of relationship this project has been wrong about before.
+
+#### Correction: the first version of this round said "dimer of dimers", and that was wrong
+
+The claim came from reading raw centroid angles for the best folds — `0 / 61 / 182 / 242°` against a designed
+`90 / 180 / 270 / 360°` — as two opposed dimers. But a correct C4 square is *also* two opposed pairs
+(0/180 and 90/270); the only thing that distinguishes them is whether the offset is 90° or something else.
+At 61° these are **distorted C4 rings, pulled ~29° toward pairing**, not a change of topology. The raw angles
+were real; the name put on them was not.
+
+The `angle_err_deg` values first reported (90.6–146.8°) were also wrong, from a bug in the metric itself,
+described next.
+
+#### Metric 12: `radial_sd_A` is blind to this, and my first fix for it was broken
+
+The five best folds had `radial_sd` 0.15–0.38 Å against a designed 0.00 — reported as near-perfect rings.
+Chains at a uniform radius keep radial spread near zero however they are spaced around the circle, so radial
+spread cannot see angular distortion at all. `ring_rmsd_A` did flag something (11.99–27.83 Å) but gives no
+diagnosis.
+
+The fix, `angle_err_deg`, was wrong on its first pass: it pooled every chain's angle and compared the
+spacings to 360/n. That is only valid for an *eclipsed* stack. The two rings of a real D4 octamer are
+**staggered** — 1A92's upper ring is rotated ~15° against its lower, 2Z4P's ~24° — so pooling scored all
+three crystal octamer controls at 66–86° of "error" when each is a perfect 90° ring per layer. On the C4
+predictions it took the wrong branch for a different reason: 4 chains with a non-zero layer gap set the ring
+size to 4//2 = 2, comparing spacings against 180° instead of 90°, which is where 90.6–146.8° came from.
+The designed reference read 0.0° throughout only because a flat ring takes the correct branch.
+
+`angular_error()` now splits chains into layers by height and tests each layer against 360/(n/rings), with
+`rings` taken from the reference (1 for C4, 2 for D4) rather than inferred from the structure being judged —
+otherwise a flat 4-ring that collapses into two stacked pairs is re-read as two tidy 2-rings and passes. All
+six controls now measure 0.0–6.5° on their own crystal structures, and the designed references 0.0°.
 
 #### What is *not* established
 
-- **Whether this is the design's fault or RF3's.** This is the round-2-to-4 situation exactly: a confident
+- **Whether this is the design's fault or RF3's.** Unchanged by the correction, and still the main question.
+  This is the round-2-to-4 situation exactly: a confident
   assembly verdict from an uncalibrated instrument. The D4 octamer control overturned that verdict. There is
   no C4 control yet, and `scripts/control_native_oligomer.py` hardcodes 8 chains and D4 (`CONTROLS`, and the
   `!= 8` skip), so its verdict covers octamers only and says nothing about 4 chains.
-- **A fold/topology trade-off.** Tempting from the table, but angle error vs chain RMSD is Spearman −0.15,
-  p = 0.29 across 50, and the two foldable designs do not differ significantly from the other three
-  (Mann–Whitney p = 0.122). What is solid is 0/20, not a correlation.
+- **A fold/topology trade-off.** Angular error vs chain RMSD is Spearman +0.12, p = 0.43 across 50. Pucker
+  vs chain RMSD is −0.41, p = 0.003, but that is 50 folds over 5 independent designs.
 - **pLDDT as a sequence filter.** pLDDT vs chain RMSD looks strong at Spearman −0.74, p = 1.2e−9 over 50
   folds, but that is pseudoreplication: 50 folds, 5 independent designs. Within a design it is flat
   (+0.03, −0.08, −0.08, −0.08, and one −0.89 at p = 0.001 in `job_00003`, where every fold is bad anyway).
@@ -481,8 +514,9 @@ chain count, since both layers project onto the same angles.
 
 #### One result that survives either interpretation
 
-9 of those 20 folds keep neighbouring clusters 8.0–13.1 Å apart edge-to-edge, inside the 14 Å electron-transfer
-cutoff. A dimer of dimers is not the designed architecture, but on this measure it would still conduct.
+11 of 50 folds keep neighbouring clusters inside the 14 Å electron-transfer cutoff, at 8.0–13.1 Å edge to
+edge. A distorted, puckered ring is not the designed architecture, but on the measure the design exists to
+satisfy, these would still conduct.
 
 ## 6. Current status
 

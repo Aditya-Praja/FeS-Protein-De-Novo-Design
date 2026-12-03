@@ -32,6 +32,7 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -55,14 +56,48 @@ CHAIN_RMSD_MAX = 3.0
 ANGLE_ERR_MAX = 15.0
 
 
-def fetch(pdb_id, dest):
-    """First biological assembly as mmCIF. The asymmetric unit is not the octamer, so assembly 1 is required."""
-    if dest.is_file() and dest.stat().st_size:
-        return dest
+# Natives are shared by every control: the crystal structure does not depend on which engine is being
+# qualified, and re-downloading per engine would both waste the cache and fail on an offline compute node.
+# The legacy path is where the round-5 D4 octamers were cached before this script grew --order/--engine.
+NATIVES = Path("runs", "control_natives")
+LEGACY_NATIVES = [Path("runs", "control_native_d4", "natives")]
+
+
+def cached(pdb_id):
+    """An already-downloaded assembly, from the shared cache or any path an earlier version wrote to."""
+    for directory in [NATIVES, *LEGACY_NATIVES]:
+        candidate = directory / f"{pdb_id}.cif"
+        if candidate.is_file() and candidate.stat().st_size:
+            return candidate
+    return None
+
+
+def fetch(pdb_id):
+    """First biological assembly as mmCIF. The asymmetric unit is not the octamer, so assembly 1 is required.
+
+    Della's compute nodes have no outbound DNS, so a download here dies with socket.gaierror partway through
+    a GPU allocation. Run `--prepare-only` on a login node first; this then finds the cached file and the
+    GPU job never touches the network.
+    """
+    hit = cached(pdb_id)
+    if hit is not None:
+        return hit
+    NATIVES.mkdir(parents=True, exist_ok=True)
+    dest = NATIVES / f"{pdb_id}.cif"
     url = f"https://files.rcsb.org/download/{pdb_id.lower()}-assembly1.cif"
     request = urllib.request.Request(url, headers={"User-Agent": "structure-prediction-control/1.0"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        dest.write_bytes(response.read())
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            dest.write_bytes(response.read())
+    except (urllib.error.URLError, OSError) as error:
+        dest.unlink(missing_ok=True)
+        sys.exit(
+            f"Could not download {pdb_id} ({error}).\n\n"
+            "Compute nodes on Della have no outbound network. Cache the natives on a LOGIN node first:\n"
+            "    python scripts/control_native_oligomer.py --order 4 --prepare-only\n"
+            "then submit the job, which will reuse "
+            f"{NATIVES}/ and never open a socket."
+        )
     return dest
 
 
@@ -91,16 +126,45 @@ def kabsch(p, q):
     return float(np.sqrt(((pc @ rot - qc) ** 2).sum(1).mean()))
 
 
-def symmetry(model):
+def angular_error(in_plane, heights, rings):
+    """Worst deviation from ideal angular spacing, measured RING BY RING.
+
+    Pooling every chain's angle and comparing to 360/n is wrong for a dihedral stack: the two rings of a
+    real D4 octamer are STAGGERED, not eclipsed. 1A92's upper ring is rotated ~15 deg against its lower one
+    and 2Z4P's ~24 deg, so the pooled spacings read 66-86 deg of "error" on three crystal structures that
+    are each a perfect 90 deg C4 ring per layer. Split by height first, then test each layer.
+
+    `rings` comes from the reference or the known symmetry, never from the structure being judged: a
+    prediction that collapses a flat 4-ring into two stacked pairs would otherwise be scored as two
+    well-formed 2-rings and pass.
+    """
+    if rings < 1 or len(in_plane) % rings:
+        return None
+    per_ring = len(in_plane) // rings
+    if per_ring < 3:
+        return None
+    order = np.argsort(heights)
+    worst = 0.0
+    for layer in range(rings):
+        index = order[layer * per_ring : (layer + 1) * per_ring]
+        vectors = in_plane[index]
+        reference = vectors[0] / np.linalg.norm(vectors[0])
+        perpendicular = np.cross(np.cross(reference, vectors[1]), reference)
+        perpendicular = perpendicular / np.linalg.norm(perpendicular)
+        angles = np.sort(np.degrees(np.arctan2(vectors @ perpendicular, vectors @ reference)) % 360)
+        spacing = np.diff(np.concatenate([angles, [angles[0] + 360]]))
+        worst = max(worst, float(np.abs(spacing - 360.0 / per_ring).max()))
+    return worst
+
+
+def symmetry(model, rings=1):
     """(layer gap, radial sd, worst angular error) of the chain centroids about the stack axis.
 
     The stack axis is the SMALLEST-variance principal axis: a D4 assembly is wider than it is tall, so the
     largest-variance axis lies in the ring plane and makes a perfect octamer look unlayered.
 
-    The angular term is what round 7 showed radial sd cannot see. On et1, 20 of 20 predictions of the two
-    designs whose subunit folds had radial sd 0.15-0.86 A -- reported as near-perfect rings -- while actually
-    being a dimer of dimers: centroid angles in opposite pairs rather than every 360/n. Two dimers at one
-    radius keep radial spread near zero by construction, so only the spacing exposes them.
+    `rings` is the known symmetry of the control: 1 for C4, 2 for D4. It is never inferred from the
+    structure, so a prediction that fails to stack is measured against what it was asked to build.
     """
     chains = protein_chains(model)
     centroids = np.array([ca_coords(c).mean(0) for c in chains])
@@ -112,17 +176,7 @@ def symmetry(model):
     gap = float(order[half:].min() - order[:half].max())
     in_plane = x - np.outer(projection, axis)
     radial = np.linalg.norm(in_plane, axis=1)
-
-    # A dihedral stack is two rings of n/2 that project onto the same angles, so compare against the ring
-    # size rather than the chain count; a flat ring (gap ~ 0) uses the chain count itself.
-    ring_n = len(centroids) if gap < 1.0 else len(centroids) // 2
-    reference = in_plane[0] / np.linalg.norm(in_plane[0])
-    perpendicular = np.cross(axis, reference)
-    angles = np.sort(np.degrees(np.arctan2(in_plane @ perpendicular, in_plane @ reference)) % 360)
-    spacing = np.diff(np.concatenate([angles, [angles[0] + 360]]))
-    spacing = spacing[spacing > 1.0] if ring_n < len(centroids) else spacing
-    angle_err = float(np.abs(spacing - 360.0 / ring_n).max()) if len(spacing) else None
-    return gap, float(radial.std()), angle_err
+    return gap, float(radial.std()), angular_error(in_plane, projection, rings)
 
 
 def paired_rmsd(predicted, native):
@@ -172,18 +226,18 @@ def main():
     args = parser.parse_args()
 
     symbol = "C4" if args.order == 4 else "D4"
+    rings = 1 if args.order == 4 else 2
     RUN = Path("runs", f"control_native_{symbol.lower()}_{args.engine}")
-    natives = RUN / "natives"
-    natives.mkdir(parents=True, exist_ok=True)
+    RUN.mkdir(parents=True, exist_ok=True)
     parser_cif = MMCIFParser(QUIET=True)
 
     entries, index = [], []
     for pdb_id, length, resolution in CONTROLS[args.order]:
-        path = fetch(pdb_id, natives / f"{pdb_id}.cif")
+        path = fetch(pdb_id)
         model = parser_cif.get_structure(pdb_id, str(path))[0]
         chains = protein_chains(model)
         sequence = sequence_of(model)
-        gap, radial_sd, angle_err = symmetry(model)
+        gap, radial_sd, angle_err = symmetry(model, rings)
         if len(chains) != args.order:
             print(f"  skipping {pdb_id}: assembly 1 has {len(chains)} protein chains, not {args.order}",
                   file=sys.stderr)
@@ -242,13 +296,13 @@ def main():
             print(f"  no prediction for {pdb_id} yet", file=sys.stderr)
             continue
         predicted = parser_cif.get_structure("p", str(model_files[0]))[0]
-        native = parser_cif.get_structure("n", str(natives / f"{pdb_id}.cif"))[0]
+        native = parser_cif.get_structure("n", str(cached(pdb_id)))[0]
         summary = {}
         summary_file = folder / f"{pdb_id}_native_summary_confidences.json"
         if summary_file.is_file():
             summary = json.loads(summary_file.read_text())
         chain_rmsd, whole_rmsd = paired_rmsd(predicted, native)
-        gap, radial_sd, angle_err = symmetry(predicted)
+        gap, radial_sd, angle_err = symmetry(predicted, rings)
         rows.append(dict(pdb=pdb_id, residues=record["observed_length"],
                          ptm=summary.get("ptm"), iptm=summary.get("iptm"),
                          chain_rmsd_A=round(chain_rmsd, 2), assembly_rmsd_A=round(whole_rmsd, 2),
