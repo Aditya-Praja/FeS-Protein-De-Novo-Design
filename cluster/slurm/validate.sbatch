@@ -9,6 +9,8 @@
 #                FES_STAGE=ligandmpnn_dihedral_inputs,FES_ORDER=8,FES_DESIGNS=job_00049,job_00016 \
 #                cluster/slurm/validate.sbatch
 # Optional: FES_TOP (sequences per design, default 4), FES_BOND_CYS=1 to declare Cys SG-Fe coordination.
+# Activate the pinned env first; RFD3_ENV defaults to $CONDA_PREFIX. Do not source della.env for this:
+# it names the rfd3_fix env, not the pinned one.
 # FES_ORDER must match the assembly: 4 for a C4 ring, 8 for a D4 stack. The default of 4 would silently
 # fold a four-chain ring from an eight-chain design.
 #SBATCH --job-name=fes-validate
@@ -26,7 +28,11 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
 : "${FES_RUN_ID:?Set FES_RUN_ID}"
-: "${RFD3_ENV:?Set RFD3_ENV to the pinned inference environment}"
+# Default to the conda env active at submit time: being inside it does not set RFD3_ENV, and
+# configs/cluster/della.env names a different env (rfd3_fix) than the pinned one. The rf3 check
+# below catches a wrong guess straight away, so the fallback cannot silently use the wrong env.
+: "${RFD3_ENV:=${CONDA_PREFIX:-}}"
+: "${RFD3_ENV:?Set RFD3_ENV to the pinned inference environment, or activate it before submitting}"
 [[ -x "$RFD3_ENV/bin/rf3" ]] || { echo "No rf3 CLI in $RFD3_ENV" >&2; exit 2; }
 export PATH="$RFD3_ENV/bin:$PATH"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
