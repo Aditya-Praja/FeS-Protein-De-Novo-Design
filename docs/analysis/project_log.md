@@ -512,6 +512,31 @@ six controls now measure 0.0–6.5° on their own crystal structures, and the de
   median over a few sequences to triage designs, never to pick a sequence within one. LigandMPNN `confidence`
   is again uninformative (−0.29, p = 0.038, and `job_00004` has the highest confidence and the worst RMSD).
 
+#### Metric 15: the screening score does not predict C4 foldability
+
+Free from data already on disk, and it matters because the D4 version of this claim is in the "established"
+column. Joining `docs/analysis/selected_rings.csv` to the 50 folds:
+
+| design | min neighbour contacts | screen rank | best chain RMSD | median | <4.6 Å |
+|---|---|---|---|---|---|
+| `job_00000` | 199 | **1** | 4.63 Å | 5.85 | 0/10 |
+| `job_00002` | 52 | 2 | **1.92 Å** | 3.42 | 9/10 |
+| `job_00004` | 51 | 3 | 9.22 Å | 13.50 | 0/10 |
+| `job_00003` | 49 | 4 | 7.54 Å | 12.75 | 0/10 |
+| `job_00001` | 25 | **5** | 3.99 Å | 5.69 | 5/10 |
+
+Spearman −0.10, p = 0.87 against best chain RMSD, and −0.11, p = 0.86 against the count under 4.6 Å. The
+screen's **top-ranked design folds 0/10**; its rank-2 design is the branch lead at 9/10; and its last-ranked
+design, with a quarter the contacts of the winner, is second best at 5/10. Ring diameter does no better
+(+0.20, p = 0.75).
+
+This is not strictly the same quantity as the D4 claim — cross-ring contacts between stacked rings there,
+minimum neighbour contacts within one ring here — but it is the same idea, that a bigger designed interface
+survives sequence design and folding better. At C4 with n = 5 it does not hold. The D4 evidence is n = 2
+(370 contacts → 1.33 Å, 124 → 8.65 Å), which was never strong, and it now has a failed replication beside
+it. **"Cross-ring interface size predicts foldability" should be treated as unreplicated, not established,
+until the remaining shortlist designs are folded.**
+
 #### One result that survives either interpretation
 
 11 of 50 folds keep neighbouring clusters inside the 14 Å electron-transfer cutoff, at 8.0–13.1 Å edge to
