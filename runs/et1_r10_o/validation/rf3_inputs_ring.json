@@ -1,0 +1,1152 @@
+[
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq0",
+  "components": [
+   {
+    "seq": "YTATGGFACLDGSCSSCAVEIATGTVTATAPDGTTWTFDGTVYALGCITPSETRRGVSGKSAAGVTAGGGVGTFDPATLTWTPEIGASGVKPVITVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq1",
+  "components": [
+   {
+    "seq": "LTPLGGFACLDGSCSSCNAEVATGTITMTAPDGTTASFEGTVYRLLCITPSATRAGISGRSAAGVEAGGGVGDFDPETLTWVPRIGASGVAPVVTVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq2",
+  "components": [
+   {
+    "seq": "YTPKGGFACLDGSCDTCNTEVATGTVTATAPDGTTWTFNGTVYRLGCITPSETRAGISGKSADGKEAGGGVGRFDPETLTWVPEIGASGVKPVITVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq3",
+  "components": [
+   {
+    "seq": "LTATGGFACLDGSCSSCNTEVATGTVTSTSPSGDTWTFDGTVYRLHCITPSDTRAGISGKSAAGVEAGGGVGTFDPATLTWTPEIGASGVKPVITTTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq4",
+  "components": [
+   {
+    "seq": "YTPTGGFACLDGSCSSCNTEVATGTVTATAPDGTTWTWEGTVYRLACITPSDTRAGISGKSAAGKEAGGGVGDFDPATLTWTPRIGASGVAPVVTVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq5",
+  "components": [
+   {
+    "seq": "RTPLGGFACLDGSCSSCATEVATGTVTATSPDGTTWSFDGTVYAAHCITPSATRAGILGRSADGKEAGGGVGDFDPETLTWTPRIGASGVAPVVTVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq6",
+  "components": [
+   {
+    "seq": "YKPKGGFACLDGSCSSCNVEVATGTITATSPDGTTWSFEGTVYRLACITPSDTRAGISGKSADGYEAGGGVGTFDPATLTWVPEIGASGVAPVITVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq7",
+  "components": [
+   {
+    "seq": "YTPVGGFACLDGSCSSCMVEVATGTITATSPDGTTWTFNGTVYRMACITPSETRAGISVKSAAGVTAGGGVGTFDPETLTWTPEIGASGVKPVVTVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq8",
+  "components": [
+   {
+    "seq": "LKALGGFACLDGSCSSCAAEVATGTITATAPDGTTASWEGTVHFLLCITPSATRRGVSGRSADGKEAGGGVGDFDPETLTWVPRIGASGVAPVITVTITE",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0__seq9",
+  "components": [
+   {
+    "seq": "LTPTGGFACLSGTCSSCAAEVATGTVTATSPSGVTATFQGTVYRLLCITPSDTRAGISGKSADGKTAGGGVGRFDPETLTWVPEIGASGVKPVITVTITP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq0",
+  "components": [
+   {
+    "seq": "LPKLKGALHQPKELTLEEVKAGTADHHCNNGVCSACEGLIHFPDGATVTLPSGETITTKDVLVAVCVAKVEGNKITLTKGRGVADAAGTMIPAGAVVTKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq1",
+  "components": [
+   {
+    "seq": "LPKLKGALFQAKELTLEEVKAGKVDKHCNNGICSACDGLIHFPDGATVTLPSGETFETKDVLVAVCVAEVEGNKITLTKGRGVAGEEGIPIPAGSVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq2",
+  "components": [
+   {
+    "seq": "LPRLKGDLHQARELTLEEVKAGKVTKHCNNGVCSACEGLLHFPEGATVTLPSGETYETKDIRVAVCVAEVEGNKITLTKGRGTAGEEGIMIPAGSVVTKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq3",
+  "components": [
+   {
+    "seq": "AEKLKGDLFQAKEVTLEELKAGTADKHCNNGVCSACDGLITFPDGATVTLPSGETIETKRVRVAMCVSKVEGNKITLTKGRGVAGEEGTMIPAGAVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4",
+  "components": [
+   {
+    "seq": "LPKLKGATHQAKELTLEEVKAGKVDKHCNNGVCSACEGLIHFPEGATVTLPSGETFETKDILVAVCVSKVEGNKITLTKGRGTAGEEGIMIPAGSVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq5",
+  "components": [
+   {
+    "seq": "LPKLKGALHQPKELTLEEVKAGTVDKHCNNGVCSACEGLIHFPEGATVTLPSGETYETKNVLVAVCVSKVEGNKITLTKGRGVADEKGIPIPAGSVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq6",
+  "components": [
+   {
+    "seq": "LPRLKGALRQPRELTLEELKAGKVTKHCNNGVCDACEGQLHFPEGATVTLPSGETLETKDVLVAACVAKVEGNKITLTKGRGTAGEEGTPIPAGAVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq7",
+  "components": [
+   {
+    "seq": "LPKLKGALRQPRELTLEEVKAGKVDKHCNNGVCSACEGLIEFPEGATITLPSGETFTAKRILVAVCVSKVEGNKITLTKGRGVADEEGIMIPAGAVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq8",
+  "components": [
+   {
+    "seq": "LPKLKGALFQAKELTLEELKAGKVDKHCNNGVCSACDGLLHFPEGATVTLPSGETFETTDVLVATCVAKVDGNKITLTKGRGTAGEEGIPIPAGSVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq9",
+  "components": [
+   {
+    "seq": "LPRLKGALRQPRELTLEEVKAGTATKHCNNGVCSACEGLLEFPDGATVTLPSGETYETKRVLVAVCVAEVEGNKITLTKGRGVADEEGIPIPAGSVITKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq0",
+  "components": [
+   {
+    "seq": "MTEAERAALAAEAAALAAAWEAAARTTPEGLAQLHGGLRHLLDPSIPFRCRNGTCTACDGVVRPDKVEEALRLPHSGVEDGVVTLRACVSPALEWIASFR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq1",
+  "components": [
+   {
+    "seq": "MTEEELAALRAEEARLLAAYEEAIRKTPEGLAQLAGGLRHLLDPSIPFRCRNGTCTACDAVVKPEHVEEALRLPHSGVRDGVVTLRACVSPHLEMVASFR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq2",
+  "components": [
+   {
+    "seq": "MTEAELAALRAEAAALAAAWEEAAKKTPEGLAQLHAGLRHLLDPSIPRRCGNGVCTACDAVVKPEEVERALKLPHSGVRDGVVTLLACVSPALDMVASFR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq3",
+  "components": [
+   {
+    "seq": "MTPEELAALRAEAAALAAAWEAAARETPEGLAQLHAGLRHLLDPSLPRRCGNGVCTACDAVVKPEYVEEALRLPHSGVEDGVVTLLACVSPHLEMIESYR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq4",
+  "components": [
+   {
+    "seq": "MTEEELAALRAEEEALRAAWEAAARTTTEGLAQLAGGLRHLLDPSIPFRCRNGVCTACDAVVRPDAVEEALRLPHSGVEDGVVTLLACVSPHLDLVESFR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq5",
+  "components": [
+   {
+    "seq": "MTAAERAALAAEEAALLAAYEEALRKTPEGLAQRAAGLRRLLDPSIPYRCGNGTCTACEAVVKPEAVEEALRQPHSGVEDGVVTLLACVSPHLELIESYR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq6",
+  "components": [
+   {
+    "seq": "MTAEEKAALAAERDALLAAYEEAIKKTPEGLAQLAAGLRHLLDPSIPFRCGNGVCTACDGVVKPEYVEEALKKPHSGVRDGVVTLLACVSPHLDMIESFR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq7",
+  "components": [
+   {
+    "seq": "MTAAELAALRAEAAALAAAWAEAAKKTPMGLAQLHAGLRHLLDPSIPFRCGNGVCTACDAVVRADEVEAALKEPHSGVRDGVVTLRACVSPHLEWIESYR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq8",
+  "components": [
+   {
+    "seq": "MTPEELAALRAEEAALLAKWEELAKTTAEGLAQLAAGLRHLLDPSIPYRCGNGTCTACDAVVRPDEVEAALRQPHSGVRDGVVTLRACVSPHLEWVASYR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0__seq9",
+  "components": [
+   {
+    "seq": "MTPEELAALRAEAARLAAAYEELARKTAEGLAQRHAGLRHLLDPSLPRRCGNGTCTACDAVVKPEEVEAALRQPHSGVRDGVVTLLACVSPHLDMVASYR",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq0",
+  "components": [
+   {
+    "seq": "RLQELLAGNEALFGRKMELEFDEELKTPRGPRWCEDGSCSSCTALLPEPHRATRHSPLGERFLGVTDLVLSCVTVDLGGGVYQQLRGNGDTLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq1",
+  "components": [
+   {
+    "seq": "RLQELLAGIERMLGRKLELQTDPELQTPRGPFFCRDGSCICCVALLPVPHRATRHSRLGERFLGTTDLVLSCVARDLGGGVIEQLRGSGETLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq2",
+  "components": [
+   {
+    "seq": "RLQELLAGIEALEGRKHELETDEELKTPRGPRRCLDGSCISCTGLLPVPHRATAHTPLGERFRGVTDEVLSCVAVDLGGGVIQQLRGNGSTLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq3",
+  "components": [
+   {
+    "seq": "RLQELLAGNEALLGRKEELKFNEELKTPCGPFRCRDGGCTSCTALLPVPHRATRHSPLGERFLGVTDEVLSCVAVDLGGGVIQQLLANGDTLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq4",
+  "components": [
+   {
+    "seq": "KLDELLAGIEAMLGRKLEKQFDEELKTPRGPPWCRDGGCICCTGLLPEPHRATRFSPLGERFLGVTDLVLTCVAVDLGGGVIAQLLGNGDLLILTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq5",
+  "components": [
+   {
+    "seq": "RLEELLAGNEALLGRKLELETDEELNTPRGPRWCLDGSCTSCTALLPEPHRATRHSPLGERFLGTTDLVLSCVTRDLGGGVLEQLLGSGETLVLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq6",
+  "components": [
+   {
+    "seq": "RLDELLAGNEALLGRKLEKETDEELKTPRGPRWCNDGGCTSCTALLPEPHRATRHSPLGERFLGTTDLVLSCVTVDLGGGVYQQLRSNGDTLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq7",
+  "components": [
+   {
+    "seq": "ELEELLAGIERMLGRKLELQFDEELKTPRGPFFCRDGGCISCTALLPVPHRATRHSPQGERFLGVTDRVLSCVAVDKGGGVIEQLLANGDTLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq8",
+  "components": [
+   {
+    "seq": "RLDELLAGNEALFGRKMEKLFDEELKTPRGPFFCRAGGCSSCVGLLPEPHRATRHSPLGERFLGTTDLVLSCVTRDLGGGVYEQLRVNGDRLTLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0__seq9",
+  "components": [
+   {
+    "seq": "RLEELLAGIERLLGRKEELETDPELNTPRGPRRCLAGGCISCTGLTPVPHRATAFTPQGERFRGTTDLVLSCVTRDLGGGVLEQLLSNGSTLRLTPVSAP",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq0",
+  "components": [
+   {
+    "seq": "DTPTSPRVGRVPSLAELEARRAHLRAAAAEAGLEARVSDTMRCRNGVCTACDAALLGVTVPEMVAGQYVIPALGAAGLLLCVTSREQIDRMVAQAAAAKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq1",
+  "components": [
+   {
+    "seq": "VTPTSPRVGRVPSLAALRARRALLRALAAENGLEVEVSDTTSCREGVCTACTGALLGVTIPTIKAGQFVDEAKKAAGLLLCVTSDEEIAEMVAQAAASKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq2",
+  "components": [
+   {
+    "seq": "LTPTSPRVGRVPSLAALEARRALLRALAKEKNLEAEVSDNMYCREGVCSACDAALKGVTVPEITAGQYVIPEEKTAGLLLCVTTDEQIARLVEQAAASKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq3",
+  "components": [
+   {
+    "seq": "DTPTSPRVRRVDSLAELEARRALLRALAEAANLEHRVSDNTYCMEGVCTACDGALLGVTVDTIWAGQWVDPAKKAAGLLLCVTSDEQIRAMVAQAAASKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq4",
+  "components": [
+   {
+    "seq": "DTPTSPRLRRVPSLAALEARRALLRELAAEKGLEVEVSDTTYCMEGVCSACDAALKGVTIPEMDRGQYVIPAEKTAGLLLCCTSDEQIRRMVDQAAAAKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq5",
+  "components": [
+   {
+    "seq": "DTPTSPRVGRVPSLAELEARRALARALAEEHGLEHRVSDTTRCRNGVCTACDGALLGVTVPTLWSGMYVDPAKKAAGFLSCVTTDEQIAAMVAQAAAAKA",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq6",
+  "components": [
+   {
+    "seq": "LTPTSPRLRRVPSIAEWRARRELARALAAEHGLEARVSDETYCMEGVCGACDGALLGVRVPEMVAGQYIVEAKGAAGFLSCVTTAEQIRRLVEQAAAAKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq7",
+  "components": [
+   {
+    "seq": "ATPTSPRVRRVPSLAELEARRAHLRALAEANNLEHRVSDNMYCREGVCTACDAALLGVTIDTITRGQYVIPEKKEAGLLLCVTSREEIDALVAQAAASKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq8",
+  "components": [
+   {
+    "seq": "DTPTSPRVRRVPSLAEWERRRALLRALAAEAGLEARVSDTTRCREGVCTACDAALLGVTVDEMVAGQYVIPAKGAAGLLMCVTSDEQIRRMVAQAAAAKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0__seq9",
+  "components": [
+   {
+    "seq": "LTPTSPRVGRVPSLAALEARRALARELAAEHGLEAEVSDTTFCRNGVCDACVGALKGVTIDTIDAGQFVIPAEKTAGFLLCVTSDEQIRRMVAQAAAAKK",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   }
+  ]
+ }
+]
