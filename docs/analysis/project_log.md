@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `e39d1f32` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `073adc44` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -295,6 +295,55 @@ LigandMPNN `confidence` ranked the ten in the right direction (Spearman −0.60 
 −0.52 over the nine folded, p = 0.15). Not significant, and it takes only three distinct values across the ten,
 so it cannot be used for ranking — but unlike the across-design case, it is not pointing the wrong way.
 `network_ok` was True for 6 of 10 with no relation to any other column; still unusable.
+
+### Validation round 4: declared Cys–Fe bonds, and two metric failures that invert the round-3 verdict
+
+`FES_BOND_CYS=1` on the same 10 sequences of `job_00049`, into `predictions_assembly_bonded/`.
+
+**Two reported metrics were wrong, and both were in my round-2/3 reading of these runs.**
+
+1. **`ring_rmsd_A` was invalid for a symmetric homo-oligomer.** It concatenated chains in file order. Chain
+   labels are not comparable between a prediction and a D4 design — the predictor may build the same
+   architecture in any labelling or ring register — so the number measured the labelling, not the structure.
+   The tell was that it sat at 22–27 Å for *every* prediction regardless of quality. With chains matched by
+   Hungarian assignment and the superposition re-fitted (`assembly_rmsd()` in `compare_predictions.py`), the
+   same ten predictions spread over **5.7–20.7 Å**.
+2. **`iptm` does not measure whether the designed assembly was recovered.** Against the corrected assembly
+   RMSD: Spearman +0.19 (p = 0.60); against radial sd −0.39 (p = 0.26); pooled over both conditions (n = 20),
+   +0.12 and −0.11. It is uninformative here, in either direction.
+
+**Correction to rounds 2–3: the assembly does form, in a minority of predictions.** Two of ten unbonded
+predictions reproduce the designed D4 architecture:
+
+| | assembly RMSD | layer gap | radial sd | ring radius |
+|---|---|---|---|---|
+| designed `job_00049` | — | 18.0 Å | 0.00 | 16.8 Å |
+| predicted seq3 | **5.70 Å** | 14.5 Å | **0.19** | 17.3 Å |
+| predicted seq4 | 12.94 Å | 14.9 Å | **0.34** | 16.7 Å |
+| predicted median (n=10) | 14.9 Å | 4.0 Å | 2.19 | — |
+
+Correct symmetry, correct radius to within 0.5 Å, four chains per layer, stack compressed from 18 Å to ~15 Å.
+Both were scored as failures by iptm (0.34) and by the old ring RMSD (22.8 Å). The earlier statement that "the
+assembly never forms, across all sequences" was an artifact of those two metrics.
+
+**What declaring the bonds does and does not do.** Paired over the same 10 sequences:
+
+| metric | unbonded | bonded | verdict |
+|---|---|---|---|
+| worst Cys–Fe | 2.52 [2.42–3.05] | **2.23 [2.13–2.45]** | real: essentially experimental (~2.3 Å) |
+| chain RMSD < 3 Å | 9/10 (worst 10.68) | **10/10 (worst 2.74)** | real: fixes the one outlier |
+| iptm | 0.345 | 0.37 | +0.036, improved in 9/10, Wilcoxon p = 0.0039 |
+| assembly RMSD | 14.91 | 15.16 | **no change** |
+| radial sd | 2.19 | 2.72 | **no change** |
+| layer gap | 3.95 | 3.60 | **no change** |
+
+So bonds improve the coordination site and subunit robustness, and raise iptm significantly — while leaving
+assembly geometry untouched. The iptm gain is confidence without correspondence: the ninth and tenth times a
+metric in this project has reported success that was not there. Judge assemblies on radial sd, layer gap and
+matched assembly RMSD, which are now columns in `compare_predictions.py`.
+
+Bookkeeping bug fixed in passing: `compare_predictions.py` wrote `<run>_validation.csv` ignoring `--context`,
+so the bonded run silently overwrote the unbonded CSV. Both are regenerated, now suffixed by context.
 
 ---
 
