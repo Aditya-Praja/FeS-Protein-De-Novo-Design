@@ -30,6 +30,11 @@ parser.add_argument("--designs", default="",
 parser.add_argument("--order", type=int, default=4, help="protein chains per ring")
 parser.add_argument("--bond-cys", action="store_true",
                     help="declare Cys SG-Fe coordination bonds instead of letting RF3 place the cluster unaided")
+parser.add_argument("--tag", default="",
+                    help="output name, overriding the context. Two runs that share a tag share a predictions "
+                         "directory, and rf3 is called with skip_existing=True, so the second silently "
+                         "re-scores the first's structures: job_00049 at --order 4 would reuse the 8-chain "
+                         "predictions already in predictions_assembly/. Give every variant its own tag.")
 parser.add_argument("--prepare-only", action="store_true", help="write the RF3 input JSON and stop")
 args = parser.parse_args()
 
@@ -116,7 +121,7 @@ out = Path("runs", args.run_id, "validation")
 out.mkdir(parents=True, exist_ok=True)
 # A bonded run must not share a directory with an unbonded one: rf3 is called with skip_existing=True,
 # so it would skip every structure by name and the comparison would re-read the unbonded results.
-tag = f"{args.context}_bonded" if args.bond_cys else args.context
+tag = args.tag or (f"{args.context}_bonded" if args.bond_cys else args.context)
 inputs_path, index_path = out / f"rf3_inputs_{tag}.json", out / f"rf3_index_{tag}.json"
 inputs_path.write_text(json.dumps(entries, indent=1))
 index_path.write_text(json.dumps(index, indent=1))

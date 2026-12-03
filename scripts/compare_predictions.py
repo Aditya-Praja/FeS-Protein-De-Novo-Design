@@ -163,11 +163,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--context", default="ring")
+    parser.add_argument("--tag", default="", help="output name used by validate_designs.py --tag")
     parser.add_argument("--network-edge", type=float, default=14.0)
     args = parser.parse_args()
 
     run = Path("runs", args.run_id)
-    index = json.loads((run / "validation" / f"rf3_index_{args.context}.json").read_text())
+    tag = args.tag or args.context
+    index = json.loads((run / "validation" / f"rf3_index_{tag}.json").read_text())
     # C-symmetric runs go through `process-rfd`, which normalises each design and records it in
     # designs.json. D-symmetric runs never do (process-rfd expects C<order>), so fall back to the raw
     # RFD3 output for the design's job directory.
@@ -185,7 +187,7 @@ def main():
             raise FileNotFoundError(f"No reference structure for {design}")
         return found[0]
 
-    predictions = run / "validation" / f"predictions_{args.context}"
+    predictions = run / "validation" / f"predictions_{tag}"
     rows = []
     for item in index:
         found = sorted(
@@ -259,7 +261,7 @@ def main():
     fields = list(dict.fromkeys(k for r in rows for k in r))
     # The filename must carry the context: a bonded run and an unbonded one are different experiments
     # on the same run id, and without this the second to finish silently overwrites the first.
-    suffix = "" if args.context in ("", "ring") else f"_{args.context}"
+    suffix = "" if tag in ("", "ring") else f"_{tag}"
     csv_path = out / f"{args.run_id}{suffix}_validation.csv"
     with open(csv_path, "w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)

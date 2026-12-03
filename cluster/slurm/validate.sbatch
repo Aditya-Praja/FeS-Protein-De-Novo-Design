@@ -59,6 +59,11 @@ args=(--run-id "$FES_RUN_ID" --top "${FES_TOP:-4}" --context "$context" --order 
 if [[ -n "${FES_STAGE:-}" ]]; then args+=(--stage "$FES_STAGE"); fi
 if [[ -n "${FES_DESIGNS:-}" ]]; then args+=(--designs "$FES_DESIGNS"); fi
 if [[ -n "${FES_BOND_CYS:-}" ]]; then args+=(--bond-cys); context="${context}_bonded"; fi
+# FES_TAG separates variants that share a context. Without it, two jobs on one run collide: rf3 runs with
+# skip_existing=True, so the second finds the first's structures by name and folds nothing, and the
+# comparison then scores the wrong geometry. Required for anything run beside an existing result.
+compare=(--run-id "$FES_RUN_ID" --context "$context")
+if [[ -n "${FES_TAG:-}" ]]; then args+=(--tag "$FES_TAG"); compare+=(--tag "$FES_TAG"); fi
 
 python scripts/cluster/validate_designs.py "${args[@]}"
-python scripts/compare_predictions.py --run-id "$FES_RUN_ID" --context "$context"
+python scripts/compare_predictions.py "${compare[@]}"
