@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `2727e541` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `e3f87d1a` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -428,6 +428,62 @@ open, not lost.
 
 ---
 
+### Round 7 — the C4 branch: subunit folds, ring topology does not (`et1_r10_o`, 50 folds)
+
+Action 2a, done. LigandMPNN at current defaults on all 5 `et1_r10_o` rings (100-residue subunit, C4,
+4 × 100 = 400 residues), 10 sequences each folded template-free and MSA-free. `docs/analysis/et1_r10_o_validation.csv`.
+
+| design | best chain RMSD | median | <4.6 Å | median pLDDT | best angle error |
+|---|---|---|---|---|---|
+| `job_00002` | **1.92 Å** | 3.42 | 9/10 | 0.760 | 92.7° |
+| `job_00001` | 3.99 Å | 5.69 | 5/10 | 0.718 | 90.6° |
+| `job_00000` | 4.63 Å | 5.85 | 0/10 | 0.696 | 8.2° |
+| `job_00003` | 7.54 Å | 12.75 | 0/10 | 0.669 | 2.7° |
+| `job_00004` | 9.22 Å | 13.50 | 0/10 | 0.685 | 1.2° |
+
+**The C4 branch is not refuted.** `job_00002` folds 9/10 under 4.6 Å with a best of 1.92 Å — the same class as
+`d4i job_00049` (9/10 at 1.33–2.54 Å). The earlier 5.51 Å figure came from one sequence of `job_00000`, which
+these 10 folds put at 4.63–9.13 Å: that design is mediocre, and it was never representative of the branch.
+
+Five of 50 folds pass all three design criteria at once (chain RMSD < 4.6 Å, Cys–Fe < 2.8 Å, cluster edge
+< 14 Å): `job_00002` seq4 (2.10 / 2.63 / 12.4) and seq2 (3.49 / 2.61 / 11.2), `job_00001` seq5, seq0 and seq9.
+
+**But the ring is a dimer of dimers, in 20 of 20 folds of the two designs that fold.** Chain centroid angles
+come in opposite pairs — 0/182° and 61/242°, say — with heights alternating ±2 to ±7.7 Å, instead of the
+designed 90/180/270/360° at height 0. Measured ring radius is right (16.1–18.1 Å against a designed
+18.6–19.0 Å; `job_00002` seq2 is 0.5 Å off), and the subunit is right, but the topology is S4/D2, not C4.
+
+#### Metric 12: `radial_sd_A` cannot see this, and nothing in the pipeline could
+
+The five best folds had `radial_sd` 0.15–0.38 Å against a designed 0.00 — i.e. reported as near-perfect rings.
+Two dimers placed at one radius have a uniform radius, so radial spread is blind to them by construction.
+`ring_rmsd_A` did flag it (11.99–27.83 Å) but gives no diagnosis, and after the round-5 experience a large
+assembly RMSD on its own is not trustworthy. Added `angle_err_deg` to `scripts/compare_predictions.py`: the
+largest deviation of centroid angular spacing from 360/n, which is 0.0° on every designed reference and
+≥90.6° on all 20 folds of `job_00001`/`job_00002`. For a D4 stack it compares against the ring size, not the
+chain count, since both layers project onto the same angles.
+
+#### What is *not* established
+
+- **Whether this is the design's fault or RF3's.** This is the round-2-to-4 situation exactly: a confident
+  assembly verdict from an uncalibrated instrument. The D4 octamer control overturned that verdict. There is
+  no C4 control yet, and `scripts/control_native_oligomer.py` hardcodes 8 chains and D4 (`CONTROLS`, and the
+  `!= 8` skip), so its verdict covers octamers only and says nothing about 4 chains.
+- **A fold/topology trade-off.** Tempting from the table, but angle error vs chain RMSD is Spearman −0.15,
+  p = 0.29 across 50, and the two foldable designs do not differ significantly from the other three
+  (Mann–Whitney p = 0.122). What is solid is 0/20, not a correlation.
+- **pLDDT as a sequence filter.** pLDDT vs chain RMSD looks strong at Spearman −0.74, p = 1.2e−9 over 50
+  folds, but that is pseudoreplication: 50 folds, 5 independent designs. Within a design it is flat
+  (+0.03, −0.08, −0.08, −0.08, and one −0.89 at p = 0.001 in `job_00003`, where every fold is bad anyway).
+  Between designs, n = 5, it is Spearman −0.90, p = 0.037. **pLDDT ranks backbones, not sequences** — use the
+  median over a few sequences to triage designs, never to pick a sequence within one. LigandMPNN `confidence`
+  is again uninformative (−0.29, p = 0.038, and `job_00004` has the highest confidence and the worst RMSD).
+
+#### One result that survives either interpretation
+
+9 of those 20 folds keep neighbouring clusters 8.0–13.1 Å apart edge-to-edge, inside the 14 Å electron-transfer
+cutoff. A dimer of dimers is not the designed architecture, but on this measure it would still conduct.
+
 ## 6. Current status
 
 **Established**
@@ -475,16 +531,21 @@ test that can fail for a reason geometry cannot see.
 The control changed the shape of this list. Rounds 1–4 spent GPU time asking RF3 whether the assembly forms;
 it cannot answer. Further template-free folding of D4 designs has low information value.
 
+0. **Run the C4 control, and extend `control_native_oligomer.py` to `--order 4` to do it.** Round 7 makes
+   this the top action and sharpens its criterion: can RF3 reproduce the **90° angular spacing** of a native
+   C4 homotetramer, or does it turn natives into dimers of dimers too? This is cheaper than installing a new
+   predictor (three PDB fetches, three folds, same checkpoint), more likely to pass than the octamer control
+   was (4 chains is half the chain-pairing problem), and it decides the interpretation of round 7 either way.
+   Pre-registered: **qualifies if ≥2 of 3 natives come back at chain RMSD < 3 Å and angle error < 15°.**
 1. **Decide the instrument question before spending more GPU time.** Options, in order of cost: (a) check what
    else the pinned Foundry env can run (`foundry install --help`, list available models) for an MSA-based or
    symmetry-aware predictor; (b) AF2-multimer/AF3 with the standard de novo protocol; (c) accept that assembly
    cannot be validated computationally here. Until this is settled, (3) and (4) below are not worth running.
 2. **DONE (round 6).** Re-scored: the metrics were not why those two failed, but both rest on a single
    sequence, so the C4 branch is untested rather than refuted. Superseded by action 2a.
-2a. **Re-run LigandMPNN on `et1_r10_o` at the current defaults (32 sequences) and fold 10.** It has only 2
-   sequences, from a run predating those defaults. This is the only branch comparison that is *not* blocked by
-   the instrument problem, because subunit chain RMSD is control-calibrated and interpretable. Until it is
-   done, "D4 beats C4" rests on 1 sequence versus 10.
+2a. **DONE (round 7).** 50 folds. C4 is not refuted: `job_00002` matches the D4 lead at the subunit level
+   (9/10 under 4.6 Å, best 1.92 Å). "D4 beats C4" is withdrawn — it rested on one sequence of the weakest of
+   the five C4 designs. The new open question is the ring topology, which action 0 decides.
 3. (Blocked on 1) Fold more `job_00049` sequences, or the remaining 8 shortlist designs.
 4. (Blocked on 1) D4 at length 60 with flank 2.
 5. **Use the validated results.** Subunit fold (9–10 of 10 at 1.3–2.7 Å) and cluster site (2.13–2.45 Å with
