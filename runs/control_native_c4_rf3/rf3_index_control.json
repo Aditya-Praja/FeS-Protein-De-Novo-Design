@@ -1,0 +1,29 @@
+[
+ {
+  "pdb": "1T1D",
+  "expected_length": 100,
+  "observed_length": 100,
+  "resolution": 1.51,
+  "native_layer_gap_A": 0.0,
+  "native_radial_sd_A": 0.0,
+  "native_angle_err_deg": 0.0
+ },
+ {
+  "pdb": "1QDV",
+  "expected_length": 99,
+  "observed_length": 99,
+  "resolution": 1.6,
+  "native_layer_gap_A": 0.5,
+  "native_radial_sd_A": 0.3,
+  "native_angle_err_deg": 1.0
+ },
+ {
+  "pdb": "1NC7",
+  "expected_length": 110,
+  "observed_length": 110,
+  "resolution": 1.55,
+  "native_layer_gap_A": 0.1,
+  "native_radial_sd_A": 0.04,
+  "native_angle_err_deg": 0.4
+ }
+]

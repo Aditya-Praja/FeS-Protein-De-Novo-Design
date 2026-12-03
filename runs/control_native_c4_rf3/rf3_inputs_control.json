@@ -1,0 +1,44 @@
+[
+ {
+  "name": "1T1D_native",
+  "components": [
+   {
+    "seq": "ERVVINVSGLRFETQLKTLNQFPDTLLGNPQKRNRYYDPLRNEYFFDRNRPSFDAILYFYQSGGRLRRPVNVPLDVFSEEIKFYELGENAFERYREDEGF",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "1QDV_native",
+  "components": [
+   {
+    "seq": "ERVVINISGLRFETQLKTLAQFPETLLGDPKKRMRYFDPLRNEYFFDRNRPSFDAILYYYQSGGRLRRPVNVPLDIFSEEIRFYELGEEAMEMFREDEG",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "1NC7_native",
+  "components": [
+   {
+    "seq": "HNGARKWFFPDGYIPNGKRGYLVSHESLCINTGDETAKIRITFLFEDSKPVVHEVEISPKSLHLRLDKLGIPKCKPYSIAESNVPVVQLSRLDVGKNHYTLTTIGYWEEG",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  ]
+ }
+]

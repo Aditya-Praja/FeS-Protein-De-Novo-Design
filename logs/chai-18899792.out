@@ -1,0 +1,8 @@
+1A92: 8 chains, 50 modelled residues (SEQRES 50), native layer gap 3.4 A, radial sd 0.37 A, angular error 1.5 deg
+2Z4P: 8 chains, 75 modelled residues (SEQRES 75), native layer gap 18.1 A, radial sd 1.25 A, angular error 6.5 deg
+7YDO: 8 chains, 73 modelled residues (SEQRES 83), native layer gap 16.1 A, radial sd 0.14 A, angular error 0.7 deg
+
+3 native D4 8-mers -> runs/control_native_d4_chai/rf3_inputs_control.json
+chai-lab fold runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta runs/control_native_d4_chai/predictions_control/1A92_native --seed 0
+chai-lab fold runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta runs/control_native_d4_chai/predictions_control/2Z4P_native --seed 0
+chai-lab fold runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta runs/control_native_d4_chai/predictions_control/7YDO_native --seed 0
