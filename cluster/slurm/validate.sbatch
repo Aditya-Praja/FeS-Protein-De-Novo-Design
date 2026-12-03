@@ -16,7 +16,10 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=02:00:00
+# ~5 min per 480-residue fold on an A100 (CPU takes ~30, and would not fit). A short request wins
+# backfill; raise it with `sbatch --time=` if you fold many designs at once. Do not add --partition:
+# Della's submit filter rejects it and routes from --gres/--constraint/--time instead.
+#SBATCH --time=00:40:00
 #SBATCH --gres=gpu:1
 #SBATCH --output=logs/validate-%j.out
 #SBATCH --error=logs/validate-%j.err
