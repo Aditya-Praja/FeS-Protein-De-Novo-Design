@@ -537,12 +537,13 @@ it cannot answer. Further template-free folding of D4 designs has low informatio
    ring radii 14.6–17.0 Å against the design's 18.6–19.0 Å. The script now re-measures each native at run
    time and refuses any that fails its own symmetry test, so a mis-chosen control cannot set the bar in the
    wrong place. Chai-1 goes through the identical control at `--order 8`.
-0b. (superseded wording) **Extend `control_native_oligomer.py` to `--order 4`.** Round 7 makes
-   this the top action and sharpens its criterion: can RF3 reproduce the **90° angular spacing** of a native
-   C4 homotetramer, or does it turn natives into dimers of dimers too? This is cheaper than installing a new
-   predictor (three PDB fetches, three folds, same checkpoint), more likely to pass than the octamer control
-   was (4 chains is half the chain-pairing problem), and it decides the interpretation of round 7 either way.
-   Pre-registered: **qualifies if ≥2 of 3 natives come back at chain RMSD < 3 Å and angle error < 15°.**
+   The question each answers: can the predictor reproduce the **90° angular spacing** of a native C4
+   tetramer, or does it turn crystal structures into dimers of dimers too? The C4 control is the cheaper of
+   the two (three PDB fetches, three folds, same checkpoint) and more likely to pass than the octamer control
+   was, since 4 chains is half the chain-pairing problem. Either way it decides the interpretation of round 7.
+   Pre-registered for both: **qualifies if ≥2 of 3 natives come back at chain RMSD < 3 Å and angular error
+   < 15°**, encoded as `CHAIN_RMSD_MAX`/`ANGLE_ERR_MAX` in the script. iptm is deliberately not a criterion:
+   round 5 showed it sits at 0.31–0.38 whether or not a prediction reproduces the designed architecture.
 1. **Decide the instrument question before spending more GPU time.** Options, in order of cost: (a) check what
    else the pinned Foundry env can run (`foundry install --help`, list available models) for an MSA-based or
    symmetry-aware predictor; (b) AF2-multimer/AF3 with the standard de novo protocol; (c) accept that assembly
