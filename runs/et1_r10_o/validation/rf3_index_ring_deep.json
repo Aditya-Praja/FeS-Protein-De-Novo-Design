@@ -1,0 +1,258 @@
+[
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq0",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 0,
+  "header": "assembly_b2_d5, confidence=0.9033, ligand_interface_confidence=0.8965, sequence_recovery=0.4479, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.9033
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq1",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 1,
+  "header": "assembly_b2_d2, confidence=0.9008, ligand_interface_confidence=0.8574, sequence_recovery=0.4167, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.9008
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq2",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 2,
+  "header": "assembly_b0_d3, confidence=0.8974, ligand_interface_confidence=0.9203, sequence_recovery=0.3646, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8974
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq3",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 3,
+  "header": "assembly_b2_d0, confidence=0.8943, ligand_interface_confidence=0.8672, sequence_recovery=0.3854, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8943
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 4,
+  "header": "assembly_b0_d4, confidence=0.8942, ligand_interface_confidence=0.8708, sequence_recovery=0.3958, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8942
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq5",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 5,
+  "header": "assembly_b2_d7, confidence=0.8941, ligand_interface_confidence=0.9261, sequence_recovery=0.4271, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8941
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq6",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 6,
+  "header": "assembly_b1_d5, confidence=0.8927, ligand_interface_confidence=0.9048, sequence_recovery=0.3958, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8927
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq7",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 7,
+  "header": "assembly_b3_d3, confidence=0.8911, ligand_interface_confidence=0.8626, sequence_recovery=0.4062, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8911
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq8",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 8,
+  "header": "assembly_b0_d6, confidence=0.8908, ligand_interface_confidence=0.8822, sequence_recovery=0.4167, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8908
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq9",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 9,
+  "header": "assembly_b2_d3, confidence=0.8904, ligand_interface_confidence=0.8909, sequence_recovery=0.4479, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8904
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq10",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 10,
+  "header": "assembly_b3_d6, confidence=0.8901, ligand_interface_confidence=0.8864, sequence_recovery=0.3958, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8901
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq11",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 11,
+  "header": "assembly_b3_d4, confidence=0.8898, ligand_interface_confidence=0.8523, sequence_recovery=0.4167, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8898
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq12",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 12,
+  "header": "assembly_b0_d5, confidence=0.8885, ligand_interface_confidence=0.8589, sequence_recovery=0.4479, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8885
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq13",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 13,
+  "header": "assembly_b1_d3, confidence=0.8849, ligand_interface_confidence=0.8745, sequence_recovery=0.3958, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8849
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq14",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 14,
+  "header": "assembly_b1_d4, confidence=0.8836, ligand_interface_confidence=0.8828, sequence_recovery=0.4375, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8836
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq15",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 15,
+  "header": "assembly_b1_d0, confidence=0.8829, ligand_interface_confidence=0.9186, sequence_recovery=0.4271, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8829
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq16",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 16,
+  "header": "assembly_b0_d7, confidence=0.8814, ligand_interface_confidence=0.8658, sequence_recovery=0.4062, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8814
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq17",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 17,
+  "header": "assembly_b0_d0, confidence=0.8786, ligand_interface_confidence=0.9121, sequence_recovery=0.3854, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8786
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 18,
+  "header": "assembly_b1_d1, confidence=0.8741, ligand_interface_confidence=0.8811, sequence_recovery=0.4167, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8741
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq19",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 19,
+  "header": "assembly_b3_d5, confidence=0.8741, ligand_interface_confidence=0.8394, sequence_recovery=0.3958, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8741
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq20",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 20,
+  "header": "assembly_b3_d1, confidence=0.8730, ligand_interface_confidence=0.8791, sequence_recovery=0.4271, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.873
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 21,
+  "header": "assembly_b1_d7, confidence=0.8717, ligand_interface_confidence=0.9017, sequence_recovery=0.3854, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8717
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq22",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 22,
+  "header": "assembly_b2_d6, confidence=0.8700, ligand_interface_confidence=0.8767, sequence_recovery=0.3958, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.87
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq23",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 23,
+  "header": "assembly_b0_d1, confidence=0.8696, ligand_interface_confidence=0.9026, sequence_recovery=0.3854, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8696
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq24",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 24,
+  "header": "assembly_b2_d4, confidence=0.8686, ligand_interface_confidence=0.8221, sequence_recovery=0.3646, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8686
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq25",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 25,
+  "header": "assembly_b3_d2, confidence=0.8686, ligand_interface_confidence=0.8650, sequence_recovery=0.4479, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8686
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq26",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 26,
+  "header": "assembly_b0_d2, confidence=0.8674, ligand_interface_confidence=0.8606, sequence_recovery=0.3854, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8674
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq27",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 27,
+  "header": "assembly_b3_d0, confidence=0.8668, ligand_interface_confidence=0.8967, sequence_recovery=0.4375, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8668
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq28",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 28,
+  "header": "assembly_b1_d6, confidence=0.8652, ligand_interface_confidence=0.8713, sequence_recovery=0.4062, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8652
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq29",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 29,
+  "header": "assembly_b2_d1, confidence=0.8624, ligand_interface_confidence=0.9011, sequence_recovery=0.3750, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8624
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq30",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 30,
+  "header": "assembly_b1_d2, confidence=0.8443, ligand_interface_confidence=0.8633, sequence_recovery=0.4062, ligand_interface_sequence_recovery=0.1250",
+  "subunit_length": 100,
+  "confidence": 0.8443
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq31",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 31,
+  "header": "assembly_b3_d7, confidence=0.8349, ligand_interface_confidence=0.7417, sequence_recovery=0.3750, ligand_interface_sequence_recovery=0.2500",
+  "subunit_length": 100,
+  "confidence": 0.8349
+ }
+]

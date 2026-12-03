@@ -1,0 +1,50 @@
+{
+  "chain_ptm": [0.75,0.75,0.75,0.75,0.68,0.67,0.67,0.67],
+  "chain_pair_pae_min": [
+    [null,18.16,18.7,19.27,4.93,14.63,15.53,16.27],
+    [null,null,18.74,19.03,14.47,4.71,15.56,16.02],
+    [null,null,null,19.91,15.03,15.82,4.6,16.79],
+    [null,null,null,null,16.48,16.08,16.84,4.69],
+    [null,null,null,null,null,9.35,9.76,10.8],
+    [null,null,null,null,null,null,9.52,10.54],
+    [null,null,null,null,null,null,null,10.96],
+    [null,null,null,null,null,null,null,null]
+  ],
+  "chain_pair_pde_min": [
+    [null,6.68,7.46,7.59,2.25,7.64,7.98,8.04],
+    [null,null,7.11,7.48,7.55,2.08,7.72,7.84],
+    [null,null,null,7.0,8.07,7.74,1.96,7.85],
+    [null,null,null,null,8.46,8.24,8.12,2.01],
+    [null,null,null,null,null,3.54,3.6,4.01],
+    [null,null,null,null,null,null,3.03,3.76],
+    [null,null,null,null,null,null,null,3.9],
+    [null,null,null,null,null,null,null,null]
+  ],
+  "chain_pair_pae": [
+    [null,23.29,23.55,23.79,13.57,19.89,20.24,20.48],
+    [null,null,23.42,23.7,19.72,13.51,20.22,20.47],
+    [null,null,null,24.16,19.97,19.92,13.43,20.74],
+    [null,null,null,null,20.45,20.46,20.83,13.52],
+    [null,null,null,null,null,11.75,11.48,12.08],
+    [null,null,null,null,null,null,11.48,12.01],
+    [null,null,null,null,null,null,null,12.91],
+    [null,null,null,null,null,null,null,null]
+  ],
+  "chain_pair_pde": [
+    [null,9.77,10.2,10.57,5.99,9.05,9.32,9.49],
+    [null,null,9.99,10.44,9.23,5.59,9.07,9.32],
+    [null,null,null,9.96,9.56,9.2,5.62,9.33],
+    [null,null,null,null,9.68,9.42,9.44,5.68],
+    [null,null,null,null,null,6.24,5.54,5.75],
+    [null,null,null,null,null,null,5.18,5.4],
+    [null,null,null,null,null,null,null,6.01],
+    [null,null,null,null,null,null,null,null]
+  ],
+  "overall_plddt": 0.7488,
+  "overall_pde": 8.2852,
+  "overall_pae": 19.6475,
+  "ptm": 0.34201309084892273,
+  "iptm": 0.3374861180782318,
+  "has_clash": false,
+  "ranking_score": 0.3384
+}

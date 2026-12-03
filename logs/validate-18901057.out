@@ -1,0 +1,37 @@
+24 sequences from 10 designs -> runs/d4i_g14_len60_scale/validation/rf3_inputs_assembly_shortlist.json
+RF3 checkpoint: /scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt
+rf3 fold inputs=runs/d4i_g14_len60_scale/validation/rf3_inputs_assembly_shortlist.json out_dir=runs/d4i_g14_len60_scale/validation/predictions_assembly_shortlist ckpt_path=/scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt skip_existing=True
+              design  seq  plddt  iptm  asmRMSD  chainRMSD    gap  radSD  cys-Fe   edge  site
+           job_00039    0   0.69  0.26    14.30       8.60    3.0   2.47    5.89   16.0 False
+           job_00039    1   0.68  0.26    14.37       8.70    5.4   1.20    2.41   15.4  True
+           job_00039    2   0.68  0.27    14.63       9.15    0.2   2.58    4.74   10.7 False
+           job_00008    0   0.68  0.28    15.21       4.01    3.6   2.66    5.15   10.8 False
+           job_00008    1   0.67  0.27    17.76       9.48    3.0   3.83    3.60   26.4 False
+           job_00008    2   0.65  0.25    17.84       9.61    5.8   3.35    2.77   22.8  True
+           job_00003    0   0.72  0.25    18.49       7.11    0.2   4.92    2.89   13.5  True
+           job_00003    1   0.74  0.25    15.73       4.76    1.3   3.13    2.72   12.7  True
+           job_00003    2   0.70  0.26    13.96       5.30    1.5   3.23    2.75   10.1  True
+           job_00030    0   0.75  0.29    16.86       1.46    4.8   4.20    2.59   13.7  True
+           job_00030    1   0.74  0.32    12.35       1.04    0.5   4.21    2.71   11.9  True
+           job_00030    2   0.71  0.29    11.35       1.31    1.6   5.62    2.55   12.5  True
+           job_00024    0   0.68  0.28    13.63      10.08    6.2   2.29    2.63   12.4  True
+           job_00024    1   0.72  0.28    17.59       8.80    3.3   1.42    2.77   19.2  True
+           job_00024    2   0.72  0.30    12.87       2.67   10.2   3.20    4.78   14.8 False
+           job_00035    0   0.69  0.30    16.67      10.10    0.3   3.79    2.56   11.2  True
+           job_00035    1   0.68  0.29    15.62       8.10    0.1   5.08    2.87   16.3  True
+           job_00035    2   0.70  0.29    15.45       7.47    8.0   2.75    2.68   14.9  True
+           job_00048    0   0.67  0.25    15.64       3.55    5.5   2.23    5.99   12.2 False
+           job_00048    1   0.71  0.32    13.16       2.85    9.3   2.70    5.48   14.0 False
+           job_00048    2   0.70  0.30    12.81       3.00   14.7   0.97    2.93   14.3  True
+           job_00012    0   0.70  0.27    16.06       6.72    2.3   4.32    4.07   14.7 False
+           job_00012    1   0.72  0.26    14.85       5.10    9.3   3.01    4.37   15.4 False
+           job_00012    2   0.70  0.24    16.96       9.64    1.7   1.16    4.97   12.6 False
+           designed target                                  6.6   2.41
+           designed target                                  7.2   2.05
+           designed target                                  8.3   1.93
+           designed target                                  9.2   1.78
+           designed target                                 17.3   0.00
+           designed target                                 19.5   0.01
+           designed target                                 21.6   0.02
+
+wrote docs/analysis/d4i_g14_len60_scale_assembly_shortlist_validation.csv
