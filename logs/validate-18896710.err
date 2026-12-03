@@ -1,0 +1,6 @@
+  skipping a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0: no sequences yet (runs/et1_r10_o/ligandmpnn_ring_inputs/e5a382ab5939e80f/a967852c0f2f_job_00000_job_00000_et1_r10_o_0_model_0/ring/future_sequences/assembly.fa)
+  skipping 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0: no sequences yet (runs/et1_r10_o/ligandmpnn_ring_inputs/e5a382ab5939e80f/9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0/ring/future_sequences/assembly.fa)
+  skipping 9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0: no sequences yet (runs/et1_r10_o/ligandmpnn_ring_inputs/e5a382ab5939e80f/9018812388d7_job_00004_job_00004_et1_r10_o_0_model_0/ring/future_sequences/assembly.fa)
+  skipping c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0: no sequences yet (runs/et1_r10_o/ligandmpnn_ring_inputs/e5a382ab5939e80f/c1524c1aba65_job_00003_job_00003_et1_r10_o_0_model_0/ring/future_sequences/assembly.fa)
+  skipping 945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0: no sequences yet (runs/et1_r10_o/ligandmpnn_ring_inputs/e5a382ab5939e80f/945d8e5f0901_job_00001_job_00001_et1_r10_o_0_model_0/ring/future_sequences/assembly.fa)
+No designed sequences found. Run scripts/cluster/run_ligandmpnn.py first

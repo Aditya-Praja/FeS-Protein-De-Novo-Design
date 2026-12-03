@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/socket.py", line 841, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/control_native_oligomer.py", line 309, in <module>
+    main()
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/control_native_oligomer.py", line 182, in main
+    path = fetch(pdb_id, natives / f"{pdb_id}.cif")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/control_native_oligomer.py", line 64, in fetch
+    with urllib.request.urlopen(request, timeout=60) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
