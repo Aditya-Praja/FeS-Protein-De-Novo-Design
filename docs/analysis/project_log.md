@@ -585,6 +585,58 @@ Two limits on how far this carries:
 Assembly RMSD on crystal structures is 21.8–38.0 Å, which closes that metric out for good.
 
 
+### Round 8 — the C4 control: 0 of 3, and the designs beat the natives
+
+Ran at last (job 18899759, after the `FES_RUN_ID` ordering bug was fixed). Pre-registered criterion:
+≥ 2 of 3 natives at chain RMSD < 3 Å **and** angular error < 15°.
+
+| control | subunit | ptm | iptm | chain RMSD | asm RMSD | angle err | native angle err | pass |
+|---|---|---|---|---|---|---|---|---|
+| `1T1D` | 100 res | 0.19 | 0.13 | 12.39 Å | 17.64 | 9.6° | 0.0° | no |
+| `1QDV` | 99 res | 0.17 | 0.12 | 13.99 Å | 15.29 | 1.4° | 1.0° | no |
+| `1NC7` | 110 res | 0.23 | 0.17 | 16.15 Å | 21.59 | 7.6° | 0.4° | no |
+
+**0 of 3. NOT QUALIFIED.** With the D4 control also at 0 of 3, RF3 is now disqualified for assembly geometry
+at **both** symmetries on a criterion fixed in advance. No RF3 assembly number about any design in this
+project is evidence about that design. That closes the assembly question to this instrument entirely, rather
+than leaving it open at 4 chains as round 7 assumed.
+
+#### But the failure mode is not what was expected, and it is good news
+
+RF3 did not merely get the ring wrong — **it failed to fold the native subunits at all**: 12.39, 13.99 and
+16.15 Å chain RMSD on three crystal structures at 99–110 residues per subunit, 400 residues per assembly.
+Set beside the designs under identical conditions:
+
+| | subunit size | native subunits | designed subunit |
+|---|---|---|---|
+| C4, 4 chains | ~100 res | 12.39 / 13.99 / 16.15 Å | `et1 job_00002` **1.92 Å** |
+| D4, 8 chains | 50–83 res | 2.77 / 0.40 / 10.75 Å | `d4i job_00049` **1.33 Å** |
+
+At the C4 size regime the designed sequence is predicted **6–8× more accurately than any of three real
+proteins of the same size**. That is the expected signature of an idealised de novo sequence — no
+evolutionary baggage, no dependence on context or homologues — and it is now measured against a matched
+control rather than asserted.
+
+**iptm reverses too.** Native C4 tetramers score iptm 0.12–0.17; the designs score 0.34. The designs are
+twice as confident as real crystal structures of the same symmetry. Round 2 read 0.34 as evidence the
+assembly fails; at C4 it is now evidence of the opposite, and metric 10 is confirmed dead in both directions.
+
+#### Metric 16: angular error alone passes on structures that are not folded
+
+All three C4 predictions came in at 1.4–9.6° angular error — inside the 15° threshold — while being 12–16 Å
+from the native fold. A collapsed or misfolded assembly can still place four chain centroids 90° apart,
+because the centroid of a blob is still a point. **Angular error is only meaningful conditioned on a folded
+subunit.** The pre-registered criterion required both, which is the only reason this did not produce a
+fourth false positive; had the criterion been angle alone, all three would have "passed".
+
+#### Chai-1 did not run
+
+Job 18899792 wrote its FASTAs correctly (8 protein records + 8 `FES` ligand records) and then died fetching
+`chaiassets.com/chai1-inference-depencencies/conformers_v1.apkl`: `NameResolutionError`. Compute nodes have
+no outbound DNS, and `chai-lab fold --help` does not pull the conformer asset — only a real fold does. The
+asset must be warmed on a login node before submitting. Whether Chai's CCD table covers `FES` is therefore
+still unverified.
+
 ## 6. Current status
 
 **Established**
@@ -632,7 +684,11 @@ test that can fail for a reason geometry cannot see.
 The control changed the shape of this list. Rounds 1–4 spent GPU time asking RF3 whether the assembly forms;
 it cannot answer. Further template-free folding of D4 designs has low information value.
 
-0. **Run the C4 control (`--order 4`), and the Chai-1 qualification for D4, in parallel.** Both harnesses
+0. **DONE (round 8). C4 control: 0 of 3, not qualified** — and RF3 could not fold the native subunits
+   (12–16 Å). Assembly is closed to RF3 at both symmetries; the designs are 6–8× better predicted than
+   size-matched natives. Chai-1 still pending: its conformer asset must be warmed on a login node first.
+   Superseded: the original wording follows.
+0b. (superseded) **Run the C4 control (`--order 4`), and the Chai-1 qualification for D4, in parallel.** Both harnesses
    are written (round 7b). The C4 controls are `1T1D` (100 res, 1.51 Å), `1QDV` (99 res, 1.60 Å) and `1NC7`
    (110 res, 1.55 Å), from an RCSB assembly query and then checked geometrically: angular error 0.0–1.0°,
    ring radii 14.6–17.0 Å against the design's 18.6–19.0 Å. The script now re-measures each native at run
