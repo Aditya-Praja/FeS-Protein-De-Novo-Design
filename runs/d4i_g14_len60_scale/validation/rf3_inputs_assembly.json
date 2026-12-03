@@ -1,0 +1,126 @@
+[
+ {
+  "name": "job_00049__seq0",
+  "components": [
+   {
+    "seq": "MKTTRFSPEIIGKAMEKFLEITGYEPICARGICIRCIIIAEKLGTPTCLEIAEQLEAEAA",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "job_00049__seq1",
+  "components": [
+   {
+    "seq": "MKTTRPSPEIIGKAAEKFLEITGYEPRCARGECIVCYIIADKLGKPTCLEIVEQLEAEAA",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "job_00016__seq0",
+  "components": [
+   {
+    "seq": "REELLRKLAEAAVEGKVKLNARCGIGECIVCVQVAAARGTDETCATIVEKRLGEHPALIN",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "job_00016__seq1",
+  "components": [
+   {
+    "seq": "LEEELRKWAEAAVEGKVKLYARCGNGTCIVCVMVAKKRGTDETCETIVEEKLGKHPTTIV",
+    "chain_id": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ]
+   },
+   {
+    "ccd_code": "FES",
+    "chain_id": [
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P"
+    ]
+   }
+  ]
+ }
+]
