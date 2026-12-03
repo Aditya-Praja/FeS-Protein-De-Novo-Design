@@ -531,7 +531,13 @@ test that can fail for a reason geometry cannot see.
 The control changed the shape of this list. Rounds 1–4 spent GPU time asking RF3 whether the assembly forms;
 it cannot answer. Further template-free folding of D4 designs has low information value.
 
-0. **Run the C4 control, and extend `control_native_oligomer.py` to `--order 4` to do it.** Round 7 makes
+0. **Run the C4 control (`--order 4`), and the Chai-1 qualification for D4, in parallel.** Both harnesses
+   are written (round 7b). The C4 controls are `1T1D` (100 res, 1.51 Å), `1QDV` (99 res, 1.60 Å) and `1NC7`
+   (110 res, 1.55 Å), from an RCSB assembly query and then checked geometrically: angular error 0.0–1.0°,
+   ring radii 14.6–17.0 Å against the design's 18.6–19.0 Å. The script now re-measures each native at run
+   time and refuses any that fails its own symmetry test, so a mis-chosen control cannot set the bar in the
+   wrong place. Chai-1 goes through the identical control at `--order 8`.
+0b. (superseded wording) **Extend `control_native_oligomer.py` to `--order 4`.** Round 7 makes
    this the top action and sharpens its criterion: can RF3 reproduce the **90° angular spacing** of a native
    C4 homotetramer, or does it turn natives into dimers of dimers too? This is cheaper than installing a new
    predictor (three PDB fetches, three folds, same checkpoint), more likely to pass than the octamer control

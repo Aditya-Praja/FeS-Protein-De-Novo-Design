@@ -10,10 +10,17 @@ The controls are experimentally determined D4 homo-8-mers with subunits bracketi
 each verified at the ASSEMBLY level (an entry-level symmetry search is not reliable: 2NR5, 4M1X and 4HDD are
 returned by a D4 entry query but their first assemblies are C1, C4 and C2).
 
+Round 7 added the C4 set and the angular test. The et1 C4 designs fold at the subunit level (9/10 under
+4.6 A, best 1.92 A) but 20 of 20 predictions build a DIMER OF DIMERS rather than a 4-fold ring. Whether that
+is the design's fault or the predictor's is exactly the question this script exists to answer, and the D4
+control answers it only for 8 chains -- 4 is half the chain-pairing problem and must be measured separately.
+
 usage (repo root, pinned env):
-    python scripts/control_native_oligomer.py --prepare-only      # fetch natives, write the RF3 input
-    python scripts/control_native_oligomer.py                     # ... and fold (GPU: ~5 min each)
-    python scripts/control_native_oligomer.py --compare-only      # score predictions against the natives
+    python scripts/control_native_oligomer.py --order 4              # C4 branch, RF3
+    python scripts/control_native_oligomer.py --order 8              # D4 branch, RF3 (already done: 1 of 3)
+    python scripts/control_native_oligomer.py --order 8 --engine chai
+    ... --prepare-only   fetch natives and write the input, no folding
+    ... --compare-only   score predictions already on disk
 
 Reads/writes runs/control_native_d4/. The comparison is against the experimental structure, so unlike
 compare_predictions.py these numbers have a ground truth: if RF3 cannot recover a crystal octamer it has no
@@ -34,9 +41,18 @@ from Bio.PDB import MMCIFParser
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 CHAINS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-RUN = Path("runs", "control_native_d4")
-# (pdb id, subunit residues, resolution A) -- all three confirmed "D4 / Global Symmetry / Homo 8-mer"
-CONTROLS = [("1A92", 50, 1.8), ("2Z4P", 75, 1.95), ("7YDO", 83, 1.58)]
+# (pdb id, subunit residues, resolution A). Entry-level symmetry search is not reliable, so every one of
+# these was verified at the ASSEMBLY level and then checked geometrically: all have the chain count below and
+# angular spacing within 1.0 deg of ideal with ~0 A height spread. The C4 set came from an RCSB assembly
+# query (C4 / Global Symmetry / 4 instances / 1 protein entity / < 1.8 A / 70-140 residues, 75 hits) picked
+# to bracket the 100-residue et1 subunit; measured ring radii 14.6-17.0 A against the design's 18.6-19.0 A.
+CONTROLS = {
+    4: [("1T1D", 100, 1.51), ("1QDV", 99, 1.60), ("1NC7", 110, 1.55)],
+    8: [("1A92", 50, 1.80), ("2Z4P", 75, 1.95), ("7YDO", 83, 1.58)],
+}
+# Pre-registered pass criteria, set before any prediction was looked at.
+CHAIN_RMSD_MAX = 3.0
+ANGLE_ERR_MAX = 15.0
 
 
 def fetch(pdb_id, dest):
@@ -76,10 +92,15 @@ def kabsch(p, q):
 
 
 def symmetry(model):
-    """(layer gap, radial sd) of the chain centroids about the stack axis.
+    """(layer gap, radial sd, worst angular error) of the chain centroids about the stack axis.
 
     The stack axis is the SMALLEST-variance principal axis: a D4 assembly is wider than it is tall, so the
     largest-variance axis lies in the ring plane and makes a perfect octamer look unlayered.
+
+    The angular term is what round 7 showed radial sd cannot see. On et1, 20 of 20 predictions of the two
+    designs whose subunit folds had radial sd 0.15-0.86 A -- reported as near-perfect rings -- while actually
+    being a dimer of dimers: centroid angles in opposite pairs rather than every 360/n. Two dimers at one
+    radius keep radial spread near zero by construction, so only the spacing exposes them.
     """
     chains = protein_chains(model)
     centroids = np.array([ca_coords(c).mean(0) for c in chains])
@@ -89,8 +110,19 @@ def symmetry(model):
     order = np.sort(projection)
     half = len(order) // 2
     gap = float(order[half:].min() - order[:half].max())
-    radial = np.linalg.norm(x - np.outer(projection, axis), axis=1)
-    return gap, float(radial.std())
+    in_plane = x - np.outer(projection, axis)
+    radial = np.linalg.norm(in_plane, axis=1)
+
+    # A dihedral stack is two rings of n/2 that project onto the same angles, so compare against the ring
+    # size rather than the chain count; a flat ring (gap ~ 0) uses the chain count itself.
+    ring_n = len(centroids) if gap < 1.0 else len(centroids) // 2
+    reference = in_plane[0] / np.linalg.norm(in_plane[0])
+    perpendicular = np.cross(axis, reference)
+    angles = np.sort(np.degrees(np.arctan2(in_plane @ perpendicular, in_plane @ reference)) % 360)
+    spacing = np.diff(np.concatenate([angles, [angles[0] + 360]]))
+    spacing = spacing[spacing > 1.0] if ring_n < len(centroids) else spacing
+    angle_err = float(np.abs(spacing - 360.0 / ring_n).max()) if len(spacing) else None
+    return gap, float(radial.std()), angle_err
 
 
 def paired_rmsd(predicted, native):
@@ -129,33 +161,48 @@ def checkpoint():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--order", type=int, default=8, choices=sorted(CONTROLS),
+                        help="protein chains per assembly: 4 for the C4 ring branch, 8 for the D4 stack")
+    parser.add_argument("--engine", default="rf3", choices=("rf3", "chai"),
+                        help="which predictor to qualify; both are called MSA-free and template-free")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--compare-only", action="store_true")
     parser.add_argument("--designed-iptm", type=float, default=0.345,
                         help="median iptm of the designed assemblies, for the verdict line")
     args = parser.parse_args()
 
+    symbol = "C4" if args.order == 4 else "D4"
+    RUN = Path("runs", f"control_native_{symbol.lower()}_{args.engine}")
     natives = RUN / "natives"
     natives.mkdir(parents=True, exist_ok=True)
     parser_cif = MMCIFParser(QUIET=True)
 
     entries, index = [], []
-    for pdb_id, length, resolution in CONTROLS:
+    for pdb_id, length, resolution in CONTROLS[args.order]:
         path = fetch(pdb_id, natives / f"{pdb_id}.cif")
         model = parser_cif.get_structure(pdb_id, str(path))[0]
         chains = protein_chains(model)
         sequence = sequence_of(model)
-        gap, radial_sd = symmetry(model)
-        if len(chains) != 8:
-            print(f"  skipping {pdb_id}: assembly 1 has {len(chains)} protein chains, not 8", file=sys.stderr)
+        gap, radial_sd, angle_err = symmetry(model)
+        if len(chains) != args.order:
+            print(f"  skipping {pdb_id}: assembly 1 has {len(chains)} protein chains, not {args.order}",
+                  file=sys.stderr)
+            continue
+        # A control that is not actually the symmetry it is supposed to represent would silently set the bar
+        # in the wrong place, so measure the crystal structure too and refuse it if it fails its own test.
+        if angle_err is None or angle_err > ANGLE_ERR_MAX:
+            print(f"  skipping {pdb_id}: native angular error {angle_err} deg is not {symbol}",
+                  file=sys.stderr)
             continue
         entries.append({"name": f"{pdb_id}_native",
-                        "components": [{"seq": sequence, "chain_id": list(CHAINS[:8])}]})
+                        "components": [{"seq": sequence, "chain_id": list(CHAINS[: args.order])}]})
         index.append(dict(pdb=pdb_id, expected_length=length, observed_length=len(sequence),
                           resolution=resolution, native_layer_gap_A=round(gap, 1),
-                          native_radial_sd_A=round(radial_sd, 2)))
+                          native_radial_sd_A=round(radial_sd, 2),
+                          native_angle_err_deg=round(angle_err, 1)))
         print(f"{pdb_id}: {len(chains)} chains, {len(sequence)} modelled residues "
-              f"(SEQRES {length}), native layer gap {gap:.1f} A, radial sd {radial_sd:.2f} A")
+              f"(SEQRES {length}), native layer gap {gap:.1f} A, radial sd {radial_sd:.2f} A, "
+              f"angular error {angle_err:.1f} deg")
 
     if not entries:
         sys.exit("No usable controls")
@@ -164,19 +211,27 @@ def main():
     inputs_path.write_text(json.dumps(entries, indent=1))
     (RUN / "rf3_index_control.json").write_text(json.dumps(index, indent=1))
     predictions = RUN / "predictions_control"
-    print(f"\n{len(entries)} native octamers -> {inputs_path}")
+    print(f"\n{len(entries)} native {symbol} {args.order}-mers -> {inputs_path}")
 
     if not args.compare_only:
         if args.prepare_only:
             return
-        if not shutil.which("rf3"):
-            sys.exit("`rf3` not on PATH. Activate the pinned RFD3 environment")
-        command = ["rf3", "fold", f"inputs={inputs_path}", f"out_dir={predictions}",
-                   f"ckpt_path={checkpoint()}", "skip_existing=True"]
-        print(" ".join(command), flush=True)
-        code = subprocess.run(command, check=False).returncode
-        if code:
-            sys.exit(code)
+        if args.engine == "chai":
+            # Same inputs, same qualification: whatever judges a design must first be shown to recover a
+            # crystal structure of the same symmetry under the same MSA-free, template-free conditions.
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import chai_engine
+            if chai_engine.fold(entries, predictions):
+                sys.exit(1)
+        else:
+            if not shutil.which("rf3"):
+                sys.exit("`rf3` not on PATH. Activate the pinned RFD3 environment")
+            command = ["rf3", "fold", f"inputs={inputs_path}", f"out_dir={predictions}",
+                       f"ckpt_path={checkpoint()}", "skip_existing=True"]
+            print(" ".join(command), flush=True)
+            code = subprocess.run(command, check=False).returncode
+            if code:
+                sys.exit(code)
 
     rows = []
     for record in index:
@@ -193,44 +248,61 @@ def main():
         if summary_file.is_file():
             summary = json.loads(summary_file.read_text())
         chain_rmsd, whole_rmsd = paired_rmsd(predicted, native)
-        gap, radial_sd = symmetry(predicted)
+        gap, radial_sd, angle_err = symmetry(predicted)
         rows.append(dict(pdb=pdb_id, residues=record["observed_length"],
                          ptm=summary.get("ptm"), iptm=summary.get("iptm"),
                          chain_rmsd_A=round(chain_rmsd, 2), assembly_rmsd_A=round(whole_rmsd, 2),
                          layer_gap_A=round(gap, 1), radial_sd_A=round(radial_sd, 2),
+                         angle_err_deg=None if angle_err is None else round(angle_err, 1),
                          native_layer_gap_A=record["native_layer_gap_A"],
-                         native_radial_sd_A=record["native_radial_sd_A"]))
+                         native_radial_sd_A=record["native_radial_sd_A"],
+                         native_angle_err_deg=record["native_angle_err_deg"],
+                         passes=bool(chain_rmsd < CHAIN_RMSD_MAX
+                                     and angle_err is not None and angle_err < ANGLE_ERR_MAX)))
 
     if not rows:
         sys.exit("No predictions to compare yet")
 
-    header = f"{'pdb':8}{'res':>5}{'ptm':>7}{'iptm':>7}{'chainRMSD':>11}{'asmRMSD':>9}{'gap':>7}{'radSD':>7}   vs native gap/radSD"
+    header = (f"{'pdb':8}{'res':>5}{'ptm':>7}{'iptm':>7}{'chainRMSD':>11}{'asmRMSD':>9}"
+              f"{'angErr':>8}{'gap':>7}{'radSD':>7}{'pass':>6}   native angErr/gap/radSD")
     print("\n" + header)
     for r in rows:
         iptm = "n/a" if r["iptm"] is None else f"{r['iptm']:.2f}"
         ptm = "n/a" if r["ptm"] is None else f"{r['ptm']:.2f}"
+        ang = "n/a" if r["angle_err_deg"] is None else f"{r['angle_err_deg']:.1f}"
         print(f"{r['pdb']:8}{r['residues']:>5}{ptm:>7}{iptm:>7}{r['chain_rmsd_A']:>11.2f}"
-              f"{r['assembly_rmsd_A']:>9.2f}{r['layer_gap_A']:>7.1f}{r['radial_sd_A']:>7.2f}"
-              f"   {r['native_layer_gap_A']:.1f} / {r['native_radial_sd_A']:.2f}")
+              f"{r['assembly_rmsd_A']:>9.2f}{ang:>8}{r['layer_gap_A']:>7.1f}{r['radial_sd_A']:>7.2f}"
+              f"{('YES' if r['passes'] else 'no'):>6}"
+              f"   {r['native_angle_err_deg']:.1f} / {r['native_layer_gap_A']:.1f}"
+              f" / {r['native_radial_sd_A']:.2f}")
 
     out = Path("docs/analysis")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "control_native_d4.json").write_text(json.dumps(rows, indent=1))
+    (out / f"control_native_{symbol.lower()}_{args.engine}.json").write_text(json.dumps(rows, indent=1))
 
+    # The structural criteria decide it, not iptm: round 5 showed iptm sits at 0.31-0.38 whether a
+    # prediction reproduces the designed architecture or not, so it has no discriminating power here.
+    passed = [r for r in rows if r["passes"]]
+    print(f"\nPre-registered: qualifies if >= 2 of 3 natives come back at chain RMSD < {CHAIN_RMSD_MAX} A "
+          f"AND angular error < {ANGLE_ERR_MAX} deg.")
+    print(f"Result: {len(passed)} of {len(rows)} passed"
+          + (f" ({', '.join(r['pdb'] for r in passed)})" if passed else ""))
+    label = f"{args.engine} on native {symbol} {args.order}-mers"
+    if len(passed) >= 2:
+        print(f"\nVERDICT: QUALIFIED. {label} recovers crystal assemblies of this symmetry, so its verdict\n"
+              f"         on a designed {symbol} assembly is evidence about the design. Re-score the designs\n"
+              f"         with this engine and treat the assembly metrics as informative.")
+    else:
+        print(f"\nVERDICT: NOT QUALIFIED. {label} cannot recover crystal assemblies of this symmetry under\n"
+              f"         MSA-free, template-free conditions. Any {symbol} assembly number it produces for a\n"
+              f"         design is then a fact about the predictor, NOT evidence about the design. Judge\n"
+              f"         designs on subunit fold and cluster geometry, which are control-calibrated.")
     scored = [r["iptm"] for r in rows if r["iptm"] is not None]
     if scored:
-        best = max(scored)
-        print(f"\nnative iptm: {', '.join(f'{v:.2f}' for v in sorted(scored))}  "
-              f"(designed assemblies: {args.designed_iptm:.2f})")
-        if best < args.designed_iptm + 0.1:
-            print("VERDICT: RF3 does not score real D4 octamers above the designs under these conditions.\n"
-                  "         iptm ~0.34 on the designs is then a fact about unaided multi-chain prediction,\n"
-                  "         NOT evidence against the designed assembly. Assembly conclusions are unfounded;\n"
-                  "         judge designs on subunit fold and cluster geometry instead.")
-        else:
-            print("VERDICT: RF3 scores real D4 octamers well above the designs, so the instrument works and\n"
-                  "         iptm ~0.34 is genuine evidence that the designed assembly does not form.")
-    print(f"\nwrote {out / 'control_native_d4.json'}")
+        print(f"\nFor reference, native iptm: {', '.join(f'{v:.2f}' for v in sorted(scored))}  "
+              f"(designed assemblies: {args.designed_iptm:.2f}). Equal values mean iptm cannot gate "
+              f"this branch in either direction.")
+    print(f"\nwrote {out / f'control_native_{symbol.lower()}_{args.engine}.json'}")
 
 
 if __name__ == "__main__":
