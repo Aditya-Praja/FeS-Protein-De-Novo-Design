@@ -1,0 +1,16 @@
+10 sequences from 10 designs -> runs/d4i_g14_len60_scale/validation/rf3_inputs_assembly.json
+RF3 checkpoint: /scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt
+rf3 fold inputs=runs/d4i_g14_len60_scale/validation/rf3_inputs_assembly.json out_dir=runs/d4i_g14_len60_scale/validation/predictions_assembly ckpt_path=/scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt skip_existing=True
+              design  seq  conf  plddt   ptm  iptm  ringRMSD  chainRMSD  cys-Fe   edge  net  site
+           job_00049    0  0.95   0.75  0.38  0.37     24.33       1.33    3.05   12.1 True False
+           job_00049    1  0.93   0.73  0.35  0.35     25.79       2.37    2.74   13.0 True  True
+           job_00049    2  0.93   0.75  0.37  0.37     22.84       1.39    2.44   14.2 False  True
+           job_00049    3  0.93   0.75  0.34  0.34     22.81       2.53    2.53   14.2 False  True
+           job_00049    4  0.93   0.73  0.34  0.34     22.80       1.95    2.62   13.2 True  True
+           job_00049    5  0.93   0.74  0.36  0.36     22.17       1.60    2.42   13.1 True  True
+           job_00049    6  0.92   0.73  0.31  0.31     25.88       1.91    2.52   15.3 False  True
+           job_00049    7  0.92   0.72  0.34  0.34     25.58       1.98    2.43   13.3 True  True
+           job_00049    8  0.92   0.70  0.34  0.34     26.69      10.68    2.52   13.0 True  True
+           job_00049    9  0.92   0.76  0.37  0.37     24.25       2.54    2.83   15.2 False  True
+
+wrote docs/analysis/d4i_g14_len60_scale_validation.csv

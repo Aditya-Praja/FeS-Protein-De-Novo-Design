@@ -1,0 +1,82 @@
+[
+ {
+  "name": "job_00049__seq0",
+  "design": "job_00049",
+  "rank": 0,
+  "header": "assembly_b3_d3, confidence=0.9464, ligand_interface_confidence=0.9514, sequence_recovery=0.5000, ligand_interface_sequence_recovery=0.5000",
+  "subunit_length": 60,
+  "confidence": 0.9464
+ },
+ {
+  "name": "job_00049__seq1",
+  "design": "job_00049",
+  "rank": 1,
+  "header": "assembly_b2_d2, confidence=0.9339, ligand_interface_confidence=0.9637, sequence_recovery=0.4464, ligand_interface_sequence_recovery=0.3750",
+  "subunit_length": 60,
+  "confidence": 0.9339
+ },
+ {
+  "name": "job_00049__seq2",
+  "design": "job_00049",
+  "rank": 2,
+  "header": "assembly_b0_d6, confidence=0.9319, ligand_interface_confidence=0.9819, sequence_recovery=0.4643, ligand_interface_sequence_recovery=0.6250",
+  "subunit_length": 60,
+  "confidence": 0.9319
+ },
+ {
+  "name": "job_00049__seq3",
+  "design": "job_00049",
+  "rank": 3,
+  "header": "assembly_b3_d7, confidence=0.9281, ligand_interface_confidence=0.8753, sequence_recovery=0.4821, ligand_interface_sequence_recovery=0.6250",
+  "subunit_length": 60,
+  "confidence": 0.9281
+ },
+ {
+  "name": "job_00049__seq4",
+  "design": "job_00049",
+  "rank": 4,
+  "header": "assembly_b2_d5, confidence=0.9258, ligand_interface_confidence=0.9902, sequence_recovery=0.4821, ligand_interface_sequence_recovery=0.6250",
+  "subunit_length": 60,
+  "confidence": 0.9258
+ },
+ {
+  "name": "job_00049__seq5",
+  "design": "job_00049",
+  "rank": 5,
+  "header": "assembly_b2_d4, confidence=0.9251, ligand_interface_confidence=0.9945, sequence_recovery=0.4821, ligand_interface_sequence_recovery=0.6250",
+  "subunit_length": 60,
+  "confidence": 0.9251
+ },
+ {
+  "name": "job_00049__seq6",
+  "design": "job_00049",
+  "rank": 6,
+  "header": "assembly_b1_d4, confidence=0.9235, ligand_interface_confidence=0.9984, sequence_recovery=0.4821, ligand_interface_sequence_recovery=0.6250",
+  "subunit_length": 60,
+  "confidence": 0.9235
+ },
+ {
+  "name": "job_00049__seq7",
+  "design": "job_00049",
+  "rank": 7,
+  "header": "assembly_b3_d5, confidence=0.9215, ligand_interface_confidence=0.8532, sequence_recovery=0.4286, ligand_interface_sequence_recovery=0.3750",
+  "subunit_length": 60,
+  "confidence": 0.9215
+ },
+ {
+  "name": "job_00049__seq8",
+  "design": "job_00049",
+  "rank": 8,
+  "header": "assembly_b1_d1, confidence=0.9193, ligand_interface_confidence=0.9096, sequence_recovery=0.4821, ligand_interface_sequence_recovery=0.5000",
+  "subunit_length": 60,
+  "confidence": 0.9193
+ },
+ {
+  "name": "job_00049__seq9",
+  "design": "job_00049",
+  "rank": 9,
+  "header": "assembly_b0_d1, confidence=0.9158, ligand_interface_confidence=0.8971, sequence_recovery=0.4643, ligand_interface_sequence_recovery=0.5000",
+  "subunit_length": 60,
+  "confidence": 0.9158
+ }
+]
