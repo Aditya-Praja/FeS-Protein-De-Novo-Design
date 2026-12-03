@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `e39b67b1` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `2727e541` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -394,6 +394,38 @@ This is the ninth through eleventh metric in this project to report something th
 first time the *instrument* rather than a screen was the culprit. The control cost one 15-minute job and
 retracted three rounds of conclusions; it should have been run before round 1.
 
+### Round 6: re-scoring rounds 1–2 with the corrected metrics
+
+Both earlier predictions re-read with permutation-aware assembly RMSD and the symmetry columns.
+
+| | old asmRMSD | corrected asmRMSD | chain RMSD | radial sd (designed) | layer gap (designed) | iptm |
+|---|---|---|---|---|---|---|
+| `et1_r10_o` job0 (C4, 4 × 100) | 16.83 | 16.83 | 5.51 Å | 2.47 (0.00) | 4.7 (0.0) | 0.26 |
+| `d4e_small_probe` job0 (D4, 8 × 40) | 19.53 | **13.83** | 3.75 Å | 3.06 (0.94) | 9.6 (11.0) | 0.35 |
+
+The C4 number is unchanged — with only 4 chains the matching recovers the same assignment, so that one was not
+a metric artifact. The probe improves by 5.7 Å but remains a failure.
+
+**Neither verdict was wrong because of the metrics. Both are unsafe because of sample size.** `et1_r10_o` has
+**2 designed sequences and 1 folded**; the probe likewise. Against a demonstrated variance of 1-in-10
+catastrophic folds within a single good design (`job_00049` seq8, 10.68 Å) and RF3 failing 2 of 3 *crystal*
+octamers, a single sequence at 5.51 Å carries almost no information. The C4 branch has not been tested.
+
+The anomaly is upstream: `run_ligandmpnn.py` defaults to 8 × 4 = 32 sequences and `job_00049` has 32, but
+`et1_r10_o` has 2. That run predates the current defaults and was never redone.
+
+**Judged on the one control-calibrated metric** (subunit chain RMSD; 2 of 3 natives land under 3 Å):
+
+| design | subunit chain RMSD | n sequences | reads as |
+|---|---|---|---|
+| `d4i` `job_00049` (D4, 8 × 60) | 1.33–2.54 (9/10) | 10 | **folds** |
+| `d4e_small_probe` (D4, 8 × 40) | 3.75 | 1 | fails, n = 1 |
+| `et1_r10_o` (C4, 4 × 100) | 5.51 | 1 | fails, n = 1 |
+| crystal 2Z4P / 1A92 / 7YDO | 0.40 / 2.77 / 10.75 | 1 each | reference |
+
+One design in the project has a demonstrated foldable subunit, and it is a D4 design. The C4 comparison is
+open, not lost.
+
 ---
 
 ## 6. Current status
@@ -447,9 +479,12 @@ it cannot answer. Further template-free folding of D4 designs has low informatio
    else the pinned Foundry env can run (`foundry install --help`, list available models) for an MSA-based or
    symmetry-aware predictor; (b) AF2-multimer/AF3 with the standard de novo protocol; (c) accept that assembly
    cannot be validated computationally here. Until this is settled, (3) and (4) below are not worth running.
-2. **Re-score every earlier validation with the corrected metrics**, then re-read §5. `et1_r10_o` (C4) and
-   `d4e_small_probe` were judged on the broken concatenated RMSD *and* on iptm, both now invalid. The C4 branch
-   may have been written off on bad numbers — this is cheap and could reopen it.
+2. **DONE (round 6).** Re-scored: the metrics were not why those two failed, but both rest on a single
+   sequence, so the C4 branch is untested rather than refuted. Superseded by action 2a.
+2a. **Re-run LigandMPNN on `et1_r10_o` at the current defaults (32 sequences) and fold 10.** It has only 2
+   sequences, from a run predating those defaults. This is the only branch comparison that is *not* blocked by
+   the instrument problem, because subunit chain RMSD is control-calibrated and interpretable. Until it is
+   done, "D4 beats C4" rests on 1 sequence versus 10.
 3. (Blocked on 1) Fold more `job_00049` sequences, or the remaining 8 shortlist designs.
 4. (Blocked on 1) D4 at length 60 with flank 2.
 5. **Use the validated results.** Subunit fold (9–10 of 10 at 1.3–2.7 Å) and cluster site (2.13–2.45 Å with
