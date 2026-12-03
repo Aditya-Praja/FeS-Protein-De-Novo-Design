@@ -1,0 +1,110 @@
+Traceback (most recent call last):
+  File "/home/ap4801/LigandMPNN/run.py", line 10, in <module>
+    from data_utils import (
+  File "/home/ap4801/LigandMPNN/data_utils.py", line 6, in <module>
+    from prody import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/__init__.py", line 81, in <module>
+    from . import atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/__init__.py", line 148, in <module>
+    from .atom import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atom.py", line 9, in <module>
+    from .pointer import AtomPointer
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/pointer.py", line 7, in <module>
+    from .atomic import Atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atomic.py", line 19, in <module>
+    with openData('mod_res_map.dat') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 428, in openData
+    return open(getDataPath(filename), mode)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 424, in getDataPath
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+Traceback (most recent call last):
+  File "/home/ap4801/LigandMPNN/run.py", line 10, in <module>
+    from data_utils import (
+  File "/home/ap4801/LigandMPNN/data_utils.py", line 6, in <module>
+    from prody import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/__init__.py", line 81, in <module>
+    from . import atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/__init__.py", line 148, in <module>
+    from .atom import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atom.py", line 9, in <module>
+    from .pointer import AtomPointer
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/pointer.py", line 7, in <module>
+    from .atomic import Atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atomic.py", line 19, in <module>
+    with openData('mod_res_map.dat') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 428, in openData
+    return open(getDataPath(filename), mode)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 424, in getDataPath
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+Traceback (most recent call last):
+  File "/home/ap4801/LigandMPNN/run.py", line 10, in <module>
+    from data_utils import (
+  File "/home/ap4801/LigandMPNN/data_utils.py", line 6, in <module>
+    from prody import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/__init__.py", line 81, in <module>
+    from . import atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/__init__.py", line 148, in <module>
+    from .atom import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atom.py", line 9, in <module>
+    from .pointer import AtomPointer
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/pointer.py", line 7, in <module>
+    from .atomic import Atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atomic.py", line 19, in <module>
+    with openData('mod_res_map.dat') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 428, in openData
+    return open(getDataPath(filename), mode)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 424, in getDataPath
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+Traceback (most recent call last):
+  File "/home/ap4801/LigandMPNN/run.py", line 10, in <module>
+    from data_utils import (
+  File "/home/ap4801/LigandMPNN/data_utils.py", line 6, in <module>
+    from prody import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/__init__.py", line 81, in <module>
+    from . import atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/__init__.py", line 148, in <module>
+    from .atom import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atom.py", line 9, in <module>
+    from .pointer import AtomPointer
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/pointer.py", line 7, in <module>
+    from .atomic import Atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atomic.py", line 19, in <module>
+    with openData('mod_res_map.dat') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 428, in openData
+    return open(getDataPath(filename), mode)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 424, in getDataPath
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+Traceback (most recent call last):
+  File "/home/ap4801/LigandMPNN/run.py", line 10, in <module>
+    from data_utils import (
+  File "/home/ap4801/LigandMPNN/data_utils.py", line 6, in <module>
+    from prody import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/__init__.py", line 81, in <module>
+    from . import atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/__init__.py", line 148, in <module>
+    from .atom import *
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atom.py", line 9, in <module>
+    from .pointer import AtomPointer
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/pointer.py", line 7, in <module>
+    from .atomic import Atomic
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/atomic/atomic.py", line 19, in <module>
+    with openData('mod_res_map.dat') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 428, in openData
+    return open(getDataPath(filename), mode)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/ligandmpnn/lib/python3.11/site-packages/prody/utilities/misctools.py", line 424, in getDataPath
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'

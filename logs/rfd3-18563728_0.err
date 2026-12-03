@@ -1,0 +1,2100 @@
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 7100
+19:27:58 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4b_g15_r11/rfd_outputs/job_00000.
+19:27:58 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00000_d4b_g15_r11
+19:27:58 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+19:27:58 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+19:27:58 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+19:27:58 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+19:27:58 WARNING atomworks.io._loaders: Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+19:27:58 WARNING atomworks.io._loaders: Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+19:27:58 WARNING atomworks.io._loaders: Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+19:27:58 WARNING atomworks.io._loaders: Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+19:27:58 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+19:27:59 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+19:27:59 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100-SXM4-80GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+19:28:04 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+19:28:04 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+19:28:04 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+WARNING:atomworks.io._loaders:Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+WARNING:atomworks.io._loaders:Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+WARNING:atomworks.io._loaders:Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+WARNING:atomworks.io._loaders:Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-8.1175847e-07 -2.1613780e-06 -1.4141912e-06]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+19:28:12 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00000_d4b_g15_r11_0: more than three chains use the legacy randomized neighbor policy.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/cli.p │
+│ y:43 in design                                                               │
+│                                                                              │
+│   40 │   │   from rfd3.run_inference import run_inference                    │
+│   41 │   │                                                                   │
+│   42 │   │   with suppress_warnings(is_inference=True):                      │
+│ ❱ 43 │   │   │   run_inference(cfg)                                          │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/main │
+│ .py:83 in decorated_main                                                     │
+│                                                                              │
+│    80 │   │   @functools.wraps(task_function)                                │
+│    81 │   │   def decorated_main(cfg_passthrough: Optional[DictConfig] =     │
+│       None) -> Any:                                                          │
+│    82 │   │   │   if cfg_passthrough is not None:                            │
+│ ❱  83 │   │   │   │   return task_function(cfg_passthrough)                  │
+│    84 │   │   │   else:                                                      │
+│    85 │   │   │   │   args_parser = get_args_parser()                        │
+│    86 │   │   │   │   args = args_parser.parse_args()                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/run_i │
+│ nference.py:43 in run_inference                                              │
+│                                                                              │
+│   40 │                                                                       │
+│   41 │   # Run                                                               │
+│   42 │   engine =                                                            │
+│      RFD3InferenceEngine(**RFD3InferenceConfig(**init_cfg_dict))             │
+│ ❱ 43 │   engine.run(**run_params)                                            │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:433 in run                                                              │
+│                                                                              │
+│   430 │   │   )                                                              │
+│   431 │   │   # init before                                                  │
+│   432 │   │   self.initialize()                                              │
+│ ❱ 433 │   │   outputs = self._run_multi(design_specifications)               │
+│   434 │   │   return outputs                                                 │
+│   435 │                                                                      │
+│   436 │   def _set_out_dir(self, out_dir: str | PathLike | None):            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:445 in _run_multi                                                       │
+│                                                                              │
+│   442 │                                                                      │
+│   443 │   def _run_multi(self, specs) -> None | Dict[str, List[RFD3Output]]: │
+│   444 │   │   if self.inference_batch_size > 1 or self.compile_model:        │
+│ ❱ 445 │   │   │   return self._run_multi_batched(specs)                      │
+│   446 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│   447 │   │   # Prepare pipeline and inference loader                        │
+│   448 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:745 in _run_multi_batched                                               │
+│                                                                              │
+│   742 │   │   │   else:                                                      │
+│   743 │   │   │   │   outputs.update(result)                                 │
+│   744 │   │                                                                  │
+│ ❱ 745 │   │   for group in iter_compatible_batches(                          │
+│   746 │   │   │   supported(),                                               │
+│   747 │   │   │   self.inference_batch_size,                                 │
+│   748 │   │   │   *self._padding_multiples(),                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/infer │
+│ ence/batching.py:346 in iter_compatible_batches                              │
+│                                                                              │
+│   343 │   if min(batch_size, atom_multiple, token_multiple) < 1:             │
+│   344 │   │   raise ValueError("Batch size and padding multiples must be     │
+│       positive")                                                             │
+│   345 │   pending, signature = [], None                                      │
+│ ❱ 346 │   for example in examples:                                           │
+│   347 │   │   current = batch_signature(example, atom_multiple,              │
+│       token_multiple, **buckets)                                             │
+│   348 │   │   if pending and current != signature:                           │
+│   349 │   │   │   yield pending                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:733 in supported                                                        │
+│                                                                              │
+│   730 │   │   │   │   │   ranked_logger.warning(                             │
+│   731 │   │   │   │   │   │   f"Legacy inference for {ex['example_id']}:     │
+│       {reason}."                                                             │
+│   732 │   │   │   │   │   )                                                  │
+│ ❱ 733 │   │   │   │   │   save({ex["example_id"]: self._model_forward(ex)})  │
+│   734 │   │   │   │   else:                                                  │
+│   735 │   │   │   │   │   yield ex                                           │
+│   736                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:488 in _model_forward                                                   │
+│                                                                              │
+│   485 │   │   t0 = time.time()                                               │
+│   486 │   │   with torch.no_grad():                                          │
+│   487 │   │   │   pipeline_output =                                          │
+│       self.trainer.fabric.to_device(pipeline_output)                         │
+│ ❱ 488 │   │   │   output_val = self.trainer.validation_step(                 │
+│   489 │   │   │   │   batch=pipeline_output,                                 │
+│   490 │   │   │   │   batch_idx=0,                                           │
+│   491 │   │   │   │   compute_metrics=False,                                 │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/train │
+│ er/rfd3.py:222 in validation_step                                            │
+│                                                                              │
+│   219 │   │                                                                  │
+│   220 │   │   # ... forward pass (with rollout)                              │
+│   221 │   │   # (Note that forward() passes to the EMA/shadow model if the   │
+│       model is not training)                                                 │
+│ ❱ 222 │   │   network_output = model.forward(                                │
+│   223 │   │   │   input=network_input,                                       │
+│   224 │   │   │                                                              │
+│       coord_atom_lvl_to_be_noised=example["coord_atom_lvl_to_be_noised"],    │
+│   225 │   │   )                                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/lightning/ │
+│ fabric/wrappers.py:136 in forward                                            │
+│                                                                              │
+│   133 │   │   args, kwargs = precision.convert_input((args, kwargs))         │
+│   134 │   │                                                                  │
+│   135 │   │   with precision.forward_context():                              │
+│ ❱ 136 │   │   │   output = self._forward_module(*args, **kwargs)             │
+│   137 │   │                                                                  │
+│   138 │   │   output = precision.convert_output(output)                      │
+│   139                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/EMA.py:68 in forward                                               │
+│                                                                              │
+│   65 │   │   if self.training:                                               │
+│   66 │   │   │   return self.model(*args, **kwargs)                          │
+│   67 │   │   else:                                                           │
+│ ❱ 68 │   │   │   return self.shadow(*args, **kwargs)                         │
+│   69                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /RFD3.py:125 in forward                                                      │
+│                                                                              │
+│   122 │   │   │   │   │   noise_source=input.get("noise_source"),            │
+│   123 │   │   │   │   │                                                      │
+│       capture_trajectories=input.get("capture_trajectories", False),         │
+│   124 │   │   │   │   )                                                      │
+│ ❱ 125 │   │   initializer_outputs = self.token_initializer(input["f"])       │
+│   126 │   │                                                                  │
+│   127 │   │   if self.training:                                              │
+│   128 │   │   │   # Single denoising step                                    │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:300 in forward                                           │
+│                                                                              │
+│   297 │   │   │   │   }                                                      │
+│   298 │   │                                                                  │
+│   299 │   │   tokens = init_tokens()                                         │
+│ ❱ 300 │   │   return init_atoms(**tokens)                                    │
+│   301                                                                        │
+│   302                                                                        │
+│   303 class DiffusionTokenEncoder(nn.Module):                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/checkpoint.py:63 in wrapper                                        │
+│                                                                              │
+│   60 │   │   │   return checkpoint(                                          │
+│   61 │   │   │   │   create_custom_forward(function, **kwargs), *args,       │
+│      use_reentrant=False                                                     │
+│   62 │   │   │   )                                                           │
+│ ❱ 63 │   │   return function(*args, **kwargs)                                │
+│   64 │                                                                       │
+│   65 │   return wrapper                                                      │
+│   66                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:247 in init_atoms                                        │
+│                                                                              │
+│   244 │   │   │   │   │   f["is_motif_atom_with_fixed_coord"].unsqueeze(-1)  │
+│   245 │   │   │   │   │   &                                                  │
+│       f["is_motif_atom_with_fixed_coord"].unsqueeze(-2)                      │
+│   246 │   │   │   │   ).unsqueeze(-1)                                        │
+│ ❱ 247 │   │   │   │   P_LL = self.motif_pos_embedder(                        │
+│   248 │   │   │   │   │   f["motif_pos"], valid_mask                         │
+│   249 │   │   │   │   )  # (L, L, c_atompair)                                │
+│   250                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/blocks.py:194 in forward                                             │
+│                                                                              │
+│   191 │   │   sincos_embed = torch.cat([sin_embed, cos_embed], dim=-1)  #    │
+│       [..., D]                                                               │
+│   192 │   │                                                                  │
+│   193 │   │   # Linear projection                                            │
+│ ❱ 194 │   │   P_LL = self.output_proj(sincos_embed)  # [..., c_atompair]     │
+│   195 │   │   P_LL = P_LL * valid_mask                                       │
+│   196 │   │                                                                  │
+│   197 │   │   # Add linear embedding of valid mask                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/linear.py:134 in forward                                              │
+│                                                                              │
+│   131 │   │   """                                                            │
+│   132 │   │   Runs the forward pass.                                         │
+│   133 │   │   """                                                            │
+│ ❱ 134 │   │   return F.linear(input, self.weight, self.bias)                 │
+│   135 │                                                                      │
+│   136 │   def extra_repr(self) -> str:                                       │
+│   137 │   │   """                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a 
+total capacity of 79.28 GiB of which 1.98 GiB is free. Including non-PyTorch 
+memory, this process has 77.29 GiB memory in use. Of the allocated memory 76.16 
+GiB is allocated by PyTorch, and 648.45 MiB is reserved by PyTorch but 
+unallocated. If reserved but unallocated memory is large try setting 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See 
+documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 7101
+19:28:23 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4b_g15_r11/rfd_outputs/job_00001.
+19:28:23 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00001_d4b_g15_r11
+19:28:23 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+19:28:23 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+19:28:23 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+19:28:23 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+19:28:23 WARNING atomworks.io._loaders: Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+19:28:23 WARNING atomworks.io._loaders: Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+19:28:23 WARNING atomworks.io._loaders: Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+19:28:23 WARNING atomworks.io._loaders: Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+19:28:23 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+19:28:24 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+19:28:24 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100-SXM4-80GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+19:28:29 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+19:28:29 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+19:28:29 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+WARNING:atomworks.io._loaders:Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+WARNING:atomworks.io._loaders:Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+WARNING:atomworks.io._loaders:Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+WARNING:atomworks.io._loaders:Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-7.9330943e-07 -2.1663450e-06 -1.3971612e-06]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+19:28:37 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00001_d4b_g15_r11_0: more than three chains use the legacy randomized neighbor policy.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/cli.p │
+│ y:43 in design                                                               │
+│                                                                              │
+│   40 │   │   from rfd3.run_inference import run_inference                    │
+│   41 │   │                                                                   │
+│   42 │   │   with suppress_warnings(is_inference=True):                      │
+│ ❱ 43 │   │   │   run_inference(cfg)                                          │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/main │
+│ .py:83 in decorated_main                                                     │
+│                                                                              │
+│    80 │   │   @functools.wraps(task_function)                                │
+│    81 │   │   def decorated_main(cfg_passthrough: Optional[DictConfig] =     │
+│       None) -> Any:                                                          │
+│    82 │   │   │   if cfg_passthrough is not None:                            │
+│ ❱  83 │   │   │   │   return task_function(cfg_passthrough)                  │
+│    84 │   │   │   else:                                                      │
+│    85 │   │   │   │   args_parser = get_args_parser()                        │
+│    86 │   │   │   │   args = args_parser.parse_args()                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/run_i │
+│ nference.py:43 in run_inference                                              │
+│                                                                              │
+│   40 │                                                                       │
+│   41 │   # Run                                                               │
+│   42 │   engine =                                                            │
+│      RFD3InferenceEngine(**RFD3InferenceConfig(**init_cfg_dict))             │
+│ ❱ 43 │   engine.run(**run_params)                                            │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:433 in run                                                              │
+│                                                                              │
+│   430 │   │   )                                                              │
+│   431 │   │   # init before                                                  │
+│   432 │   │   self.initialize()                                              │
+│ ❱ 433 │   │   outputs = self._run_multi(design_specifications)               │
+│   434 │   │   return outputs                                                 │
+│   435 │                                                                      │
+│   436 │   def _set_out_dir(self, out_dir: str | PathLike | None):            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:445 in _run_multi                                                       │
+│                                                                              │
+│   442 │                                                                      │
+│   443 │   def _run_multi(self, specs) -> None | Dict[str, List[RFD3Output]]: │
+│   444 │   │   if self.inference_batch_size > 1 or self.compile_model:        │
+│ ❱ 445 │   │   │   return self._run_multi_batched(specs)                      │
+│   446 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│   447 │   │   # Prepare pipeline and inference loader                        │
+│   448 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:745 in _run_multi_batched                                               │
+│                                                                              │
+│   742 │   │   │   else:                                                      │
+│   743 │   │   │   │   outputs.update(result)                                 │
+│   744 │   │                                                                  │
+│ ❱ 745 │   │   for group in iter_compatible_batches(                          │
+│   746 │   │   │   supported(),                                               │
+│   747 │   │   │   self.inference_batch_size,                                 │
+│   748 │   │   │   *self._padding_multiples(),                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/infer │
+│ ence/batching.py:346 in iter_compatible_batches                              │
+│                                                                              │
+│   343 │   if min(batch_size, atom_multiple, token_multiple) < 1:             │
+│   344 │   │   raise ValueError("Batch size and padding multiples must be     │
+│       positive")                                                             │
+│   345 │   pending, signature = [], None                                      │
+│ ❱ 346 │   for example in examples:                                           │
+│   347 │   │   current = batch_signature(example, atom_multiple,              │
+│       token_multiple, **buckets)                                             │
+│   348 │   │   if pending and current != signature:                           │
+│   349 │   │   │   yield pending                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:733 in supported                                                        │
+│                                                                              │
+│   730 │   │   │   │   │   ranked_logger.warning(                             │
+│   731 │   │   │   │   │   │   f"Legacy inference for {ex['example_id']}:     │
+│       {reason}."                                                             │
+│   732 │   │   │   │   │   )                                                  │
+│ ❱ 733 │   │   │   │   │   save({ex["example_id"]: self._model_forward(ex)})  │
+│   734 │   │   │   │   else:                                                  │
+│   735 │   │   │   │   │   yield ex                                           │
+│   736                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:488 in _model_forward                                                   │
+│                                                                              │
+│   485 │   │   t0 = time.time()                                               │
+│   486 │   │   with torch.no_grad():                                          │
+│   487 │   │   │   pipeline_output =                                          │
+│       self.trainer.fabric.to_device(pipeline_output)                         │
+│ ❱ 488 │   │   │   output_val = self.trainer.validation_step(                 │
+│   489 │   │   │   │   batch=pipeline_output,                                 │
+│   490 │   │   │   │   batch_idx=0,                                           │
+│   491 │   │   │   │   compute_metrics=False,                                 │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/train │
+│ er/rfd3.py:222 in validation_step                                            │
+│                                                                              │
+│   219 │   │                                                                  │
+│   220 │   │   # ... forward pass (with rollout)                              │
+│   221 │   │   # (Note that forward() passes to the EMA/shadow model if the   │
+│       model is not training)                                                 │
+│ ❱ 222 │   │   network_output = model.forward(                                │
+│   223 │   │   │   input=network_input,                                       │
+│   224 │   │   │                                                              │
+│       coord_atom_lvl_to_be_noised=example["coord_atom_lvl_to_be_noised"],    │
+│   225 │   │   )                                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/lightning/ │
+│ fabric/wrappers.py:136 in forward                                            │
+│                                                                              │
+│   133 │   │   args, kwargs = precision.convert_input((args, kwargs))         │
+│   134 │   │                                                                  │
+│   135 │   │   with precision.forward_context():                              │
+│ ❱ 136 │   │   │   output = self._forward_module(*args, **kwargs)             │
+│   137 │   │                                                                  │
+│   138 │   │   output = precision.convert_output(output)                      │
+│   139                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/EMA.py:68 in forward                                               │
+│                                                                              │
+│   65 │   │   if self.training:                                               │
+│   66 │   │   │   return self.model(*args, **kwargs)                          │
+│   67 │   │   else:                                                           │
+│ ❱ 68 │   │   │   return self.shadow(*args, **kwargs)                         │
+│   69                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /RFD3.py:125 in forward                                                      │
+│                                                                              │
+│   122 │   │   │   │   │   noise_source=input.get("noise_source"),            │
+│   123 │   │   │   │   │                                                      │
+│       capture_trajectories=input.get("capture_trajectories", False),         │
+│   124 │   │   │   │   )                                                      │
+│ ❱ 125 │   │   initializer_outputs = self.token_initializer(input["f"])       │
+│   126 │   │                                                                  │
+│   127 │   │   if self.training:                                              │
+│   128 │   │   │   # Single denoising step                                    │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:300 in forward                                           │
+│                                                                              │
+│   297 │   │   │   │   }                                                      │
+│   298 │   │                                                                  │
+│   299 │   │   tokens = init_tokens()                                         │
+│ ❱ 300 │   │   return init_atoms(**tokens)                                    │
+│   301                                                                        │
+│   302                                                                        │
+│   303 class DiffusionTokenEncoder(nn.Module):                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/checkpoint.py:63 in wrapper                                        │
+│                                                                              │
+│   60 │   │   │   return checkpoint(                                          │
+│   61 │   │   │   │   create_custom_forward(function, **kwargs), *args,       │
+│      use_reentrant=False                                                     │
+│   62 │   │   │   )                                                           │
+│ ❱ 63 │   │   return function(*args, **kwargs)                                │
+│   64 │                                                                       │
+│   65 │   return wrapper                                                      │
+│   66                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:247 in init_atoms                                        │
+│                                                                              │
+│   244 │   │   │   │   │   f["is_motif_atom_with_fixed_coord"].unsqueeze(-1)  │
+│   245 │   │   │   │   │   &                                                  │
+│       f["is_motif_atom_with_fixed_coord"].unsqueeze(-2)                      │
+│   246 │   │   │   │   ).unsqueeze(-1)                                        │
+│ ❱ 247 │   │   │   │   P_LL = self.motif_pos_embedder(                        │
+│   248 │   │   │   │   │   f["motif_pos"], valid_mask                         │
+│   249 │   │   │   │   )  # (L, L, c_atompair)                                │
+│   250                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/blocks.py:194 in forward                                             │
+│                                                                              │
+│   191 │   │   sincos_embed = torch.cat([sin_embed, cos_embed], dim=-1)  #    │
+│       [..., D]                                                               │
+│   192 │   │                                                                  │
+│   193 │   │   # Linear projection                                            │
+│ ❱ 194 │   │   P_LL = self.output_proj(sincos_embed)  # [..., c_atompair]     │
+│   195 │   │   P_LL = P_LL * valid_mask                                       │
+│   196 │   │                                                                  │
+│   197 │   │   # Add linear embedding of valid mask                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/linear.py:134 in forward                                              │
+│                                                                              │
+│   131 │   │   """                                                            │
+│   132 │   │   Runs the forward pass.                                         │
+│   133 │   │   """                                                            │
+│ ❱ 134 │   │   return F.linear(input, self.weight, self.bias)                 │
+│   135 │                                                                      │
+│   136 │   def extra_repr(self) -> str:                                       │
+│   137 │   │   """                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a 
+total capacity of 79.28 GiB of which 1.98 GiB is free. Including non-PyTorch 
+memory, this process has 77.29 GiB memory in use. Of the allocated memory 76.16 
+GiB is allocated by PyTorch, and 648.45 MiB is reserved by PyTorch but 
+unallocated. If reserved but unallocated memory is large try setting 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See 
+documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 7102
+19:28:48 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4b_g15_r11/rfd_outputs/job_00002.
+19:28:48 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00002_d4b_g15_r11
+19:28:49 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+19:28:49 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+19:28:49 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+19:28:49 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+19:28:49 WARNING atomworks.io._loaders: Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+19:28:49 WARNING atomworks.io._loaders: Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+19:28:49 WARNING atomworks.io._loaders: Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+19:28:49 WARNING atomworks.io._loaders: Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+19:28:49 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+19:28:50 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+19:28:50 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100-SXM4-80GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+19:28:55 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+19:28:55 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+19:28:55 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+WARNING:atomworks.io._loaders:Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+WARNING:atomworks.io._loaders:Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+WARNING:atomworks.io._loaders:Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+WARNING:atomworks.io._loaders:Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-8.1175847e-07 -2.1727312e-06 -1.4127720e-06]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+19:29:02 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00002_d4b_g15_r11_0: more than three chains use the legacy randomized neighbor policy.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/cli.p │
+│ y:43 in design                                                               │
+│                                                                              │
+│   40 │   │   from rfd3.run_inference import run_inference                    │
+│   41 │   │                                                                   │
+│   42 │   │   with suppress_warnings(is_inference=True):                      │
+│ ❱ 43 │   │   │   run_inference(cfg)                                          │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/main │
+│ .py:83 in decorated_main                                                     │
+│                                                                              │
+│    80 │   │   @functools.wraps(task_function)                                │
+│    81 │   │   def decorated_main(cfg_passthrough: Optional[DictConfig] =     │
+│       None) -> Any:                                                          │
+│    82 │   │   │   if cfg_passthrough is not None:                            │
+│ ❱  83 │   │   │   │   return task_function(cfg_passthrough)                  │
+│    84 │   │   │   else:                                                      │
+│    85 │   │   │   │   args_parser = get_args_parser()                        │
+│    86 │   │   │   │   args = args_parser.parse_args()                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/run_i │
+│ nference.py:43 in run_inference                                              │
+│                                                                              │
+│   40 │                                                                       │
+│   41 │   # Run                                                               │
+│   42 │   engine =                                                            │
+│      RFD3InferenceEngine(**RFD3InferenceConfig(**init_cfg_dict))             │
+│ ❱ 43 │   engine.run(**run_params)                                            │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:433 in run                                                              │
+│                                                                              │
+│   430 │   │   )                                                              │
+│   431 │   │   # init before                                                  │
+│   432 │   │   self.initialize()                                              │
+│ ❱ 433 │   │   outputs = self._run_multi(design_specifications)               │
+│   434 │   │   return outputs                                                 │
+│   435 │                                                                      │
+│   436 │   def _set_out_dir(self, out_dir: str | PathLike | None):            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:445 in _run_multi                                                       │
+│                                                                              │
+│   442 │                                                                      │
+│   443 │   def _run_multi(self, specs) -> None | Dict[str, List[RFD3Output]]: │
+│   444 │   │   if self.inference_batch_size > 1 or self.compile_model:        │
+│ ❱ 445 │   │   │   return self._run_multi_batched(specs)                      │
+│   446 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│   447 │   │   # Prepare pipeline and inference loader                        │
+│   448 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:745 in _run_multi_batched                                               │
+│                                                                              │
+│   742 │   │   │   else:                                                      │
+│   743 │   │   │   │   outputs.update(result)                                 │
+│   744 │   │                                                                  │
+│ ❱ 745 │   │   for group in iter_compatible_batches(                          │
+│   746 │   │   │   supported(),                                               │
+│   747 │   │   │   self.inference_batch_size,                                 │
+│   748 │   │   │   *self._padding_multiples(),                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/infer │
+│ ence/batching.py:346 in iter_compatible_batches                              │
+│                                                                              │
+│   343 │   if min(batch_size, atom_multiple, token_multiple) < 1:             │
+│   344 │   │   raise ValueError("Batch size and padding multiples must be     │
+│       positive")                                                             │
+│   345 │   pending, signature = [], None                                      │
+│ ❱ 346 │   for example in examples:                                           │
+│   347 │   │   current = batch_signature(example, atom_multiple,              │
+│       token_multiple, **buckets)                                             │
+│   348 │   │   if pending and current != signature:                           │
+│   349 │   │   │   yield pending                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:733 in supported                                                        │
+│                                                                              │
+│   730 │   │   │   │   │   ranked_logger.warning(                             │
+│   731 │   │   │   │   │   │   f"Legacy inference for {ex['example_id']}:     │
+│       {reason}."                                                             │
+│   732 │   │   │   │   │   )                                                  │
+│ ❱ 733 │   │   │   │   │   save({ex["example_id"]: self._model_forward(ex)})  │
+│   734 │   │   │   │   else:                                                  │
+│   735 │   │   │   │   │   yield ex                                           │
+│   736                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:488 in _model_forward                                                   │
+│                                                                              │
+│   485 │   │   t0 = time.time()                                               │
+│   486 │   │   with torch.no_grad():                                          │
+│   487 │   │   │   pipeline_output =                                          │
+│       self.trainer.fabric.to_device(pipeline_output)                         │
+│ ❱ 488 │   │   │   output_val = self.trainer.validation_step(                 │
+│   489 │   │   │   │   batch=pipeline_output,                                 │
+│   490 │   │   │   │   batch_idx=0,                                           │
+│   491 │   │   │   │   compute_metrics=False,                                 │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/train │
+│ er/rfd3.py:222 in validation_step                                            │
+│                                                                              │
+│   219 │   │                                                                  │
+│   220 │   │   # ... forward pass (with rollout)                              │
+│   221 │   │   # (Note that forward() passes to the EMA/shadow model if the   │
+│       model is not training)                                                 │
+│ ❱ 222 │   │   network_output = model.forward(                                │
+│   223 │   │   │   input=network_input,                                       │
+│   224 │   │   │                                                              │
+│       coord_atom_lvl_to_be_noised=example["coord_atom_lvl_to_be_noised"],    │
+│   225 │   │   )                                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/lightning/ │
+│ fabric/wrappers.py:136 in forward                                            │
+│                                                                              │
+│   133 │   │   args, kwargs = precision.convert_input((args, kwargs))         │
+│   134 │   │                                                                  │
+│   135 │   │   with precision.forward_context():                              │
+│ ❱ 136 │   │   │   output = self._forward_module(*args, **kwargs)             │
+│   137 │   │                                                                  │
+│   138 │   │   output = precision.convert_output(output)                      │
+│   139                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/EMA.py:68 in forward                                               │
+│                                                                              │
+│   65 │   │   if self.training:                                               │
+│   66 │   │   │   return self.model(*args, **kwargs)                          │
+│   67 │   │   else:                                                           │
+│ ❱ 68 │   │   │   return self.shadow(*args, **kwargs)                         │
+│   69                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /RFD3.py:125 in forward                                                      │
+│                                                                              │
+│   122 │   │   │   │   │   noise_source=input.get("noise_source"),            │
+│   123 │   │   │   │   │                                                      │
+│       capture_trajectories=input.get("capture_trajectories", False),         │
+│   124 │   │   │   │   )                                                      │
+│ ❱ 125 │   │   initializer_outputs = self.token_initializer(input["f"])       │
+│   126 │   │                                                                  │
+│   127 │   │   if self.training:                                              │
+│   128 │   │   │   # Single denoising step                                    │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:300 in forward                                           │
+│                                                                              │
+│   297 │   │   │   │   }                                                      │
+│   298 │   │                                                                  │
+│   299 │   │   tokens = init_tokens()                                         │
+│ ❱ 300 │   │   return init_atoms(**tokens)                                    │
+│   301                                                                        │
+│   302                                                                        │
+│   303 class DiffusionTokenEncoder(nn.Module):                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/checkpoint.py:63 in wrapper                                        │
+│                                                                              │
+│   60 │   │   │   return checkpoint(                                          │
+│   61 │   │   │   │   create_custom_forward(function, **kwargs), *args,       │
+│      use_reentrant=False                                                     │
+│   62 │   │   │   )                                                           │
+│ ❱ 63 │   │   return function(*args, **kwargs)                                │
+│   64 │                                                                       │
+│   65 │   return wrapper                                                      │
+│   66                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:247 in init_atoms                                        │
+│                                                                              │
+│   244 │   │   │   │   │   f["is_motif_atom_with_fixed_coord"].unsqueeze(-1)  │
+│   245 │   │   │   │   │   &                                                  │
+│       f["is_motif_atom_with_fixed_coord"].unsqueeze(-2)                      │
+│   246 │   │   │   │   ).unsqueeze(-1)                                        │
+│ ❱ 247 │   │   │   │   P_LL = self.motif_pos_embedder(                        │
+│   248 │   │   │   │   │   f["motif_pos"], valid_mask                         │
+│   249 │   │   │   │   )  # (L, L, c_atompair)                                │
+│   250                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/blocks.py:194 in forward                                             │
+│                                                                              │
+│   191 │   │   sincos_embed = torch.cat([sin_embed, cos_embed], dim=-1)  #    │
+│       [..., D]                                                               │
+│   192 │   │                                                                  │
+│   193 │   │   # Linear projection                                            │
+│ ❱ 194 │   │   P_LL = self.output_proj(sincos_embed)  # [..., c_atompair]     │
+│   195 │   │   P_LL = P_LL * valid_mask                                       │
+│   196 │   │                                                                  │
+│   197 │   │   # Add linear embedding of valid mask                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/linear.py:134 in forward                                              │
+│                                                                              │
+│   131 │   │   """                                                            │
+│   132 │   │   Runs the forward pass.                                         │
+│   133 │   │   """                                                            │
+│ ❱ 134 │   │   return F.linear(input, self.weight, self.bias)                 │
+│   135 │                                                                      │
+│   136 │   def extra_repr(self) -> str:                                       │
+│   137 │   │   """                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a 
+total capacity of 79.28 GiB of which 1.98 GiB is free. Including non-PyTorch 
+memory, this process has 77.29 GiB memory in use. Of the allocated memory 76.16 
+GiB is allocated by PyTorch, and 648.45 MiB is reserved by PyTorch but 
+unallocated. If reserved but unallocated memory is large try setting 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See 
+documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 7103
+19:29:14 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4b_g15_r11/rfd_outputs/job_00003.
+19:29:14 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00003_d4b_g15_r11
+19:29:14 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+19:29:14 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+19:29:14 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+19:29:14 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+19:29:14 WARNING atomworks.io._loaders: Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+19:29:14 WARNING atomworks.io._loaders: Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+19:29:14 WARNING atomworks.io._loaders: Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+19:29:14 WARNING atomworks.io._loaders: Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+19:29:14 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+19:29:15 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+19:29:15 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100-SXM4-80GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+19:29:20 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+19:29:20 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+19:29:20 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+WARNING:atomworks.io._loaders:Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+WARNING:atomworks.io._loaders:Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+WARNING:atomworks.io._loaders:Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+WARNING:atomworks.io._loaders:Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-7.933094e-07 -2.157830e-06 -1.412772e-06]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+19:29:27 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00003_d4b_g15_r11_0: more than three chains use the legacy randomized neighbor policy.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/cli.p │
+│ y:43 in design                                                               │
+│                                                                              │
+│   40 │   │   from rfd3.run_inference import run_inference                    │
+│   41 │   │                                                                   │
+│   42 │   │   with suppress_warnings(is_inference=True):                      │
+│ ❱ 43 │   │   │   run_inference(cfg)                                          │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/main │
+│ .py:83 in decorated_main                                                     │
+│                                                                              │
+│    80 │   │   @functools.wraps(task_function)                                │
+│    81 │   │   def decorated_main(cfg_passthrough: Optional[DictConfig] =     │
+│       None) -> Any:                                                          │
+│    82 │   │   │   if cfg_passthrough is not None:                            │
+│ ❱  83 │   │   │   │   return task_function(cfg_passthrough)                  │
+│    84 │   │   │   else:                                                      │
+│    85 │   │   │   │   args_parser = get_args_parser()                        │
+│    86 │   │   │   │   args = args_parser.parse_args()                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/run_i │
+│ nference.py:43 in run_inference                                              │
+│                                                                              │
+│   40 │                                                                       │
+│   41 │   # Run                                                               │
+│   42 │   engine =                                                            │
+│      RFD3InferenceEngine(**RFD3InferenceConfig(**init_cfg_dict))             │
+│ ❱ 43 │   engine.run(**run_params)                                            │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:433 in run                                                              │
+│                                                                              │
+│   430 │   │   )                                                              │
+│   431 │   │   # init before                                                  │
+│   432 │   │   self.initialize()                                              │
+│ ❱ 433 │   │   outputs = self._run_multi(design_specifications)               │
+│   434 │   │   return outputs                                                 │
+│   435 │                                                                      │
+│   436 │   def _set_out_dir(self, out_dir: str | PathLike | None):            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:445 in _run_multi                                                       │
+│                                                                              │
+│   442 │                                                                      │
+│   443 │   def _run_multi(self, specs) -> None | Dict[str, List[RFD3Output]]: │
+│   444 │   │   if self.inference_batch_size > 1 or self.compile_model:        │
+│ ❱ 445 │   │   │   return self._run_multi_batched(specs)                      │
+│   446 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│   447 │   │   # Prepare pipeline and inference loader                        │
+│   448 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:745 in _run_multi_batched                                               │
+│                                                                              │
+│   742 │   │   │   else:                                                      │
+│   743 │   │   │   │   outputs.update(result)                                 │
+│   744 │   │                                                                  │
+│ ❱ 745 │   │   for group in iter_compatible_batches(                          │
+│   746 │   │   │   supported(),                                               │
+│   747 │   │   │   self.inference_batch_size,                                 │
+│   748 │   │   │   *self._padding_multiples(),                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/infer │
+│ ence/batching.py:346 in iter_compatible_batches                              │
+│                                                                              │
+│   343 │   if min(batch_size, atom_multiple, token_multiple) < 1:             │
+│   344 │   │   raise ValueError("Batch size and padding multiples must be     │
+│       positive")                                                             │
+│   345 │   pending, signature = [], None                                      │
+│ ❱ 346 │   for example in examples:                                           │
+│   347 │   │   current = batch_signature(example, atom_multiple,              │
+│       token_multiple, **buckets)                                             │
+│   348 │   │   if pending and current != signature:                           │
+│   349 │   │   │   yield pending                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:733 in supported                                                        │
+│                                                                              │
+│   730 │   │   │   │   │   ranked_logger.warning(                             │
+│   731 │   │   │   │   │   │   f"Legacy inference for {ex['example_id']}:     │
+│       {reason}."                                                             │
+│   732 │   │   │   │   │   )                                                  │
+│ ❱ 733 │   │   │   │   │   save({ex["example_id"]: self._model_forward(ex)})  │
+│   734 │   │   │   │   else:                                                  │
+│   735 │   │   │   │   │   yield ex                                           │
+│   736                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:488 in _model_forward                                                   │
+│                                                                              │
+│   485 │   │   t0 = time.time()                                               │
+│   486 │   │   with torch.no_grad():                                          │
+│   487 │   │   │   pipeline_output =                                          │
+│       self.trainer.fabric.to_device(pipeline_output)                         │
+│ ❱ 488 │   │   │   output_val = self.trainer.validation_step(                 │
+│   489 │   │   │   │   batch=pipeline_output,                                 │
+│   490 │   │   │   │   batch_idx=0,                                           │
+│   491 │   │   │   │   compute_metrics=False,                                 │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/train │
+│ er/rfd3.py:222 in validation_step                                            │
+│                                                                              │
+│   219 │   │                                                                  │
+│   220 │   │   # ... forward pass (with rollout)                              │
+│   221 │   │   # (Note that forward() passes to the EMA/shadow model if the   │
+│       model is not training)                                                 │
+│ ❱ 222 │   │   network_output = model.forward(                                │
+│   223 │   │   │   input=network_input,                                       │
+│   224 │   │   │                                                              │
+│       coord_atom_lvl_to_be_noised=example["coord_atom_lvl_to_be_noised"],    │
+│   225 │   │   )                                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/lightning/ │
+│ fabric/wrappers.py:136 in forward                                            │
+│                                                                              │
+│   133 │   │   args, kwargs = precision.convert_input((args, kwargs))         │
+│   134 │   │                                                                  │
+│   135 │   │   with precision.forward_context():                              │
+│ ❱ 136 │   │   │   output = self._forward_module(*args, **kwargs)             │
+│   137 │   │                                                                  │
+│   138 │   │   output = precision.convert_output(output)                      │
+│   139                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/EMA.py:68 in forward                                               │
+│                                                                              │
+│   65 │   │   if self.training:                                               │
+│   66 │   │   │   return self.model(*args, **kwargs)                          │
+│   67 │   │   else:                                                           │
+│ ❱ 68 │   │   │   return self.shadow(*args, **kwargs)                         │
+│   69                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /RFD3.py:125 in forward                                                      │
+│                                                                              │
+│   122 │   │   │   │   │   noise_source=input.get("noise_source"),            │
+│   123 │   │   │   │   │                                                      │
+│       capture_trajectories=input.get("capture_trajectories", False),         │
+│   124 │   │   │   │   )                                                      │
+│ ❱ 125 │   │   initializer_outputs = self.token_initializer(input["f"])       │
+│   126 │   │                                                                  │
+│   127 │   │   if self.training:                                              │
+│   128 │   │   │   # Single denoising step                                    │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:300 in forward                                           │
+│                                                                              │
+│   297 │   │   │   │   }                                                      │
+│   298 │   │                                                                  │
+│   299 │   │   tokens = init_tokens()                                         │
+│ ❱ 300 │   │   return init_atoms(**tokens)                                    │
+│   301                                                                        │
+│   302                                                                        │
+│   303 class DiffusionTokenEncoder(nn.Module):                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/checkpoint.py:63 in wrapper                                        │
+│                                                                              │
+│   60 │   │   │   return checkpoint(                                          │
+│   61 │   │   │   │   create_custom_forward(function, **kwargs), *args,       │
+│      use_reentrant=False                                                     │
+│   62 │   │   │   )                                                           │
+│ ❱ 63 │   │   return function(*args, **kwargs)                                │
+│   64 │                                                                       │
+│   65 │   return wrapper                                                      │
+│   66                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:247 in init_atoms                                        │
+│                                                                              │
+│   244 │   │   │   │   │   f["is_motif_atom_with_fixed_coord"].unsqueeze(-1)  │
+│   245 │   │   │   │   │   &                                                  │
+│       f["is_motif_atom_with_fixed_coord"].unsqueeze(-2)                      │
+│   246 │   │   │   │   ).unsqueeze(-1)                                        │
+│ ❱ 247 │   │   │   │   P_LL = self.motif_pos_embedder(                        │
+│   248 │   │   │   │   │   f["motif_pos"], valid_mask                         │
+│   249 │   │   │   │   )  # (L, L, c_atompair)                                │
+│   250                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/blocks.py:194 in forward                                             │
+│                                                                              │
+│   191 │   │   sincos_embed = torch.cat([sin_embed, cos_embed], dim=-1)  #    │
+│       [..., D]                                                               │
+│   192 │   │                                                                  │
+│   193 │   │   # Linear projection                                            │
+│ ❱ 194 │   │   P_LL = self.output_proj(sincos_embed)  # [..., c_atompair]     │
+│   195 │   │   P_LL = P_LL * valid_mask                                       │
+│   196 │   │                                                                  │
+│   197 │   │   # Add linear embedding of valid mask                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/linear.py:134 in forward                                              │
+│                                                                              │
+│   131 │   │   """                                                            │
+│   132 │   │   Runs the forward pass.                                         │
+│   133 │   │   """                                                            │
+│ ❱ 134 │   │   return F.linear(input, self.weight, self.bias)                 │
+│   135 │                                                                      │
+│   136 │   def extra_repr(self) -> str:                                       │
+│   137 │   │   """                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a 
+total capacity of 79.28 GiB of which 1.98 GiB is free. Including non-PyTorch 
+memory, this process has 77.29 GiB memory in use. Of the allocated memory 76.16 
+GiB is allocated by PyTorch, and 648.45 MiB is reserved by PyTorch but 
+unallocated. If reserved but unallocated memory is large try setting 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See 
+documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 7104
+19:29:39 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/d4b_g15_r11/rfd_outputs/job_00004.
+19:29:39 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00004_d4b_g15_r11
+19:29:39 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+19:29:39 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+19:29:39 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+19:29:39 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+19:29:39 WARNING atomworks.io._loaders: Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+19:29:39 WARNING atomworks.io._loaders: Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+19:29:39 WARNING atomworks.io._loaders: Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+19:29:39 WARNING atomworks.io._loaders: Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+19:29:39 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+19:29:40 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+19:29:40 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100-SXM4-80GB') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+19:29:45 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+19:29:45 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+19:29:45 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as I.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as J.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as K.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as L.
+WARNING:atomworks.io._loaders:Chain E contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as M.
+WARNING:atomworks.io._loaders:Chain F contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as N.
+WARNING:atomworks.io._loaders:Chain G contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as O.
+WARNING:atomworks.io._loaders:Chain H contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as P.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-8.0466270e-07 -2.1535725e-06 -1.4127720e-06]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+19:29:53 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00004_d4b_g15_r11_0: more than three chains use the legacy randomized neighbor policy.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/cli.p │
+│ y:43 in design                                                               │
+│                                                                              │
+│   40 │   │   from rfd3.run_inference import run_inference                    │
+│   41 │   │                                                                   │
+│   42 │   │   with suppress_warnings(is_inference=True):                      │
+│ ❱ 43 │   │   │   run_inference(cfg)                                          │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/main │
+│ .py:83 in decorated_main                                                     │
+│                                                                              │
+│    80 │   │   @functools.wraps(task_function)                                │
+│    81 │   │   def decorated_main(cfg_passthrough: Optional[DictConfig] =     │
+│       None) -> Any:                                                          │
+│    82 │   │   │   if cfg_passthrough is not None:                            │
+│ ❱  83 │   │   │   │   return task_function(cfg_passthrough)                  │
+│    84 │   │   │   else:                                                      │
+│    85 │   │   │   │   args_parser = get_args_parser()                        │
+│    86 │   │   │   │   args = args_parser.parse_args()                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/run_i │
+│ nference.py:43 in run_inference                                              │
+│                                                                              │
+│   40 │                                                                       │
+│   41 │   # Run                                                               │
+│   42 │   engine =                                                            │
+│      RFD3InferenceEngine(**RFD3InferenceConfig(**init_cfg_dict))             │
+│ ❱ 43 │   engine.run(**run_params)                                            │
+│   44                                                                         │
+│   45                                                                         │
+│   46 if __name__ == "__main__":                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:433 in run                                                              │
+│                                                                              │
+│   430 │   │   )                                                              │
+│   431 │   │   # init before                                                  │
+│   432 │   │   self.initialize()                                              │
+│ ❱ 433 │   │   outputs = self._run_multi(design_specifications)               │
+│   434 │   │   return outputs                                                 │
+│   435 │                                                                      │
+│   436 │   def _set_out_dir(self, out_dir: str | PathLike | None):            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:445 in _run_multi                                                       │
+│                                                                              │
+│   442 │                                                                      │
+│   443 │   def _run_multi(self, specs) -> None | Dict[str, List[RFD3Output]]: │
+│   444 │   │   if self.inference_batch_size > 1 or self.compile_model:        │
+│ ❱ 445 │   │   │   return self._run_multi_batched(specs)                      │
+│   446 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│   447 │   │   # Prepare pipeline and inference loader                        │
+│   448 │   │   #                                                              │
+│       ====================================================================== │
+│       ========                                                               │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:745 in _run_multi_batched                                               │
+│                                                                              │
+│   742 │   │   │   else:                                                      │
+│   743 │   │   │   │   outputs.update(result)                                 │
+│   744 │   │                                                                  │
+│ ❱ 745 │   │   for group in iter_compatible_batches(                          │
+│   746 │   │   │   supported(),                                               │
+│   747 │   │   │   self.inference_batch_size,                                 │
+│   748 │   │   │   *self._padding_multiples(),                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/infer │
+│ ence/batching.py:346 in iter_compatible_batches                              │
+│                                                                              │
+│   343 │   if min(batch_size, atom_multiple, token_multiple) < 1:             │
+│   344 │   │   raise ValueError("Batch size and padding multiples must be     │
+│       positive")                                                             │
+│   345 │   pending, signature = [], None                                      │
+│ ❱ 346 │   for example in examples:                                           │
+│   347 │   │   current = batch_signature(example, atom_multiple,              │
+│       token_multiple, **buckets)                                             │
+│   348 │   │   if pending and current != signature:                           │
+│   349 │   │   │   yield pending                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:733 in supported                                                        │
+│                                                                              │
+│   730 │   │   │   │   │   ranked_logger.warning(                             │
+│   731 │   │   │   │   │   │   f"Legacy inference for {ex['example_id']}:     │
+│       {reason}."                                                             │
+│   732 │   │   │   │   │   )                                                  │
+│ ❱ 733 │   │   │   │   │   save({ex["example_id"]: self._model_forward(ex)})  │
+│   734 │   │   │   │   else:                                                  │
+│   735 │   │   │   │   │   yield ex                                           │
+│   736                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/engin │
+│ e.py:488 in _model_forward                                                   │
+│                                                                              │
+│   485 │   │   t0 = time.time()                                               │
+│   486 │   │   with torch.no_grad():                                          │
+│   487 │   │   │   pipeline_output =                                          │
+│       self.trainer.fabric.to_device(pipeline_output)                         │
+│ ❱ 488 │   │   │   output_val = self.trainer.validation_step(                 │
+│   489 │   │   │   │   batch=pipeline_output,                                 │
+│   490 │   │   │   │   batch_idx=0,                                           │
+│   491 │   │   │   │   compute_metrics=False,                                 │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/train │
+│ er/rfd3.py:222 in validation_step                                            │
+│                                                                              │
+│   219 │   │                                                                  │
+│   220 │   │   # ... forward pass (with rollout)                              │
+│   221 │   │   # (Note that forward() passes to the EMA/shadow model if the   │
+│       model is not training)                                                 │
+│ ❱ 222 │   │   network_output = model.forward(                                │
+│   223 │   │   │   input=network_input,                                       │
+│   224 │   │   │                                                              │
+│       coord_atom_lvl_to_be_noised=example["coord_atom_lvl_to_be_noised"],    │
+│   225 │   │   )                                                              │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/lightning/ │
+│ fabric/wrappers.py:136 in forward                                            │
+│                                                                              │
+│   133 │   │   args, kwargs = precision.convert_input((args, kwargs))         │
+│   134 │   │                                                                  │
+│   135 │   │   with precision.forward_context():                              │
+│ ❱ 136 │   │   │   output = self._forward_module(*args, **kwargs)             │
+│   137 │   │                                                                  │
+│   138 │   │   output = precision.convert_output(output)                      │
+│   139                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/EMA.py:68 in forward                                               │
+│                                                                              │
+│   65 │   │   if self.training:                                               │
+│   66 │   │   │   return self.model(*args, **kwargs)                          │
+│   67 │   │   else:                                                           │
+│ ❱ 68 │   │   │   return self.shadow(*args, **kwargs)                         │
+│   69                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /RFD3.py:125 in forward                                                      │
+│                                                                              │
+│   122 │   │   │   │   │   noise_source=input.get("noise_source"),            │
+│   123 │   │   │   │   │                                                      │
+│       capture_trajectories=input.get("capture_trajectories", False),         │
+│   124 │   │   │   │   )                                                      │
+│ ❱ 125 │   │   initializer_outputs = self.token_initializer(input["f"])       │
+│   126 │   │                                                                  │
+│   127 │   │   if self.training:                                              │
+│   128 │   │   │   # Single denoising step                                    │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:300 in forward                                           │
+│                                                                              │
+│   297 │   │   │   │   }                                                      │
+│   298 │   │                                                                  │
+│   299 │   │   tokens = init_tokens()                                         │
+│ ❱ 300 │   │   return init_atoms(**tokens)                                    │
+│   301                                                                        │
+│   302                                                                        │
+│   303 class DiffusionTokenEncoder(nn.Module):                                │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/_core │
+│ /training/checkpoint.py:63 in wrapper                                        │
+│                                                                              │
+│   60 │   │   │   return checkpoint(                                          │
+│   61 │   │   │   │   create_custom_forward(function, **kwargs), *args,       │
+│      use_reentrant=False                                                     │
+│   62 │   │   │   )                                                           │
+│ ❱ 63 │   │   return function(*args, **kwargs)                                │
+│   64 │                                                                       │
+│   65 │   return wrapper                                                      │
+│   66                                                                         │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/encoders.py:247 in init_atoms                                        │
+│                                                                              │
+│   244 │   │   │   │   │   f["is_motif_atom_with_fixed_coord"].unsqueeze(-1)  │
+│   245 │   │   │   │   │   &                                                  │
+│       f["is_motif_atom_with_fixed_coord"].unsqueeze(-2)                      │
+│   246 │   │   │   │   ).unsqueeze(-1)                                        │
+│ ❱ 247 │   │   │   │   P_LL = self.motif_pos_embedder(                        │
+│   248 │   │   │   │   │   f["motif_pos"], valid_mask                         │
+│   249 │   │   │   │   )  # (L, L, c_atompair)                                │
+│   250                                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/rfd3/model │
+│ /layers/blocks.py:194 in forward                                             │
+│                                                                              │
+│   191 │   │   sincos_embed = torch.cat([sin_embed, cos_embed], dim=-1)  #    │
+│       [..., D]                                                               │
+│   192 │   │                                                                  │
+│   193 │   │   # Linear projection                                            │
+│ ❱ 194 │   │   P_LL = self.output_proj(sincos_embed)  # [..., c_atompair]     │
+│   195 │   │   P_LL = P_LL * valid_mask                                       │
+│   196 │   │                                                                  │
+│   197 │   │   # Add linear embedding of valid mask                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1787 in _wrapped_call_impl                                  │
+│                                                                              │
+│   1784 │   │   if self._compiled_call_impl is not None:                      │
+│   1785 │   │   │   return self._compiled_call_impl(*args, **kwargs)  # type: │
+│        ignore[misc]                                                          │
+│   1786 │   │   else:                                                         │
+│ ❱ 1787 │   │   │   return self._call_impl(*args, **kwargs)                   │
+│   1788 │                                                                     │
+│   1789 │   # torchrec tests the code consistency with the following code     │
+│   1790 │   # fmt: off                                                        │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/module.py:1798 in _call_impl                                          │
+│                                                                              │
+│   1795 │   │   if not (self._backward_hooks or self._backward_pre_hooks or   │
+│        self._forward_hooks or self._forward_pre_hooks                        │
+│   1796 │   │   │   │   or _global_backward_pre_hooks or                      │
+│        _global_backward_hooks                                                │
+│   1797 │   │   │   │   or _global_forward_hooks or                           │
+│        _global_forward_pre_hooks):                                           │
+│ ❱ 1798 │   │   │   return forward_call(*args, **kwargs)                      │
+│   1799 │   │                                                                 │
+│   1800 │   │   result = None                                                 │
+│   1801 │   │   called_always_called_hooks = set()                            │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/torch/nn/m │
+│ odules/linear.py:134 in forward                                              │
+│                                                                              │
+│   131 │   │   """                                                            │
+│   132 │   │   Runs the forward pass.                                         │
+│   133 │   │   """                                                            │
+│ ❱ 134 │   │   return F.linear(input, self.weight, self.bias)                 │
+│   135 │                                                                      │
+│   136 │   def extra_repr(self) -> str:                                       │
+│   137 │   │   """                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a 
+total capacity of 79.28 GiB of which 1.98 GiB is free. Including non-PyTorch 
+memory, this process has 77.29 GiB memory in use. Of the allocated memory 76.16 
+GiB is allocated by PyTorch, and 648.45 MiB is reserved by PyTorch but 
+unallocated. If reserved but unallocated memory is large try setting 
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See 
+documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)

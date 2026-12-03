@@ -1,0 +1,315 @@
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 6300
+17:23:38 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00000.
+17:23:38 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00000_et4_r11_default
+17:23:38 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+17:23:38 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+17:23:38 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+17:23:38 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+17:23:38 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+17:23:39 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+17:23:39 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100 80GB PCIe MIG 3g.40gb') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+17:23:44 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+17:23:44 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+17:23:44 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-3.4343628e-07  2.6985738e-06 -7.2917074e-01]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+17:23:51 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00000_et4_r11_default_0: more than three chains use the legacy randomized neighbor policy.
+17:24:44 INFO rfd3.engine: [rank: 0] Finished inference batch in 53.10 seconds.
+17:24:44 WARNING atomworks.io: Writing chem_comp with chem_comp_source='ccd' from a plain AtomArray. A plain AtomArray has no preserved CCD context, so known component codes resolve to the bundled CCD. If this structure came from a CIF, parse it with return_atom_array_plus=True to preserve its CCD registry. If it was constructed or modified and a component slice is the complete intended CCD definition, write it with ccd_entries={code: component_template}; run any earlier CCD-dependent processing inside `with custom_ccd_residues(ccd_entries):`. Silence this warning with CIFWriteConfig(warn_on_ccd_without_registry=False).
+17:24:45 INFO rfd3.engine: [rank: 0] Outputs for job_00000_et4_r11_default_0_model_0 written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00000/job_00000_et4_r11_default_0_model_0.
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 6301
+17:24:55 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00001.
+17:24:55 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00001_et4_r11_default
+17:24:56 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+17:24:56 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+17:24:56 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+17:24:56 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+17:24:56 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+17:24:57 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+17:24:57 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100 80GB PCIe MIG 3g.40gb') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+17:25:02 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+17:25:02 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+17:25:02 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-3.2769250e-07  2.6992388e-06 -7.2917074e-01]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+17:25:09 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00001_et4_r11_default_0: more than three chains use the legacy randomized neighbor policy.
+17:26:02 INFO rfd3.engine: [rank: 0] Finished inference batch in 52.86 seconds.
+17:26:02 WARNING atomworks.io: Writing chem_comp with chem_comp_source='ccd' from a plain AtomArray. A plain AtomArray has no preserved CCD context, so known component codes resolve to the bundled CCD. If this structure came from a CIF, parse it with return_atom_array_plus=True to preserve its CCD registry. If it was constructed or modified and a component slice is the complete intended CCD definition, write it with ccd_entries={code: component_template}; run any earlier CCD-dependent processing inside `with custom_ccd_residues(ccd_entries):`. Silence this warning with CIFWriteConfig(warn_on_ccd_without_registry=False).
+17:26:02 INFO rfd3.engine: [rank: 0] Outputs for job_00001_et4_r11_default_0_model_0 written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00001/job_00001_et4_r11_default_0_model_0.
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 6302
+17:26:13 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00002.
+17:26:13 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00002_et4_r11_default
+17:26:13 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+17:26:13 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+17:26:13 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+17:26:13 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+17:26:13 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+17:26:15 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+17:26:15 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100 80GB PCIe MIG 3g.40gb') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+17:26:20 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+17:26:20 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+17:26:20 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-3.2072975e-07  2.6818986e-06 -7.2917074e-01]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+17:26:27 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00002_et4_r11_default_0: more than three chains use the legacy randomized neighbor policy.
+17:27:20 INFO rfd3.engine: [rank: 0] Finished inference batch in 53.19 seconds.
+17:27:20 WARNING atomworks.io: Writing chem_comp with chem_comp_source='ccd' from a plain AtomArray. A plain AtomArray has no preserved CCD context, so known component codes resolve to the bundled CCD. If this structure came from a CIF, parse it with return_atom_array_plus=True to preserve its CCD registry. If it was constructed or modified and a component slice is the complete intended CCD definition, write it with ccd_entries={code: component_template}; run any earlier CCD-dependent processing inside `with custom_ccd_residues(ccd_entries):`. Silence this warning with CIFWriteConfig(warn_on_ccd_without_registry=False).
+17:27:20 INFO rfd3.engine: [rank: 0] Outputs for job_00002_et4_r11_default_0_model_0 written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00002/job_00002_et4_r11_default_0_model_0.
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 6303
+17:27:31 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00003.
+17:27:31 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00003_et4_r11_default
+17:27:31 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+17:27:31 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+17:27:31 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+17:27:31 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+17:27:31 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+17:27:32 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+17:27:32 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100 80GB PCIe MIG 3g.40gb') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+17:27:37 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+17:27:37 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+17:27:37 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-3.2343502e-07  2.6992388e-06 -7.2917074e-01]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+17:27:44 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00003_et4_r11_default_0: more than three chains use the legacy randomized neighbor policy.
+17:28:38 INFO rfd3.engine: [rank: 0] Finished inference batch in 53.32 seconds.
+17:28:38 WARNING atomworks.io: Writing chem_comp with chem_comp_source='ccd' from a plain AtomArray. A plain AtomArray has no preserved CCD context, so known component codes resolve to the bundled CCD. If this structure came from a CIF, parse it with return_atom_array_plus=True to preserve its CCD registry. If it was constructed or modified and a component slice is the complete intended CCD definition, write it with ccd_entries={code: component_template}; run any earlier CCD-dependent processing inside `with custom_ccd_residues(ccd_entries):`. Silence this warning with CIFWriteConfig(warn_on_ccd_without_registry=False).
+17:28:38 INFO rfd3.engine: [rank: 0] Outputs for job_00003_et4_r11_default_0_model_0 written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00003/job_00003_et4_r11_default_0_model_0.
+/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py:216: UserWarning: provider=hydra.searchpath in main, path=configs is not available.
+  warnings.warn(
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+[rank: 0] Seed set to 6304
+17:28:49 INFO rfd3.engine: [rank: 0] Outputs will be written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00004.
+17:28:49 INFO rfd3.engine: [rank: 0] Prevalidating design specification for example: job_00004_et4_r11_default
+17:28:49 WARNING atomworks.io._loaders: Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+17:28:49 WARNING atomworks.io._loaders: Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+17:28:49 WARNING atomworks.io._loaders: Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+17:28:49 WARNING atomworks.io._loaders: Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+17:28:49 WARNING atomworks.io: PDB files always build all assemblies; ignoring build_assembly=('1',)
+17:28:50 WARNING rfd3._core.utils.components: [rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+17:28:50 INFO rfd3.engine: [rank: 0] Found 0 existing example IDs in the output directory (0 total).
+Using bfloat16 Automatic Mixed Precision (AMP)
+You are using a CUDA device ('NVIDIA A100 80GB PCIe MIG 3g.40gb') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+17:28:55 INFO rfd3.engine: [rank: 0] Inductor disk cache: /tmp/torchinductor_ap4801
+17:28:55 INFO rfd3.engine: [rank: 0] Compiling the padded denoiser with shape policy buckets; legacy fallbacks remain eager.
+17:28:55 INFO rfd3.engine: [rank: 0] RFD3 inference: mode=fast, policy=auto, kernels=torch, compile_model=True, token_and_atom_cuda_graph=False, low_memory_mode=False
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable CCD_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+Environment variable PDB_MIRROR_PATH not set. Will not be able to use function requiring this variable. To set it you may:
+  (1) add the line 'export VAR_NAME=path/to/variable' to your .bashrc or .zshrc file
+  (2) set it in your current shell with 'export VAR_NAME=path/to/variable'
+  (3) write it to a .env file in the root of the atomworks.io repository
+WARNING:atomworks.io._loaders:Chain A contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as E.
+WARNING:atomworks.io._loaders:Chain B contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as F.
+WARNING:atomworks.io._loaders:Chain C contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as G.
+WARNING:atomworks.io._loaders:Chain D contains both polymer and non-polymer residues; separating them for processing, naming the non-polymer residues as H.
+WARNING:atomworks.io:PDB files always build all assemblies; ignoring build_assembly=('1',)
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+WARNING:rfd3._core.utils.components:[rank: 0] Component 'FES' maps to multiple residues. If you are using Symmetry this is OK.
+INFO:rfd3.utils.inference:[rank: 0] No ori_token or infer_ori_strategy provided. Setting origin as COM of fixed motif ([-3.0937650e-07  2.7046051e-06 -7.2917074e-01]).
+WARNING:atomworks.ml:Cached data not found for ALA at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ALA/ALA.pt
+WARNING:atomworks.ml:Cached data not found for ARG at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/A/ARG/ARG.pt
+WARNING:atomworks.ml:Cached data not found for CYS at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/C/CYS/CYS.pt
+WARNING:atomworks.ml:Cached data not found for FES at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/F/FES/FES.pt
+WARNING:atomworks.ml:Cached data not found for GLY at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/G/GLY/GLY.pt
+WARNING:atomworks.ml:Cached data not found for LEU at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/L/LEU/LEU.pt
+WARNING:atomworks.ml:Cached data not found for SER at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/S/SER/SER.pt
+WARNING:atomworks.ml:Cached data not found for THR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/THR/THR.pt
+WARNING:atomworks.ml:Cached data not found for TYR at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/T/TYR/TYR.pt
+WARNING:atomworks.ml:Cached data not found for VAL at /net/tukwila/ncorley/datahub/MACE-OFF23_medium/V/VAL/VAL.pt
+17:29:02 WARNING rfd3.engine: [rank: 0] Legacy inference for job_00004_et4_r11_default_0: more than three chains use the legacy randomized neighbor policy.
+17:29:55 INFO rfd3.engine: [rank: 0] Finished inference batch in 52.92 seconds.
+17:29:55 WARNING atomworks.io: Writing chem_comp with chem_comp_source='ccd' from a plain AtomArray. A plain AtomArray has no preserved CCD context, so known component codes resolve to the bundled CCD. If this structure came from a CIF, parse it with return_atom_array_plus=True to preserve its CCD registry. If it was constructed or modified and a component slice is the complete intended CCD definition, write it with ccd_entries={code: component_template}; run any earlier CCD-dependent processing inside `with custom_ccd_residues(ccd_entries):`. Silence this warning with CIFWriteConfig(warn_on_ccd_without_registry=False).
+17:29:55 INFO rfd3.engine: [rank: 0] Outputs for job_00004_et4_r11_default_0_model_0 written to /scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/runs/et4_r11_default/rfd_outputs/job_00004/job_00004_et4_r11_default_0_model_0.

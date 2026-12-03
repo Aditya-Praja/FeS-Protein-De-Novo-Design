@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/scratch/gpfs/JATKINSON/ap4801/FeS-Protein-De-Novo-Design/scripts/cluster/validate_designs.py", line 62, in <module>
+    pointer = json.loads(Path("runs", args.run_id, f"{args.stage}.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/d4i_g14_len60_scale/ligandmpnn_ring_inputs.json'

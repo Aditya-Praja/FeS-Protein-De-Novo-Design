@@ -1,0 +1,15 @@
+No RF3 checkpoint found. Searched $RF3_CHECKPOINT and:
+  /home/ap4801/foundry_checkpoints
+  /home/ap4801/.foundry/checkpoints
+  /scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints
+  /scratch/gpfs/JATKINSON/foundry_checkpoints   (no such directory)
+  /scratch/gpfs/foundry_checkpoints   (no such directory)
+  /scratch/foundry_checkpoints   (no such directory)
+  /foundry_checkpoints   (no such directory)
+
+If it is installed elsewhere:
+  find ~ $(df --output=target . | tail -1) -name 'rf3*.ckpt' -size +1G 2>/dev/null
+  export RF3_CHECKPOINT=/path/to/rf3_*.ckpt
+
+To install it (~3 GB; this directory is writable and on the same filesystem as the repo):
+  foundry install rf3 --checkpoint-dir /scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints
