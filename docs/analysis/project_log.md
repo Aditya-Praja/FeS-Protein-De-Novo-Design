@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `64fb1c21` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `14a8abda` (2026-12-03), after validation round 9. 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -637,6 +637,96 @@ no outbound DNS, and `chai-lab fold --help` does not pull the conformer asset �
 asset must be warmed on a login node before submitting. Whether Chai's CCD table covers `FES` is therefore
 still unverified.
 
+### Round 9 — the two closing runs: the interface claim dies, the subunit result holds at 32 sequences
+
+Jobs 18901057 (D4 shortlist, 24 folds) and 18901060 (C4 deep, 32 folds), both clean, both using the
+`FES_TAG` separation added in `b418e32f` so neither re-scored an existing prediction tree.
+
+#### Experiment 2: cross-ring interface size does **not** predict foldability
+
+Eight remaining `d4i` designs, 3 sequences each, scored against the `job_00049` first-three from round 3 so
+every design contributes equally (n = 9 designs, 27 folds, contact counts from the `d4i_g14_len60_scale`
+rows of `d4_design_metrics.csv`).
+
+| design | cross-ring contacts | chain RMSD (3 seqs) | best | median | < 4.6 Å |
+|---|---|---|---|---|---|
+| `job_00039` | 410 | 8.60 / 8.70 / 9.15 | 8.60 | 8.70 | 0/3 |
+| `job_00008` | 398 | 4.01 / 9.48 / 9.61 | 4.01 | 9.48 | 1/3 |
+| `job_00049` | 370 | 1.33 / 2.37 / 1.39 | 1.33 | 1.39 | **3/3** |
+| `job_00003` | 279 | 7.11 / 4.76 / 5.30 | 4.76 | 5.30 | 0/3 |
+| `job_00030` | 276 | 1.46 / 1.04 / 1.31 | **1.04** | **1.31** | **3/3** |
+| `job_00024` | 260 | 10.08 / 8.80 / 2.67 | 2.67 | 8.80 | 1/3 |
+| `job_00035` | 130 | 10.10 / 8.10 / 7.47 | 7.47 | 8.10 | 0/3 |
+| `job_00048` | 78 | 3.55 / 2.85 / 3.00 | 2.85 | 3.00 | **3/3** |
+| `job_00012` | 68 | 6.72 / 5.10 / 9.64 | 5.10 | 6.72 | 0/3 |
+
+Spearman contacts vs best chain RMSD **ρ = +0.03, p = 0.93**; vs median ρ = +0.23, p = 0.55; vs the fraction
+under 4.6 Å ρ = +0.01, p = 0.98. Splitting at the median contact count: high-contact designs median 5.30 Å,
+low-contact 7.41 Å, Mann-Whitney p = 0.73.
+
+**The round-3 claim "cross-ring interface size predicts subunit foldability" is withdrawn.** It rested on
+n = 2 — 370 contacts at 1.33 Å against 124 at 8.65 Å — and the replication at n = 9 gives no effect. Two
+single designs are enough to see why: the *largest* interface in the set (`job_00039`, 410 contacts) folds
+0 of 3 at 8.6–9.2 Å, and the second-*smallest* (`job_00048`, 78 contacts) folds 3 of 3 at 2.85–3.55 Å. The
+three designs that fold all three sequences carry 370, 276 and 78 contacts — the full width of the range.
+What the nominal sign there is (positive: more contacts, slightly worse) does not matter at p = 0.55; the
+honest statement is that the screen's contact count carries no information about whether the sequence folds.
+
+This is the second screening metric to fail replication, after metric 15 (the C4 screening score, ρ = −0.10,
+p = 0.87). Both were adopted on n ≤ 5 and both died at n ≥ 9. The pattern is now the finding: **geometric
+screening scores computed on the designed backbone have not predicted anything about the designed
+sequence.** 34 runs of geometry selected these designs, and none of the selection criteria has survived a
+test at adequate n.
+
+**A new best D4 design, found by this run.** `job_00030` folds 1.04 / 1.31 / 1.46 Å — 3 of 3, tighter and
+more consistent than `job_00049` (1.33 / 2.37 / 1.39), which was the lead for five rounds. It was not in the
+original shortlist ranking's top position; it came out of folding the set rather than out of the screen.
+Pooled, 11 of 27 sequences (41%) land under 4.6 Å, best 1.04 Å.
+
+Assembly RMSD ran 11.35–18.49 Å across all 24 folds and is **not** interpreted here: round 8 disqualified RF3
+for assembly at both symmetries, so these numbers are recorded for completeness and carry no verdict.
+
+#### Experiment 3: the C4 subunit result at all 32 sequences
+
+All 32 LigandMPNN sequences of `et1 job_00002`, the design round 7 ranked best.
+
+| statistic | value |
+|---|---|
+| best chain RMSD | **1.05 Å** (new project best at C4; round 7's best was 1.92 Å) |
+| median / mean | 3.59 / 4.48 Å |
+| IQR | 2.60 – 5.69 Å |
+| under 3.0 Å | 13/32 (41%) |
+| under 4.6 Å | **20/32 (62%)**, 95% CI [47, 78] (bootstrap, 20 000 resamples) |
+| iptm range | 0.28 – 0.43 (all three native C4 controls: 0.12 – 0.17) |
+
+**The round-7 figure replicates exactly, and is a top-decile figure.** The first 10 sequences by LigandMPNN
+confidence give **9 of 10** under 4.6 Å, median 2.85 Å — reproducing round 7's 9/10 on an independent
+re-fold, which is a clean instrument-reproducibility check that was not planned. Sequences 11–32 give 11 of
+22, median 4.55 Å; Mann-Whitney top-10 vs rest p = 0.023. So "9 of 10" was true and is not retracted, but it
+describes the top decile of the confidence ranking, not the design. **The figure to put on a poster is 62%
+of all 32 sequences, with the 9/10 reported as the top-10 subset.**
+
+#### Metric 17: confidence predicts subunit accuracy — the first screening signal that survives
+
+Within this one design, across 32 sequences:
+
+- `plddt` vs chain RMSD: **ρ = −0.50, p = 0.0036**
+- `iptm` vs chain RMSD: **ρ = −0.43, p = 0.013**
+- LigandMPNN confidence rank vs chain RMSD: ρ = +0.35, p = 0.046
+
+All three point the right way and two are significant at n = 32. This is the **first positive, significant
+predictive relationship in the project**, and it is pseudoreplication-free in the way rounds 3 and 7 were
+not: one design, 32 independent sequences, one fold each.
+
+It also sharpens metric 10 rather than reviving it. Confidence is informative about **the subunit** and
+useless about **the assembly** — round 5 showed iptm sits at 0.31–0.38 whether or not the architecture is
+reproduced, and round 8 showed natives score 0.12–0.17 while designs score 0.34. Those are consistent: iptm
+tracks how well the chain itself is predicted, which for an idealised de novo sequence is high and for a
+400-residue native tetramer RF3 cannot fold is low. The quantity was never an assembly score.
+
+Note also that all 32 designed sequences exceed all three native controls on iptm (0.28–0.43 vs 0.12–0.17),
+so round 8's "designs beat natives" holds across the whole sequence set, not just the best one.
+
 ## 6. Current status
 
 **Established**
@@ -657,11 +747,24 @@ still unverified.
   can gate this branch.
 - **Declaring Cys–Fe bonds fixes the coordination site**: worst Cys–Fe 2.52 → 2.23 Å (experimental ~2.3), and
   10/10 subunits fold instead of 9/10. It does *not* change assembly geometry.
-- **Designed subunits fold back to their backbone, reproducibly**: `d4i` `job_00049`, 9 of 10 sequences at
-  1.33–2.54 Å chain RMSD (median 1.96), template-free. Sequence design is a solved step for this design.
-- **Cross-ring interface size predicts subunit foldability** (370 contacts → 1.33 Å; 124 → 8.65 Å), on a
-  criterion set before the test. The patched screen measures something real.
+- **Sequence design is a solved step**: `d4i job_00049`, 9 of 10 sequences at 1.33–2.54 Å (median 1.96);
+  `d4i job_00030`, 3 of 3 at 1.04–1.46 Å; `et1 job_00002`, 9 of its top 10 at a median 2.85 Å. Template-free
+  in every case.
+- **Designed subunits fold back at both symmetries, across sequence sets, not just best cases.** D4: 3 of 9
+  designs fold all 3 sequences under 4.6 Å, best `job_00030` at 1.04/1.31/1.46 Å (round 9). C4: 20 of 32
+  sequences of `et1 job_00002` under 4.6 Å, best 1.05 Å, 95% CI [47, 78]% (round 9).
+- **Prediction confidence predicts subunit accuracy** (plddt ρ = −0.50, p = 0.0036; iptm ρ = −0.43, p = 0.013;
+  n = 32 sequences of one design, no pseudoreplication). Metric 17 — the only screening signal in the project
+  that has survived a test at adequate n.
 - The Fe–S coordination site is recovered without declaring bonds (worst Cys–Fe 2.5–3.1 Å).
+
+**Falsified by replication (both were adopted on small n and tested at n ≥ 9)**
+- *Cross-ring interface size predicts foldability* — round 3, n = 2; round 9, ρ = +0.03, p = 0.93, n = 9.
+  The largest interface in the set folds 0/3; the second-smallest folds 3/3.
+- *The C4 screening score predicts foldability* — round 7, metric 15, ρ = −0.10, p = 0.87, n = 10.
+
+No geometric screening score computed on the designed backbone has predicted anything about the designed
+sequence. This is itself a reportable result, and it is the main methodological finding of the project.
 
 **Not established**
 - Whether the assembly forms. The question is now open rather than negative: the predictor cannot answer it,
@@ -710,8 +813,12 @@ it cannot answer. Further template-free folding of D4 designs has low informatio
 2a. **DONE (round 7).** 50 folds. C4 is not refuted: `job_00002` matches the D4 lead at the subunit level
    (9/10 under 4.6 Å, best 1.92 Å). "D4 beats C4" is withdrawn — it rested on one sequence of the weakest of
    the five C4 designs. The new open question is the ring topology, which action 0 decides.
-3. (Blocked on 1) Fold more `job_00049` sequences, or the remaining 8 shortlist designs.
-4. (Blocked on 1) D4 at length 60 with flank 2.
+3. **DONE (round 9).** All 8 remaining shortlist designs folded, 3 sequences each, plus all 32 sequences of
+   `et1 job_00002`. Outcome: the interface-size criterion is falsified, `job_00030` is the new D4 lead, the
+   C4 subunit rate is 62% of 32, and confidence is the first metric that predicts (metric 17).
+4. **Not worth running as specified.** D4 at length 60 with flank 2 was motivated by "the interface is too
+   small" — round 9 removes that motivation, since interface size does not track foldability at n = 9. If the
+   D4 branch is resumed it should be resumed on the instrument question (1), not on more geometry.
 5. **Use the validated results.** Subunit fold (9–10 of 10 at 1.3–2.7 Å) and cluster site (2.13–2.45 Å with
    declared bonds) are real, control-calibrated, and better than RF3 achieves on real proteins of this size.
    These are the results the project can stand behind, and they are enough to justify expressing a construct:
