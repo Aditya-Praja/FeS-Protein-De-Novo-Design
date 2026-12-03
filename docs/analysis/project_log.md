@@ -359,6 +359,10 @@ so the bonded run silently overwrote the unbonded CSV. Both are regenerated, now
 - The full pipeline runs end to end: motif → symmetric input → RFD3 → normalization → ring/stack screening →
   ranking → LigandMPNN → RF3 folding → comparison.
 
+- **The designed D4 assembly is reachable**: 2 of 10 predictions reproduce it — correct symmetry, radius to
+  0.5 Å, four chains per layer (radial sd 0.19 / 0.34 against a designed 0.00; matched assembly RMSD 5.7 Å).
+- **Declaring Cys–Fe bonds fixes the coordination site**: worst Cys–Fe 2.52 → 2.23 Å (experimental ~2.3), and
+  10/10 subunits fold instead of 9/10. It does *not* change assembly geometry.
 - **Designed subunits fold back to their backbone, reproducibly**: `d4i` `job_00049`, 9 of 10 sequences at
   1.33–2.54 Å chain RMSD (median 1.96), template-free. Sequence design is a solved step for this design.
 - **Cross-ring interface size predicts subunit foldability** (370 contacts → 1.33 Å; 124 → 8.65 Å), on a
@@ -366,11 +370,12 @@ so the bonded run silently overwrote the unbonded CSV. Both are regenerated, now
 - The Fe–S coordination site is recovered without declaring bonds (worst Cys–Fe 2.5–3.1 Å).
 
 **Not established**
-- That any *assembly* forms. All 14 sequences folded give iptm 0.26–0.38 and ring RMSD 17–27 Å. Over the ten
-  `job_00049` sequences iptm varies by only 0.06 while chain RMSD varies 8×, so assembly failure is independent
-  of sequence quality.
-- **Whether RF3 can predict any de novo D4 homo-octamer without an MSA.** This is untested, and until it is,
-  iptm 0.34 cannot be attributed to the design rather than the instrument.
+- That the assembly forms *reliably*. 2 of 10 unbonded predictions recover the designed D4; the other 8 do
+  not. A 20% rate on one design, n = 10, is not a result.
+- **Whether RF3 can predict any de novo D4 homo-octamer without an MSA.** Control written
+  (`scripts/control_native_oligomer.py`: 1A92, 2Z4P, 7YDO), not yet run.
+- Why 2 of 10 sequences recover the architecture and 8 do not. Nothing measured separates them: not iptm, not
+  chain RMSD, not LigandMPNN confidence, not composition.
 - That a ring can both assemble well and stack with connectivity.
 - Why the subunit folds but the D4 arrangement does not. Three candidates, none excluded: the interface is too
   small even at 370 contacts; flank 0 leaves the motif underconstrained; RF3 cannot predict de novo D4
@@ -381,21 +386,23 @@ Note the asymmetry: 34 runs and 209 backbones have gone into geometry; 6 sequenc
 test that can fail for a reason geometry cannot see.
 
 **Open actions, in priority order**
-1. **Positive control on the predictor.** Fold a *native* symmetric homo-oligomer of similar size through this
-   exact pipeline — same `rf3 fold` call, no MSA, no template — and read its iptm. If a real D4 octamer also
-   comes back at 0.3, then iptm 0.34 is a statement about RF3's unaided multi-chain prediction, not about the
-   design, and every assembly conclusion in this log is unfounded. This is cheap, and it is the project's ninth
-   metric-validation problem: eight metrics have already reported success or failure that was not there.
-2. Re-fold `job_00049` with `FES_BOND_CYS=1`, into a **separate output directory** (`skip_existing=True` would
-   otherwise skip every structure and silently return the unbonded results). The one cheap handle on assembly.
-3. Fold the rest of the ≥250-contact shortlist (8 remaining designs). Tests whether the 1–2.5 Å subunit fold is
-   specific to `job_00049` or general to high-contact designs. Note this tests *subunit* fold; on current
-   evidence it will not move iptm.
-4. Run D4 at length 60 with **flank 2** (currently flank 0). Flank 2 gave better-assembled C4 rings.
-5. Add predicted **radial sd** and **layer gap** (smallest-variance centroid axis) to `compare_predictions.py`,
-   and drop or demote `network_ok`, which has now passed on collapsed assemblies three times.
-6. Decide the fallback: if actions 1–4 leave iptm below ~0.4, D4 assembly is not reachable by this route. The
-   C4-with-thicker-subunit fallback is now substantially more attractive, because a reproducible ~2 Å subunit
-   means the sequence-design half of the pipeline is working.
-7. Sequence design on all 9 selected C4 rings, then fold the top sequences.
-8. Re-run `evaluate-stacks`/`rank --force` on earlier runs so stored results use the 2.5 Å threshold.
+1. **Run the native-octamer control** (`sbatch --export=ALL,FES_CONTROL=1 cluster/slurm/validate.sbatch`).
+   Still the gate on every assembly claim, and it now also calibrates what a good radial sd and assembly RMSD
+   look like for a structure that is known to be right.
+2. **Find what separates seq3/seq4 from the other eight.** Two of ten reached the designed architecture and
+   nothing measured predicts which. Compare their sequences against the failures at the cross-ring interface
+   positions specifically: if the discriminator is local to the interface it becomes a design constraint
+   rather than a sampling lottery.
+3. Fold more sequences of `job_00049` (32 exist; 10 done in each condition). A 20% recovery rate on n = 10 has
+   a wide interval and the sequences are already designed.
+4. Fold the remaining 8 designs in the ≥250-contact shortlist, scored with the corrected columns. Interface
+   size predicts subunit fold; whether it predicts *architecture recovery* is untested and now more
+   interesting.
+5. Run D4 at length 60 with **flank 2** (currently flank 0).
+6. Re-score earlier validations with the corrected `ring_rmsd_A`. The `et1_r10_o` (16.8 Å) and
+   `d4e_small_probe` (19.5 Å) figures in §5 came from the broken concatenated RMSD and are not trustworthy —
+   the C4 ring in particular may have done better than recorded.
+7. Drop or demote `network_ok`: it has passed on collapsed assemblies repeatedly and correlates with nothing.
+   Keep `cys_site_ok`, which tracks a real quantity.
+8. Sequence design on all 9 selected C4 rings, then fold the top sequences.
+9. Re-run `evaluate-stacks`/`rank --force` on earlier runs so stored results use the 2.5 Å threshold.
