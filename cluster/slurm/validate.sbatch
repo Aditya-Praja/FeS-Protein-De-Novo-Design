@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # RF3 structure prediction of LigandMPNN-designed sequences, to test they fold back to the designed ring.
 # One-time, and note the checkpoint is ~3 GB so /home may be too small:
-#   foundry install rf3 --checkpoint-dir /scratch/gpfs/$USER/foundry_checkpoints
-#   export RF3_CHECKPOINT=/scratch/gpfs/$USER/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt
+#   foundry install rf3 --checkpoint-dir "$(git rev-parse --show-toplevel)/../foundry_checkpoints"
+# Do not export RF3_CHECKPOINT: it overrides the search and a stale value is the usual cause of
+# "No RF3 checkpoint found". Scratch is group-nested (/scratch/gpfs/<group>/<user>), so the old
+# /scratch/gpfs/$USER path here was wrong; validate_designs.py now derives it from the repo location.
 # Submit from the repo root (do not pass --partition on Della):
 #   C4 ring:  sbatch --export=ALL,FES_RUN_ID=et1_r10_o cluster/slurm/validate.sbatch
 #   D4 stack: sbatch --export=ALL,FES_RUN_ID=d4i_g14_len60_scale,FES_CONTEXT=assembly,\

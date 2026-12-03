@@ -146,11 +146,18 @@ if not checkpoint:
     found = sorted(p for directory in CHECKPOINT_DIRS for p in directory.glob("rf3*.ckpt"))
     checkpoint = str(found[-1]) if found else ""
 if not checkpoint or not Path(checkpoint).is_file():
+    # A stale $RF3_CHECKPOINT wins over the scan, so say so: otherwise the scan looks like the failure
+    # and the listed directories look innocent even when one of them holds the checkpoint.
+    env_note = ""
+    if os.environ.get("RF3_CHECKPOINT"):
+        env_note = (f"\n$RF3_CHECKPOINT is set to {os.environ['RF3_CHECKPOINT']}\n"
+                    "  -- that file does not exist, and it is used in preference to the search below.\n"
+                    "  `unset RF3_CHECKPOINT` to fall back to the directory scan.\n")
     searched = "\n".join(f"  {d}" + ("" if d.is_dir() else "   (no such directory)")
                          for d in CHECKPOINT_DIRS if d.is_dir() or d.parent.is_dir())
     writable = next((a for a in Path.cwd().resolve().parents if os.access(a, os.W_OK)), Path.home())
     sys.exit(
-        f"No RF3 checkpoint found. Searched $RF3_CHECKPOINT and:\n{searched}\n\n"
+        f"No RF3 checkpoint found.{env_note}\nSearched:\n{searched}\n\n"
         "If it is installed elsewhere:\n"
         "  find ~ $(df --output=target . | tail -1) -name 'rf3*.ckpt' -size +1G 2>/dev/null\n"
         "  export RF3_CHECKPOINT=/path/to/rf3_*.ckpt\n\n"
