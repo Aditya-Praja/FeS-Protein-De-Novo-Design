@@ -1,0 +1,24 @@
+1T1D: 4 chains, 100 modelled residues (SEQRES 100), native layer gap 0.0 A, radial sd 0.00 A, angular error 0.0 deg
+1QDV: 4 chains, 99 modelled residues (SEQRES 99), native layer gap 0.5 A, radial sd 0.30 A, angular error 1.0 deg
+1NC7: 4 chains, 110 modelled residues (SEQRES 110), native layer gap 0.1 A, radial sd 0.04 A, angular error 0.4 deg
+using existing predictions at runs/control_native_d4/predictions_control
+
+3 native C4 4-mers -> runs/control_native_c4_rf3/rf3_inputs_control.json
+rf3 fold inputs=runs/control_native_c4_rf3/rf3_inputs_control.json out_dir=runs/control_native_d4/predictions_control ckpt_path=/scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt skip_existing=True
+
+pdb       res    ptm   iptm  chainRMSD  asmRMSD  angErr    gap  radSD  pass   native angErr/gap/radSD
+1T1D      100   0.19   0.13      12.39    17.64     9.6    3.7   1.02    no   0.0 / 0.0 / 0.00
+1QDV       99   0.17   0.12      13.99    15.29     1.4    3.7   0.20    no   1.0 / 0.5 / 0.30
+1NC7      110   0.23   0.17      16.15    21.59     7.6   10.5   0.64    no   0.4 / 0.1 / 0.04
+
+Pre-registered: qualifies if >= 2 of 3 natives come back at chain RMSD < 3.0 A AND angular error < 15.0 deg.
+Result: 0 of 3 passed
+
+VERDICT: NOT QUALIFIED. rf3 on native C4 4-mers cannot recover crystal assemblies of this symmetry under
+         MSA-free, template-free conditions. Any C4 assembly number it produces for a
+         design is then a fact about the predictor, NOT evidence about the design. Judge
+         designs on subunit fold and cluster geometry, which are control-calibrated.
+
+For reference, native iptm: 0.12, 0.13, 0.17  (designed assemblies: 0.34). Equal values mean iptm cannot gate this branch in either direction.
+
+wrote docs/analysis/control_native_c4_rf3.json

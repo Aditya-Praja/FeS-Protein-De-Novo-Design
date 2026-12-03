@@ -1,0 +1,1047 @@
+/home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-A 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-B 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-C 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-D 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-E 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-F 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-G 50
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/1A92_native.fasta] protein|name=chain-H 50
+INFO:root:downloading https://chaiassets.com/chai1-inference-depencencies/conformers_v1.apkl
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 239 in _new_conn                                                             │
+│                                                                              │
+│    236 │   │   :return: New socket connection.                               │
+│    237 │   │   """                                                           │
+│    238 │   │   try:                                                          │
+│ ❱  239 │   │   │   sock = connection.create_connection(                      │
+│    240 │   │   │   │   (self._dns_host, self.port),                          │
+│    241 │   │   │   │   self.timeout,                                         │
+│    242 │   │   │   │   source_address=self.source_address,                   │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/util/connectio │
+│ n.py:60 in create_connection                                                 │
+│                                                                              │
+│    57 │   except UnicodeError:                                               │
+│    58 │   │   raise LocationParseError(f"'{host}', label empty or too long") │
+│       from None                                                              │
+│    59 │                                                                      │
+│ ❱  60 │   for res in socket.getaddrinfo(host, port, family,                  │
+│       socket.SOCK_STREAM):                                                   │
+│    61 │   │   af, socktype, proto, canonname, sa = res                       │
+│    62 │   │   sock = None                                                    │
+│    63 │   │   try:                                                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/socket.py:978 in         │
+│ getaddrinfo                                                                  │
+│                                                                              │
+│   975 │   # We override this function since we want to translate the numeric │
+│       family                                                                 │
+│   976 │   # and socket type values to enum constants.                        │
+│   977 │   addrlist = []                                                      │
+│ ❱ 978 │   for res in _socket.getaddrinfo(host, port, family, type, proto,    │
+│       flags):                                                                │
+│   979 │   │   af, socktype, proto, canonname, sa = res                       │
+│   980 │   │   addrlist.append((_intenum_converter(af, AddressFamily),        │
+│   981 │   │   │   │   │   │    _intenum_converter(socktype, SocketKind),     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:793 in urlopen                                                           │
+│                                                                              │
+│    790 │   │   │   response_conn = conn if not release_conn else None        │
+│    791 │   │   │                                                             │
+│    792 │   │   │   # Make the request on the HTTPConnection object           │
+│ ❱  793 │   │   │   response = self._make_request(                            │
+│    794 │   │   │   │   conn,                                                 │
+│    795 │   │   │   │   method,                                               │
+│    796 │   │   │   │   url,                                                  │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:494 in _make_request                                                     │
+│                                                                              │
+│    491 │   │   │   │   new_e, (OSError, NewConnectionError, TimeoutError,    │
+│        SSLError)                                                             │
+│    492 │   │   │   ) and (conn and conn.proxy and not                        │
+│        conn.has_connected_to_proxy):                                         │
+│    493 │   │   │   │   new_e = _wrap_proxy_error(new_e, conn.proxy.scheme)   │
+│ ❱  494 │   │   │   raise new_e                                               │
+│    495 │   │                                                                 │
+│    496 │   │   # conn.request() calls http.client.*.request, not the method  │
+│        in                                                                    │
+│    497 │   │   # urllib3.request. It also calls makefile (recv) on the       │
+│        socket.                                                               │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:470 in _make_request                                                     │
+│                                                                              │
+│    467 │   │   try:                                                          │
+│    468 │   │   │   # Trigger any extra validation we need to do.             │
+│    469 │   │   │   try:                                                      │
+│ ❱  470 │   │   │   │   self._validate_conn(conn)                             │
+│    471 │   │   │   except (SocketTimeout, BaseSSLError) as e:                │
+│    472 │   │   │   │   self._raise_timeout(err=e, url=url,                   │
+│        timeout_value=conn.timeout)                                           │
+│    473 │   │   │   │   raise                                                 │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:1125 in _validate_conn                                                   │
+│                                                                              │
+│   1122 │   │                                                                 │
+│   1123 │   │   # Force connect early to allow us to validate the connection. │
+│   1124 │   │   if conn.is_closed:                                            │
+│ ❱ 1125 │   │   │   conn.connect()                                            │
+│   1126 │   │                                                                 │
+│   1127 │   │   # TODO revise this, see                                       │
+│        https://github.com/urllib3/urllib3/issues/2791                        │
+│   1128 │   │   if not conn.is_verified and not conn.proxy_is_verified:       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 827 in connect                                                               │
+│                                                                              │
+│    824 │   │                                                                 │
+│    825 │   │   try:                                                          │
+│    826 │   │   │   sock: socket.socket | ssl.SSLSocket                       │
+│ ❱  827 │   │   │   self.sock = sock = self._new_conn()                       │
+│    828 │   │   │   server_hostname: str = self.host                          │
+│    829 │   │   │   tls_in_tls = False                                        │
+│    830                                                                       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 246 in _new_conn                                                             │
+│                                                                              │
+│    243 │   │   │   │   socket_options=self.socket_options,                   │
+│    244 │   │   │   )                                                         │
+│    245 │   │   except socket.gaierror as e:                                  │
+│ ❱  246 │   │   │   raise NameResolutionError(self.host, self, e) from e      │
+│    247 │   │   except SocketTimeout as e:                                    │
+│    248 │   │   │   raise ConnectTimeoutError(                                │
+│    249 │   │   │   │   self,                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameResolutionError: HTTPSConnection(host='chaiassets.com', port=443): Failed to
+resolve 'chaiassets.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/adapters.py:6 │
+│ 96 in send                                                                   │
+│                                                                              │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,           │
+│       read=timeout)                                                          │
+│   694 │   │                                                                  │
+│   695 │   │   try:                                                           │
+│ ❱ 696 │   │   │   resp = conn.urlopen(                                       │
+│   697 │   │   │   │   method=request.method,                                 │
+│   698 │   │   │   │   url=url,                                               │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #        │
+│       urllib3 stubs don't accept Iterable[bytes | str]                       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:847 in urlopen                                                           │
+│                                                                              │
+│    844 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):         │
+│    845 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)   │
+│    846 │   │   │                                                             │
+│ ❱  847 │   │   │   retries = retries.increment(                              │
+│    848 │   │   │   │   method, url, error=new_e, _pool=self,                 │
+│        _stacktrace=sys.exc_info()[2]                                         │
+│    849 │   │   │   )                                                         │
+│    850 │   │   │   retries.sleep()                                           │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/util/retry.py: │
+│ 555 in increment                                                             │
+│                                                                              │
+│   552 │   │                                                                  │
+│   553 │   │   if new_retry.is_exhausted():                                   │
+│   554 │   │   │   reason = error or ResponseError(cause)                     │
+│ ❱ 555 │   │   │   raise MaxRetryError(_pool, url, reason) from reason  #     │
+│       type: ignore[arg-type]                                                 │
+│   556 │   │                                                                  │
+│   557 │   │   log.debug("Incremented Retry for (url='%s'): %r", url,         │
+│       new_retry)                                                             │
+│   558                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+MaxRetryError: HTTPSConnectionPool(host='chaiassets.com', port=443): Max retries
+exceeded with url: /chai1-inference-depencencies/conformers_v1.apkl (Caused by 
+NameResolutionError("HTTPSConnection(host='chaiassets.com', port=443): Failed to
+resolve 'chaiassets.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/torch/utils/_contextli │
+│ b.py:116 in decorate_context                                                 │
+│                                                                              │
+│   113 │   @functools.wraps(func)                                             │
+│   114 │   def decorate_context(*args, **kwargs):                             │
+│   115 │   │   with ctx_factory():                                            │
+│ ❱ 116 │   │   │   return func(*args, **kwargs)                               │
+│   117 │                                                                      │
+│   118 │   return decorate_context                                            │
+│   119                                                                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/chai1.py:512  │
+│ in run_inference                                                             │
+│                                                                              │
+│    509 │                                                                     │
+│    510 │   torch_device = torch.device(device if device is not None else     │
+│        "cuda:0")                                                             │
+│    511 │                                                                     │
+│ ❱  512 │   feature_context = make_all_atom_feature_context(                  │
+│    513 │   │   fasta_file=fasta_file,                                        │
+│    514 │   │   output_dir=output_dir,                                        │
+│    515 │   │   use_esm_embeddings=use_esm_embeddings,                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/chai1.py:358  │
+│ in make_all_atom_feature_context                                             │
+│                                                                              │
+│    355 │   │   │   )                                                         │
+│    356 │                                                                     │
+│    357 │   # Load structure context                                          │
+│ ❱  358 │   chains = load_chains_from_raw(fasta_inputs)                       │
+│    359 │   del fasta_inputs  # Do not reference inputs after creating chains │
+│        from them                                                             │
+│    360 │                                                                     │
+│    361 │   merged_context = AllAtomStructureContext.merge(                   │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/dataset/ │
+│ inference_dataset.py:180 in load_chains_from_raw                             │
+│                                                                              │
+│   177 │   """                                                                │
+│   178 │                                                                      │
+│   179 │   if tokenizer is None:                                              │
+│ ❱ 180 │   │   conformer_generator = RefConformerGenerator()                  │
+│   181 │   │   tokenizer = AllAtomResidueTokenizer(conformer_generator)       │
+│   182 │                                                                      │
+│   183 │   # Extract the entity data from the gemmi structure.                │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/sources/ │
+│ rdkit.py:59 in __init__                                                      │
+│                                                                              │
+│    56 │   │   │   self.leaving_atoms =                                       │
+│       antipickle.load(leaving_atoms_cache_file)                              │
+│    57 │   │                                                                  │
+│    58 │   │   # download conformers' cache if needed                         │
+│ ❱  59 │   │   conformers_cache_file =                                        │
+│       paths.cached_conformers.get_path().as_posix()                          │
+│    60 │   │   # load cached conformers after leaving atoms cache is          │
+│       generated in                                                           │
+│    61 │   │   # case we need to re-generate the cache                        │
+│    62 │   │   self.cached_conformers =                                       │
+│       self._load_apkl_conformers(conformers_cache_file)                      │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/utils/paths.p │
+│ y:58 in get_path                                                             │
+│                                                                              │
+│   55 │                                                                       │
+│   56 │   def get_path(self) -> Path:                                         │
+│   57 │   │   # downloads artifact if necessary                               │
+│ ❱ 58 │   │   download_if_not_exists(self.url, path=self.path)                │
+│   59 │   │   return self.path                                                │
+│   60                                                                         │
+│   61                                                                         │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/utils/paths.p │
+│ y:38 in download_if_not_exists                                               │
+│                                                                              │
+│   35 │   │   │   return  # if-lock-if sandwich to download only once         │
+│   36 │   │   logging.info(f"downloading {http_url}")                         │
+│   37 │   │   tmp_path = path.with_suffix(f".download_tmp_{random.randint(10  │
+│      ** 5, 10**6)}")                                                         │
+│ ❱ 38 │   │   with requests.get(http_url, stream=True) as response:           │
+│   39 │   │   │   response.raise_for_status()  # Check if the request was     │
+│      successful                                                              │
+│   40 │   │   │   # Open a local file with the specified name                 │
+│   41 │   │   │   path.parent.mkdir(exist_ok=True, parents=True)              │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/api.py:87 in  │
+│ get                                                                          │
+│                                                                              │
+│    84 │   :rtype: requests.Response                                          │
+│    85 │   """                                                                │
+│    86 │                                                                      │
+│ ❱  87 │   return request("get", url, params=params, **kwargs)                │
+│    88                                                                        │
+│    89                                                                        │
+│    90 def options(url: _t.UriType, **kwargs: Unpack[_t.RequestKwargs]) ->    │
+│       Response:                                                              │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/api.py:71 in  │
+│ request                                                                      │
+│                                                                              │
+│    68 │   # avoid leaving sockets open which can trigger a ResourceWarning   │
+│       in some                                                                │
+│    69 │   # cases, and look like a memory leak in others.                    │
+│    70 │   with sessions.Session() as session:                                │
+│ ❱  71 │   │   return session.request(method=method, url=url, **kwargs)       │
+│    72                                                                        │
+│    73                                                                        │
+│    74 def get(                                                               │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/sessions.py:6 │
+│ 51 in request                                                                │
+│                                                                              │
+│   648 │   │   │   "allow_redirects": allow_redirects,                        │
+│   649 │   │   }                                                              │
+│   650 │   │   send_kwargs.update(settings)                                   │
+│ ❱ 651 │   │   resp = self.send(prep, **send_kwargs)                          │
+│   652 │   │                                                                  │
+│   653 │   │   return resp                                                    │
+│   654                                                                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/sessions.py:7 │
+│ 84 in send                                                                   │
+│                                                                              │
+│   781 │   │   start = preferred_clock()                                      │
+│   782 │   │                                                                  │
+│   783 │   │   # Send the request                                             │
+│ ❱ 784 │   │   r = adapter.send(request, **kwargs)                            │
+│   785 │   │                                                                  │
+│   786 │   │   # Total elapsed time of the request (approximately)            │
+│   787 │   │   elapsed = preferred_clock() - start                            │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/adapters.py:7 │
+│ 29 in send                                                                   │
+│                                                                              │
+│   726 │   │   │   │   # This branch is for urllib3 v1.22 and later.          │
+│   727 │   │   │   │   raise SSLError(e, request=request)                     │
+│   728 │   │   │                                                              │
+│ ❱ 729 │   │   │   raise ConnectionError(e, request=request)                  │
+│   730 │   │                                                                  │
+│   731 │   │   except ClosedPoolError as e:                                   │
+│   732 │   │   │   raise ConnectionError(e, request=request)                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ConnectionError: HTTPSConnectionPool(host='chaiassets.com', port=443): Max 
+retries exceeded with url: /chai1-inference-depencencies/conformers_v1.apkl 
+(Caused by NameResolutionError("HTTPSConnection(host='chaiassets.com', 
+port=443): Failed to resolve 'chaiassets.com' ([Errno -2] Name or service not 
+known)"))
+/home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-A 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-B 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-C 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-D 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-E 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-F 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-G 75
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/2Z4P_native.fasta] protein|name=chain-H 75
+INFO:root:downloading https://chaiassets.com/chai1-inference-depencencies/conformers_v1.apkl
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 239 in _new_conn                                                             │
+│                                                                              │
+│    236 │   │   :return: New socket connection.                               │
+│    237 │   │   """                                                           │
+│    238 │   │   try:                                                          │
+│ ❱  239 │   │   │   sock = connection.create_connection(                      │
+│    240 │   │   │   │   (self._dns_host, self.port),                          │
+│    241 │   │   │   │   self.timeout,                                         │
+│    242 │   │   │   │   source_address=self.source_address,                   │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/util/connectio │
+│ n.py:60 in create_connection                                                 │
+│                                                                              │
+│    57 │   except UnicodeError:                                               │
+│    58 │   │   raise LocationParseError(f"'{host}', label empty or too long") │
+│       from None                                                              │
+│    59 │                                                                      │
+│ ❱  60 │   for res in socket.getaddrinfo(host, port, family,                  │
+│       socket.SOCK_STREAM):                                                   │
+│    61 │   │   af, socktype, proto, canonname, sa = res                       │
+│    62 │   │   sock = None                                                    │
+│    63 │   │   try:                                                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/socket.py:978 in         │
+│ getaddrinfo                                                                  │
+│                                                                              │
+│   975 │   # We override this function since we want to translate the numeric │
+│       family                                                                 │
+│   976 │   # and socket type values to enum constants.                        │
+│   977 │   addrlist = []                                                      │
+│ ❱ 978 │   for res in _socket.getaddrinfo(host, port, family, type, proto,    │
+│       flags):                                                                │
+│   979 │   │   af, socktype, proto, canonname, sa = res                       │
+│   980 │   │   addrlist.append((_intenum_converter(af, AddressFamily),        │
+│   981 │   │   │   │   │   │    _intenum_converter(socktype, SocketKind),     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:793 in urlopen                                                           │
+│                                                                              │
+│    790 │   │   │   response_conn = conn if not release_conn else None        │
+│    791 │   │   │                                                             │
+│    792 │   │   │   # Make the request on the HTTPConnection object           │
+│ ❱  793 │   │   │   response = self._make_request(                            │
+│    794 │   │   │   │   conn,                                                 │
+│    795 │   │   │   │   method,                                               │
+│    796 │   │   │   │   url,                                                  │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:494 in _make_request                                                     │
+│                                                                              │
+│    491 │   │   │   │   new_e, (OSError, NewConnectionError, TimeoutError,    │
+│        SSLError)                                                             │
+│    492 │   │   │   ) and (conn and conn.proxy and not                        │
+│        conn.has_connected_to_proxy):                                         │
+│    493 │   │   │   │   new_e = _wrap_proxy_error(new_e, conn.proxy.scheme)   │
+│ ❱  494 │   │   │   raise new_e                                               │
+│    495 │   │                                                                 │
+│    496 │   │   # conn.request() calls http.client.*.request, not the method  │
+│        in                                                                    │
+│    497 │   │   # urllib3.request. It also calls makefile (recv) on the       │
+│        socket.                                                               │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:470 in _make_request                                                     │
+│                                                                              │
+│    467 │   │   try:                                                          │
+│    468 │   │   │   # Trigger any extra validation we need to do.             │
+│    469 │   │   │   try:                                                      │
+│ ❱  470 │   │   │   │   self._validate_conn(conn)                             │
+│    471 │   │   │   except (SocketTimeout, BaseSSLError) as e:                │
+│    472 │   │   │   │   self._raise_timeout(err=e, url=url,                   │
+│        timeout_value=conn.timeout)                                           │
+│    473 │   │   │   │   raise                                                 │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:1125 in _validate_conn                                                   │
+│                                                                              │
+│   1122 │   │                                                                 │
+│   1123 │   │   # Force connect early to allow us to validate the connection. │
+│   1124 │   │   if conn.is_closed:                                            │
+│ ❱ 1125 │   │   │   conn.connect()                                            │
+│   1126 │   │                                                                 │
+│   1127 │   │   # TODO revise this, see                                       │
+│        https://github.com/urllib3/urllib3/issues/2791                        │
+│   1128 │   │   if not conn.is_verified and not conn.proxy_is_verified:       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 827 in connect                                                               │
+│                                                                              │
+│    824 │   │                                                                 │
+│    825 │   │   try:                                                          │
+│    826 │   │   │   sock: socket.socket | ssl.SSLSocket                       │
+│ ❱  827 │   │   │   self.sock = sock = self._new_conn()                       │
+│    828 │   │   │   server_hostname: str = self.host                          │
+│    829 │   │   │   tls_in_tls = False                                        │
+│    830                                                                       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 246 in _new_conn                                                             │
+│                                                                              │
+│    243 │   │   │   │   socket_options=self.socket_options,                   │
+│    244 │   │   │   )                                                         │
+│    245 │   │   except socket.gaierror as e:                                  │
+│ ❱  246 │   │   │   raise NameResolutionError(self.host, self, e) from e      │
+│    247 │   │   except SocketTimeout as e:                                    │
+│    248 │   │   │   raise ConnectTimeoutError(                                │
+│    249 │   │   │   │   self,                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameResolutionError: HTTPSConnection(host='chaiassets.com', port=443): Failed to
+resolve 'chaiassets.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/adapters.py:6 │
+│ 96 in send                                                                   │
+│                                                                              │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,           │
+│       read=timeout)                                                          │
+│   694 │   │                                                                  │
+│   695 │   │   try:                                                           │
+│ ❱ 696 │   │   │   resp = conn.urlopen(                                       │
+│   697 │   │   │   │   method=request.method,                                 │
+│   698 │   │   │   │   url=url,                                               │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #        │
+│       urllib3 stubs don't accept Iterable[bytes | str]                       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:847 in urlopen                                                           │
+│                                                                              │
+│    844 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):         │
+│    845 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)   │
+│    846 │   │   │                                                             │
+│ ❱  847 │   │   │   retries = retries.increment(                              │
+│    848 │   │   │   │   method, url, error=new_e, _pool=self,                 │
+│        _stacktrace=sys.exc_info()[2]                                         │
+│    849 │   │   │   )                                                         │
+│    850 │   │   │   retries.sleep()                                           │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/util/retry.py: │
+│ 555 in increment                                                             │
+│                                                                              │
+│   552 │   │                                                                  │
+│   553 │   │   if new_retry.is_exhausted():                                   │
+│   554 │   │   │   reason = error or ResponseError(cause)                     │
+│ ❱ 555 │   │   │   raise MaxRetryError(_pool, url, reason) from reason  #     │
+│       type: ignore[arg-type]                                                 │
+│   556 │   │                                                                  │
+│   557 │   │   log.debug("Incremented Retry for (url='%s'): %r", url,         │
+│       new_retry)                                                             │
+│   558                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+MaxRetryError: HTTPSConnectionPool(host='chaiassets.com', port=443): Max retries
+exceeded with url: /chai1-inference-depencencies/conformers_v1.apkl (Caused by 
+NameResolutionError("HTTPSConnection(host='chaiassets.com', port=443): Failed to
+resolve 'chaiassets.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/torch/utils/_contextli │
+│ b.py:116 in decorate_context                                                 │
+│                                                                              │
+│   113 │   @functools.wraps(func)                                             │
+│   114 │   def decorate_context(*args, **kwargs):                             │
+│   115 │   │   with ctx_factory():                                            │
+│ ❱ 116 │   │   │   return func(*args, **kwargs)                               │
+│   117 │                                                                      │
+│   118 │   return decorate_context                                            │
+│   119                                                                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/chai1.py:512  │
+│ in run_inference                                                             │
+│                                                                              │
+│    509 │                                                                     │
+│    510 │   torch_device = torch.device(device if device is not None else     │
+│        "cuda:0")                                                             │
+│    511 │                                                                     │
+│ ❱  512 │   feature_context = make_all_atom_feature_context(                  │
+│    513 │   │   fasta_file=fasta_file,                                        │
+│    514 │   │   output_dir=output_dir,                                        │
+│    515 │   │   use_esm_embeddings=use_esm_embeddings,                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/chai1.py:358  │
+│ in make_all_atom_feature_context                                             │
+│                                                                              │
+│    355 │   │   │   )                                                         │
+│    356 │                                                                     │
+│    357 │   # Load structure context                                          │
+│ ❱  358 │   chains = load_chains_from_raw(fasta_inputs)                       │
+│    359 │   del fasta_inputs  # Do not reference inputs after creating chains │
+│        from them                                                             │
+│    360 │                                                                     │
+│    361 │   merged_context = AllAtomStructureContext.merge(                   │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/dataset/ │
+│ inference_dataset.py:180 in load_chains_from_raw                             │
+│                                                                              │
+│   177 │   """                                                                │
+│   178 │                                                                      │
+│   179 │   if tokenizer is None:                                              │
+│ ❱ 180 │   │   conformer_generator = RefConformerGenerator()                  │
+│   181 │   │   tokenizer = AllAtomResidueTokenizer(conformer_generator)       │
+│   182 │                                                                      │
+│   183 │   # Extract the entity data from the gemmi structure.                │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/sources/ │
+│ rdkit.py:59 in __init__                                                      │
+│                                                                              │
+│    56 │   │   │   self.leaving_atoms =                                       │
+│       antipickle.load(leaving_atoms_cache_file)                              │
+│    57 │   │                                                                  │
+│    58 │   │   # download conformers' cache if needed                         │
+│ ❱  59 │   │   conformers_cache_file =                                        │
+│       paths.cached_conformers.get_path().as_posix()                          │
+│    60 │   │   # load cached conformers after leaving atoms cache is          │
+│       generated in                                                           │
+│    61 │   │   # case we need to re-generate the cache                        │
+│    62 │   │   self.cached_conformers =                                       │
+│       self._load_apkl_conformers(conformers_cache_file)                      │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/utils/paths.p │
+│ y:58 in get_path                                                             │
+│                                                                              │
+│   55 │                                                                       │
+│   56 │   def get_path(self) -> Path:                                         │
+│   57 │   │   # downloads artifact if necessary                               │
+│ ❱ 58 │   │   download_if_not_exists(self.url, path=self.path)                │
+│   59 │   │   return self.path                                                │
+│   60                                                                         │
+│   61                                                                         │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/utils/paths.p │
+│ y:38 in download_if_not_exists                                               │
+│                                                                              │
+│   35 │   │   │   return  # if-lock-if sandwich to download only once         │
+│   36 │   │   logging.info(f"downloading {http_url}")                         │
+│   37 │   │   tmp_path = path.with_suffix(f".download_tmp_{random.randint(10  │
+│      ** 5, 10**6)}")                                                         │
+│ ❱ 38 │   │   with requests.get(http_url, stream=True) as response:           │
+│   39 │   │   │   response.raise_for_status()  # Check if the request was     │
+│      successful                                                              │
+│   40 │   │   │   # Open a local file with the specified name                 │
+│   41 │   │   │   path.parent.mkdir(exist_ok=True, parents=True)              │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/api.py:87 in  │
+│ get                                                                          │
+│                                                                              │
+│    84 │   :rtype: requests.Response                                          │
+│    85 │   """                                                                │
+│    86 │                                                                      │
+│ ❱  87 │   return request("get", url, params=params, **kwargs)                │
+│    88                                                                        │
+│    89                                                                        │
+│    90 def options(url: _t.UriType, **kwargs: Unpack[_t.RequestKwargs]) ->    │
+│       Response:                                                              │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/api.py:71 in  │
+│ request                                                                      │
+│                                                                              │
+│    68 │   # avoid leaving sockets open which can trigger a ResourceWarning   │
+│       in some                                                                │
+│    69 │   # cases, and look like a memory leak in others.                    │
+│    70 │   with sessions.Session() as session:                                │
+│ ❱  71 │   │   return session.request(method=method, url=url, **kwargs)       │
+│    72                                                                        │
+│    73                                                                        │
+│    74 def get(                                                               │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/sessions.py:6 │
+│ 51 in request                                                                │
+│                                                                              │
+│   648 │   │   │   "allow_redirects": allow_redirects,                        │
+│   649 │   │   }                                                              │
+│   650 │   │   send_kwargs.update(settings)                                   │
+│ ❱ 651 │   │   resp = self.send(prep, **send_kwargs)                          │
+│   652 │   │                                                                  │
+│   653 │   │   return resp                                                    │
+│   654                                                                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/sessions.py:7 │
+│ 84 in send                                                                   │
+│                                                                              │
+│   781 │   │   start = preferred_clock()                                      │
+│   782 │   │                                                                  │
+│   783 │   │   # Send the request                                             │
+│ ❱ 784 │   │   r = adapter.send(request, **kwargs)                            │
+│   785 │   │                                                                  │
+│   786 │   │   # Total elapsed time of the request (approximately)            │
+│   787 │   │   elapsed = preferred_clock() - start                            │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/adapters.py:7 │
+│ 29 in send                                                                   │
+│                                                                              │
+│   726 │   │   │   │   # This branch is for urllib3 v1.22 and later.          │
+│   727 │   │   │   │   raise SSLError(e, request=request)                     │
+│   728 │   │   │                                                              │
+│ ❱ 729 │   │   │   raise ConnectionError(e, request=request)                  │
+│   730 │   │                                                                  │
+│   731 │   │   except ClosedPoolError as e:                                   │
+│   732 │   │   │   raise ConnectionError(e, request=request)                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ConnectionError: HTTPSConnectionPool(host='chaiassets.com', port=443): Max 
+retries exceeded with url: /chai1-inference-depencencies/conformers_v1.apkl 
+(Caused by NameResolutionError("HTTPSConnection(host='chaiassets.com', 
+port=443): Failed to resolve 'chaiassets.com' ([Errno -2] Name or service not 
+known)"))
+/home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-A 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-B 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-C 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-D 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-E 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-F 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-G 73
+INFO:chai_lab.data.dataset.inference_dataset:[fasta] [runs/control_native_d4_chai/predictions_control/fasta/7YDO_native.fasta] protein|name=chain-H 73
+INFO:root:downloading https://chaiassets.com/chai1-inference-depencencies/conformers_v1.apkl
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 239 in _new_conn                                                             │
+│                                                                              │
+│    236 │   │   :return: New socket connection.                               │
+│    237 │   │   """                                                           │
+│    238 │   │   try:                                                          │
+│ ❱  239 │   │   │   sock = connection.create_connection(                      │
+│    240 │   │   │   │   (self._dns_host, self.port),                          │
+│    241 │   │   │   │   self.timeout,                                         │
+│    242 │   │   │   │   source_address=self.source_address,                   │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/util/connectio │
+│ n.py:60 in create_connection                                                 │
+│                                                                              │
+│    57 │   except UnicodeError:                                               │
+│    58 │   │   raise LocationParseError(f"'{host}', label empty or too long") │
+│       from None                                                              │
+│    59 │                                                                      │
+│ ❱  60 │   for res in socket.getaddrinfo(host, port, family,                  │
+│       socket.SOCK_STREAM):                                                   │
+│    61 │   │   af, socktype, proto, canonname, sa = res                       │
+│    62 │   │   sock = None                                                    │
+│    63 │   │   try:                                                           │
+│                                                                              │
+│ /home/ap4801/.conda/envs/rfd3_pinned/lib/python3.12/socket.py:978 in         │
+│ getaddrinfo                                                                  │
+│                                                                              │
+│   975 │   # We override this function since we want to translate the numeric │
+│       family                                                                 │
+│   976 │   # and socket type values to enum constants.                        │
+│   977 │   addrlist = []                                                      │
+│ ❱ 978 │   for res in _socket.getaddrinfo(host, port, family, type, proto,    │
+│       flags):                                                                │
+│   979 │   │   af, socktype, proto, canonname, sa = res                       │
+│   980 │   │   addrlist.append((_intenum_converter(af, AddressFamily),        │
+│   981 │   │   │   │   │   │    _intenum_converter(socktype, SocketKind),     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:793 in urlopen                                                           │
+│                                                                              │
+│    790 │   │   │   response_conn = conn if not release_conn else None        │
+│    791 │   │   │                                                             │
+│    792 │   │   │   # Make the request on the HTTPConnection object           │
+│ ❱  793 │   │   │   response = self._make_request(                            │
+│    794 │   │   │   │   conn,                                                 │
+│    795 │   │   │   │   method,                                               │
+│    796 │   │   │   │   url,                                                  │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:494 in _make_request                                                     │
+│                                                                              │
+│    491 │   │   │   │   new_e, (OSError, NewConnectionError, TimeoutError,    │
+│        SSLError)                                                             │
+│    492 │   │   │   ) and (conn and conn.proxy and not                        │
+│        conn.has_connected_to_proxy):                                         │
+│    493 │   │   │   │   new_e = _wrap_proxy_error(new_e, conn.proxy.scheme)   │
+│ ❱  494 │   │   │   raise new_e                                               │
+│    495 │   │                                                                 │
+│    496 │   │   # conn.request() calls http.client.*.request, not the method  │
+│        in                                                                    │
+│    497 │   │   # urllib3.request. It also calls makefile (recv) on the       │
+│        socket.                                                               │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:470 in _make_request                                                     │
+│                                                                              │
+│    467 │   │   try:                                                          │
+│    468 │   │   │   # Trigger any extra validation we need to do.             │
+│    469 │   │   │   try:                                                      │
+│ ❱  470 │   │   │   │   self._validate_conn(conn)                             │
+│    471 │   │   │   except (SocketTimeout, BaseSSLError) as e:                │
+│    472 │   │   │   │   self._raise_timeout(err=e, url=url,                   │
+│        timeout_value=conn.timeout)                                           │
+│    473 │   │   │   │   raise                                                 │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:1125 in _validate_conn                                                   │
+│                                                                              │
+│   1122 │   │                                                                 │
+│   1123 │   │   # Force connect early to allow us to validate the connection. │
+│   1124 │   │   if conn.is_closed:                                            │
+│ ❱ 1125 │   │   │   conn.connect()                                            │
+│   1126 │   │                                                                 │
+│   1127 │   │   # TODO revise this, see                                       │
+│        https://github.com/urllib3/urllib3/issues/2791                        │
+│   1128 │   │   if not conn.is_verified and not conn.proxy_is_verified:       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 827 in connect                                                               │
+│                                                                              │
+│    824 │   │                                                                 │
+│    825 │   │   try:                                                          │
+│    826 │   │   │   sock: socket.socket | ssl.SSLSocket                       │
+│ ❱  827 │   │   │   self.sock = sock = self._new_conn()                       │
+│    828 │   │   │   server_hostname: str = self.host                          │
+│    829 │   │   │   tls_in_tls = False                                        │
+│    830                                                                       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connection.py: │
+│ 246 in _new_conn                                                             │
+│                                                                              │
+│    243 │   │   │   │   socket_options=self.socket_options,                   │
+│    244 │   │   │   )                                                         │
+│    245 │   │   except socket.gaierror as e:                                  │
+│ ❱  246 │   │   │   raise NameResolutionError(self.host, self, e) from e      │
+│    247 │   │   except SocketTimeout as e:                                    │
+│    248 │   │   │   raise ConnectTimeoutError(                                │
+│    249 │   │   │   │   self,                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameResolutionError: HTTPSConnection(host='chaiassets.com', port=443): Failed to
+resolve 'chaiassets.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/adapters.py:6 │
+│ 96 in send                                                                   │
+│                                                                              │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,           │
+│       read=timeout)                                                          │
+│   694 │   │                                                                  │
+│   695 │   │   try:                                                           │
+│ ❱ 696 │   │   │   resp = conn.urlopen(                                       │
+│   697 │   │   │   │   method=request.method,                                 │
+│   698 │   │   │   │   url=url,                                               │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #        │
+│       urllib3 stubs don't accept Iterable[bytes | str]                       │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/connectionpool │
+│ .py:847 in urlopen                                                           │
+│                                                                              │
+│    844 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):         │
+│    845 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)   │
+│    846 │   │   │                                                             │
+│ ❱  847 │   │   │   retries = retries.increment(                              │
+│    848 │   │   │   │   method, url, error=new_e, _pool=self,                 │
+│        _stacktrace=sys.exc_info()[2]                                         │
+│    849 │   │   │   )                                                         │
+│    850 │   │   │   retries.sleep()                                           │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/urllib3/util/retry.py: │
+│ 555 in increment                                                             │
+│                                                                              │
+│   552 │   │                                                                  │
+│   553 │   │   if new_retry.is_exhausted():                                   │
+│   554 │   │   │   reason = error or ResponseError(cause)                     │
+│ ❱ 555 │   │   │   raise MaxRetryError(_pool, url, reason) from reason  #     │
+│       type: ignore[arg-type]                                                 │
+│   556 │   │                                                                  │
+│   557 │   │   log.debug("Incremented Retry for (url='%s'): %r", url,         │
+│       new_retry)                                                             │
+│   558                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+MaxRetryError: HTTPSConnectionPool(host='chaiassets.com', port=443): Max retries
+exceeded with url: /chai1-inference-depencencies/conformers_v1.apkl (Caused by 
+NameResolutionError("HTTPSConnection(host='chaiassets.com', port=443): Failed to
+resolve 'chaiassets.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/torch/utils/_contextli │
+│ b.py:116 in decorate_context                                                 │
+│                                                                              │
+│   113 │   @functools.wraps(func)                                             │
+│   114 │   def decorate_context(*args, **kwargs):                             │
+│   115 │   │   with ctx_factory():                                            │
+│ ❱ 116 │   │   │   return func(*args, **kwargs)                               │
+│   117 │                                                                      │
+│   118 │   return decorate_context                                            │
+│   119                                                                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/chai1.py:512  │
+│ in run_inference                                                             │
+│                                                                              │
+│    509 │                                                                     │
+│    510 │   torch_device = torch.device(device if device is not None else     │
+│        "cuda:0")                                                             │
+│    511 │                                                                     │
+│ ❱  512 │   feature_context = make_all_atom_feature_context(                  │
+│    513 │   │   fasta_file=fasta_file,                                        │
+│    514 │   │   output_dir=output_dir,                                        │
+│    515 │   │   use_esm_embeddings=use_esm_embeddings,                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/chai1.py:358  │
+│ in make_all_atom_feature_context                                             │
+│                                                                              │
+│    355 │   │   │   )                                                         │
+│    356 │                                                                     │
+│    357 │   # Load structure context                                          │
+│ ❱  358 │   chains = load_chains_from_raw(fasta_inputs)                       │
+│    359 │   del fasta_inputs  # Do not reference inputs after creating chains │
+│        from them                                                             │
+│    360 │                                                                     │
+│    361 │   merged_context = AllAtomStructureContext.merge(                   │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/dataset/ │
+│ inference_dataset.py:180 in load_chains_from_raw                             │
+│                                                                              │
+│   177 │   """                                                                │
+│   178 │                                                                      │
+│   179 │   if tokenizer is None:                                              │
+│ ❱ 180 │   │   conformer_generator = RefConformerGenerator()                  │
+│   181 │   │   tokenizer = AllAtomResidueTokenizer(conformer_generator)       │
+│   182 │                                                                      │
+│   183 │   # Extract the entity data from the gemmi structure.                │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/data/sources/ │
+│ rdkit.py:59 in __init__                                                      │
+│                                                                              │
+│    56 │   │   │   self.leaving_atoms =                                       │
+│       antipickle.load(leaving_atoms_cache_file)                              │
+│    57 │   │                                                                  │
+│    58 │   │   # download conformers' cache if needed                         │
+│ ❱  59 │   │   conformers_cache_file =                                        │
+│       paths.cached_conformers.get_path().as_posix()                          │
+│    60 │   │   # load cached conformers after leaving atoms cache is          │
+│       generated in                                                           │
+│    61 │   │   # case we need to re-generate the cache                        │
+│    62 │   │   self.cached_conformers =                                       │
+│       self._load_apkl_conformers(conformers_cache_file)                      │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/utils/paths.p │
+│ y:58 in get_path                                                             │
+│                                                                              │
+│   55 │                                                                       │
+│   56 │   def get_path(self) -> Path:                                         │
+│   57 │   │   # downloads artifact if necessary                               │
+│ ❱ 58 │   │   download_if_not_exists(self.url, path=self.path)                │
+│   59 │   │   return self.path                                                │
+│   60                                                                         │
+│   61                                                                         │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/chai_lab/utils/paths.p │
+│ y:38 in download_if_not_exists                                               │
+│                                                                              │
+│   35 │   │   │   return  # if-lock-if sandwich to download only once         │
+│   36 │   │   logging.info(f"downloading {http_url}")                         │
+│   37 │   │   tmp_path = path.with_suffix(f".download_tmp_{random.randint(10  │
+│      ** 5, 10**6)}")                                                         │
+│ ❱ 38 │   │   with requests.get(http_url, stream=True) as response:           │
+│   39 │   │   │   response.raise_for_status()  # Check if the request was     │
+│      successful                                                              │
+│   40 │   │   │   # Open a local file with the specified name                 │
+│   41 │   │   │   path.parent.mkdir(exist_ok=True, parents=True)              │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/api.py:87 in  │
+│ get                                                                          │
+│                                                                              │
+│    84 │   :rtype: requests.Response                                          │
+│    85 │   """                                                                │
+│    86 │                                                                      │
+│ ❱  87 │   return request("get", url, params=params, **kwargs)                │
+│    88                                                                        │
+│    89                                                                        │
+│    90 def options(url: _t.UriType, **kwargs: Unpack[_t.RequestKwargs]) ->    │
+│       Response:                                                              │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/api.py:71 in  │
+│ request                                                                      │
+│                                                                              │
+│    68 │   # avoid leaving sockets open which can trigger a ResourceWarning   │
+│       in some                                                                │
+│    69 │   # cases, and look like a memory leak in others.                    │
+│    70 │   with sessions.Session() as session:                                │
+│ ❱  71 │   │   return session.request(method=method, url=url, **kwargs)       │
+│    72                                                                        │
+│    73                                                                        │
+│    74 def get(                                                               │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/sessions.py:6 │
+│ 51 in request                                                                │
+│                                                                              │
+│   648 │   │   │   "allow_redirects": allow_redirects,                        │
+│   649 │   │   }                                                              │
+│   650 │   │   send_kwargs.update(settings)                                   │
+│ ❱ 651 │   │   resp = self.send(prep, **send_kwargs)                          │
+│   652 │   │                                                                  │
+│   653 │   │   return resp                                                    │
+│   654                                                                        │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/sessions.py:7 │
+│ 84 in send                                                                   │
+│                                                                              │
+│   781 │   │   start = preferred_clock()                                      │
+│   782 │   │                                                                  │
+│   783 │   │   # Send the request                                             │
+│ ❱ 784 │   │   r = adapter.send(request, **kwargs)                            │
+│   785 │   │                                                                  │
+│   786 │   │   # Total elapsed time of the request (approximately)            │
+│   787 │   │   elapsed = preferred_clock() - start                            │
+│                                                                              │
+│ /home/ap4801/.venvs/chai/lib/python3.12/site-packages/requests/adapters.py:7 │
+│ 29 in send                                                                   │
+│                                                                              │
+│   726 │   │   │   │   # This branch is for urllib3 v1.22 and later.          │
+│   727 │   │   │   │   raise SSLError(e, request=request)                     │
+│   728 │   │   │                                                              │
+│ ❱ 729 │   │   │   raise ConnectionError(e, request=request)                  │
+│   730 │   │                                                                  │
+│   731 │   │   except ClosedPoolError as e:                                   │
+│   732 │   │   │   raise ConnectionError(e, request=request)                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ConnectionError: HTTPSConnectionPool(host='chaiassets.com', port=443): Max 
+retries exceeded with url: /chai1-inference-depencencies/conformers_v1.apkl 
+(Caused by NameResolutionError("HTTPSConnection(host='chaiassets.com', 
+port=443): Failed to resolve 'chaiassets.com' ([Errno -2] Name or service not 
+known)"))
