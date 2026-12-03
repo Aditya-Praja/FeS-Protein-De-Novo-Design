@@ -1,0 +1,2 @@
+name,design,rank,header,subunit_length,confidence,status,n_chains,n_clusters,plddt,ptm,iptm,ring_rmsd_A,chain_rmsd_A,cys_fe_A,cluster_edge_A,network_ok,cys_site_ok
+job_00000__seq0,job_00000,0,"assembly_b0_d1, confidence=0.9279, ligand_interface_confidence=0.9067, sequence_recovery=0.3889, ligand_interface_sequence_recovery=0.2222",40,0.9279,ok,8,8,0.707,0.359,0.354,19.53,3.75,5.03,13.3,True,False

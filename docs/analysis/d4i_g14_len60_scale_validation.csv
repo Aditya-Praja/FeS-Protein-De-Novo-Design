@@ -1,0 +1,5 @@
+name,design,rank,header,subunit_length,confidence,status,n_chains,n_clusters,plddt,ptm,iptm,ring_rmsd_A,chain_rmsd_A,cys_fe_A,cluster_edge_A,network_ok,cys_site_ok
+job_00049__seq0,job_00049,0,"assembly_b3_d3, confidence=0.9464, ligand_interface_confidence=0.9514, sequence_recovery=0.5000, ligand_interface_sequence_recovery=0.5000",60,0.9464,ok,8,8,0.748,0.375,0.372,24.33,1.33,3.05,12.1,True,False
+job_00049__seq1,job_00049,1,"assembly_b2_d2, confidence=0.9339, ligand_interface_confidence=0.9637, sequence_recovery=0.4464, ligand_interface_sequence_recovery=0.3750",60,0.9339,ok,8,8,0.735,0.352,0.35,25.79,2.37,2.74,13.0,True,True
+job_00016__seq0,job_00016,0,"assembly_b1_d4, confidence=0.9631, ligand_interface_confidence=0.9925, sequence_recovery=0.3393, ligand_interface_sequence_recovery=0.2254",60,0.9631,ok,8,8,0.701,0.3,0.298,23.88,8.65,2.46,14.3,False,True
+job_00016__seq1,job_00016,1,"assembly_b0_d6, confidence=0.9619, ligand_interface_confidence=0.9912, sequence_recovery=0.3393, ligand_interface_sequence_recovery=0.2254",60,0.9619,ok,8,8,0.691,0.301,0.298,24.38,10.34,2.95,10.7,True,True

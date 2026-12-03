@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `859b95a1` (2026-12-02). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `6bffe1a8` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -219,6 +219,58 @@ design does not work". No MSA (standard for de novo designs, but worth noting); 
 four or eight Fe₂S₂ clusters unaided (`--bond-cys` declares the coordination instead). Two negative data points
 on n = 1 each are not a verdict on either branch.
 
+### Validation results, round 2: `d4i` (D4, 8 chains, len 60, flank 0) — the first subunit that folds
+
+Two designs chosen as the *extremes* of the patched shortlist, two sequences each, GPU, no `--bond-cys`.
+Regenerate with `scripts/compare_predictions.py --run-id d4i_g14_len60_scale --context assembly`.
+
+| Design | cross-ring contacts | seq | plddt | ptm | iptm | ring RMSD | **chain RMSD** | worst Cys–Fe | cluster edge |
+|---|---|---|---|---|---|---|---|---|---|
+| `job_00049` | 370 | 0 | 0.75 | 0.38 | 0.37 | 24.3 Å | **1.33 Å** | 3.05 Å | 12.1 Å |
+| `job_00049` | 370 | 1 | 0.73 | 0.35 | 0.35 | 25.8 Å | **2.37 Å** | 2.74 Å | 13.0 Å |
+| `job_00016` | 124 | 0 | 0.70 | 0.30 | 0.30 | 23.9 Å | 8.65 Å | 2.46 Å | 14.3 Å |
+| `job_00016` | 124 | 1 | 0.70 | 0.30 | 0.30 | 24.4 Å | 10.34 Å | 2.95 Å | 10.7 Å |
+
+**Three results, in order of importance.**
+
+1. **The subunit folds.** `job_00049` seq0 returns its designed chain to **1.33 Å** CA RMSD, from sequence alone
+   with no template. Every previous fold was 3.8–5.5 Å. This is the first evidence in the project that any
+   designed sequence encodes its designed backbone.
+2. **Cross-ring interface size predicts foldability, in the pre-registered direction.** 370 contacts → 1.33 Å;
+   124 contacts → 8.65 Å, a 6.5× difference. Action 2 of the previous log stated the criterion in advance: *"if
+   only the high-contact design moves, interface size is the handle."* It moved. Composition does not explain
+   it — both designs are compositionally fine and the *failing* one scores better on every sequence metric:
+
+   | | contacts | % Gly | % hydrophobic | longest Gly run | LigandMPNN confidence |
+   |---|---|---|---|---|---|
+   | `job_00049` (folds) | 370 | 6.7 | 38.3 | 1 | 0.907 |
+   | `job_00016` (does not) | 124 | 8.3 | 43.3 | 1 | 0.928 |
+
+   This is the first screening metric in the project to survive a test it could have failed, against eight that
+   did not — and the ninth confirmation that LigandMPNN `confidence` should be ignored.
+3. **The assembly still does not form.** `iptm` 0.30–0.38 and ring RMSD 24 Å in all four. The designed
+   assemblies are exact D4 — chain centroids at one radius, radial sd **0.00 Å**, layer gap 17–18 Å. The
+   predictions keep neither:
+
+   | | layer gap | radial sd (0 = true ring) |
+   |---|---|---|
+   | designed `job_00049` | 18.0 Å | 0.00 |
+   | predicted seq0 / seq1 | 2.1 / 6.1 Å | 3.90 / 5.23 |
+   | designed `job_00016` | 17.0 Å | 0.00 |
+   | predicted seq0 / seq1 | 4.3 / 10.4 Å | 3.82 / 1.96 |
+
+   Measure the stack axis as the **smallest**-variance principal axis of the chain centroids, not the largest:
+   these assemblies are wider than they are tall, so the largest-variance axis lies in the ring plane and makes
+   a perfect D4 look unlayered.
+
+**The cluster sites did form** — worst Cys–Fe 2.46–3.05 Å against ~2.3 Å experimentally, versus 4.6–5.0 Å in
+round 1, and without declaring the bonds. Fe–S site placement is no longer a suspect. `network_ok` again passed
+on assemblies with their symmetry destroyed (3 of 4, including a 10.3 Å chain RMSD); it remains unusable alone.
+
+Caveats: two designs, two sequences each. A 2-point trend cannot be given a correlation, and the two differ in
+things besides interface size. The result licenses spending GPU time on the high-contact shortlist; it does not
+yet establish the mechanism.
+
 ---
 
 ## 6. Current status
@@ -233,27 +285,38 @@ on n = 1 each are not a verdict on either branch.
 - The full pipeline runs end to end: motif → symmetric input → RFD3 → normalization → ring/stack screening →
   ranking → LigandMPNN → RF3 folding → comparison.
 
+- **A designed subunit folds back to its backbone**: `d4i` `job_00049` seq0, 1.33 Å chain RMSD, template-free.
+- **Cross-ring interface size predicts subunit foldability** (370 contacts → 1.33 Å; 124 → 8.65 Å), on a
+  criterion set before the test. The patched screen measures something real.
+- The Fe–S coordination site is recovered without declaring bonds (worst Cys–Fe 2.5–3.1 Å).
+
 **Not established**
-- That any design folds. Both sequences tested do not.
+- That any *assembly* forms. All six sequences folded so far give iptm 0.26–0.38 and ring RMSD 17–26 Å.
 - That a ring can both assemble well and stack with connectivity.
-- Whether D4 at a useful subunit size (60+ residues, flank 2) folds. Only the 40-residue probe has been folded.
+- Why the subunit folds but the D4 arrangement does not. Candidates: the interface is too small even at 370
+  contacts; flank 0 leaves the motif underconstrained; RF3 cannot predict de novo D4 oligomers without an MSA.
+  These are not currently distinguished.
 - Anything about expression, cluster binding in vitro, conductivity or self-assembly. No experiment has been done.
 
-Note the asymmetry: 34 runs and 209 backbones have gone into geometry; 2 sequences have gone into the only
+Note the asymmetry: 34 runs and 209 backbones have gone into geometry; 6 sequences have gone into the only
 test that can fail for a reason geometry cannot see.
 
 **Open actions, in priority order**
-1. LigandMPNN on the corrected `d4i` shortlist (inputs already at `runs/d4i_g14_len60_scale/ligandmpnn_dihedral_inputs`).
-   Watch `confidence` / `ligand_interface_confidence` against the probe's 0.93 / 0.91.
-2. Fold the two *extremes* of that shortlist first, not the top 10: `job_00039` (410 cross-ring contacts) and
-   `job_00048` (78). If both land near iptm 0.35, interface size is not the limiting variable and the problem is
-   D4 itself; if only `job_00039` moves, interface size is the handle and the rest is worth the GPU time.
-3. At the gate, check predicted cluster **radial spread** explicitly alongside plddt/ptm/iptm/RMSD — the probe
-   passed `network_ok` with its symmetry destroyed.
-4. Sequence design on all 9 selected rings, then fold the top sequences. One negative result is not a decision;
-   a pass rate over ~300 sequences is.
-5. Decide the fallback in advance: if D4 stays near iptm 0.35 regardless of interface size, the move is a C4 ring
-   with a thicker subunit, not more D4 sampling.
-6. Scale `thin8` settings to 50–100 designs under the 2.5 Å screen with a neighbour-contact requirement.
-7. Re-run `evaluate-stacks`/`rank --force` on earlier runs so stored results use the 2.5 Å threshold.
-8. Read a D4 `.err` file to confirm the size diagnosis directly rather than by inference.
+1. Fold more sequences of `job_00049` — it has 32, of which 2 are done. If 1–2 Å chain RMSD holds across
+   ~10, the fold is a property of the design; if seq0 was luck, that is worth knowing before anything is built
+   on it. Cheapest decisive experiment available (`FES_TOP=10`, `FES_DESIGNS=job_00049`).
+2. Fold the rest of the ≥250-contact shortlist (9 designs). The interface-size result predicts these fold; a
+   pass rate over 9 designs turns a 2-point trend into a finding.
+3. Re-fold `job_00049` with `FES_BOND_CYS=1`. The subunit is good and the assembly is not, so the question is
+   whether declaring Cys–Fe coordination pulls the eight chains into register. This is the one cheap handle on
+   the assembly failure.
+4. Run D4 at length 60 with **flank 2** (currently flank 0). Flank 2 gave better-assembled C4 rings; if it also
+   raises iptm, the motif constraint was the limit.
+5. At every gate, check predicted **radial sd** and **layer gap** on the smallest-variance axis alongside
+   plddt/ptm/iptm/RMSD. Add this to `compare_predictions.py` rather than computing it ad hoc — `network_ok` has
+   now passed on a collapsed assembly twice.
+6. Decide the fallback: if iptm stays below ~0.4 across the full shortlist *and* with bonded Cys *and* at
+   flank 2, D4 assembly is not reachable by this route, and the move is a C4 ring with a thicker subunit —
+   which is now more attractive, because a 1.33 Å subunit means the sequence-design half of the pipeline works.
+7. Sequence design on all 9 selected C4 rings, then fold the top sequences.
+8. Re-run `evaluate-stacks`/`rank --force` on earlier runs so stored results use the 2.5 Å threshold.
