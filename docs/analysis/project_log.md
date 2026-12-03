@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `073adc44` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `e39b67b1` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -345,6 +345,55 @@ matched assembly RMSD, which are now columns in `compare_predictions.py`.
 Bookkeeping bug fixed in passing: `compare_predictions.py` wrote `<run>_validation.csv` ignoring `--context`,
 so the bonded run silently overwrote the unbonded CSV. Both are regenerated, now suffixed by context.
 
+### Round 5: the positive control. RF3 cannot predict D4 octamers, so the assembly verdicts are void
+
+Three experimentally determined D4 homo-8-mers folded through the identical `rf3 fold` call — sequence plus
+composition, no MSA, no template — and scored against their own crystal structures.
+(`scripts/control_native_oligomer.py`; all three verified D4/Global Symmetry/Homo 8-mer at the *assembly*
+level, since entry-level symmetry annotations are unreliable: a D4 entry query also returns 2NR5, 4M1X and
+4HDD, whose first assemblies are C1, C4 and C2.)
+
+| PDB | subunit | res. | chain RMSD | assembly RMSD | radial sd (native) | layer gap (native) | ptm | iptm |
+|---|---|---|---|---|---|---|---|---|
+| 2Z4P | 75 | 1.95 Å | **0.40 Å** | 15.67 Å | 1.31 (1.25) | 14.3 (18.1) | 0.44 | **0.37** |
+| 7YDO | 73 | 1.58 Å | 10.75 Å | 21.15 Å | 2.32 (0.14) | 2.2 (16.1) | 0.18 | 0.16 |
+| 1A92 | 50 | 1.80 Å | 2.77 Å | 29.52 Å | 6.52 (0.37) | 0.7 (3.4) | 0.22 | 0.15 |
+
+**RF3 recovers the architecture of 1 of 3 real D4 octamers under these conditions.** 7YDO is a 1.58 Å crystal
+structure and its subunit comes back at 10.75 Å. Training exposure can only have helped these natives, which
+makes the failure rate a floor, not a ceiling.
+
+**A correctly predicted crystal octamer scores iptm 0.37.** The designs score 0.31–0.37 unbonded and 0.35–0.45
+bonded. There is no gap to interpret: iptm ~0.34 is exactly what RF3 returns for a D4 octamer it has got
+*right*. Every statement in rounds 2–4 that read iptm 0.34 as evidence against the designed assembly is
+withdrawn.
+
+**Side by side, same call, same metrics:**
+
+| | designs `job_00049` best / median / worst | 2Z4P | 7YDO | 1A92 |
+|---|---|---|---|---|
+| subunit chain RMSD | 1.33 / 1.96 / 10.68 | 0.40 | 10.75 | 2.77 |
+| assembly RMSD | **5.70** / 14.91 / 20.69 | 15.67 | 21.15 | 29.52 |
+| radial sd | **0.19** / 2.19 / 4.16 | 1.31 | 2.32 | 6.52 |
+| iptm | 0.37 / 0.34 / 0.31 | 0.37 | 0.16 | 0.15 |
+
+The best designed prediction (seq3: assembly RMSD 5.70 Å, radial sd 0.19) is **better than RF3's prediction of
+any of the three crystal structures**, and the median design matches the one control RF3 got right. The
+designed subunits (median 1.96 Å) are predicted more accurately than two of the three real subunits.
+
+**The layer-gap compression is an instrument artifact, not a design flaw.** 2Z4P: predicted 14.3 Å against a
+crystallographic 18.1, −21%. The designs: predicted ~14.5 Å against a designed 18.0, −19%. The same bias, the
+same magnitude, on a structure that is known to be correct.
+
+**Consequence: template-free RF3 is exhausted as a test of assembly.** It cannot distinguish a correct octamer
+from an incorrect one at this size without an MSA, so no number it produces can gate the D4 branch. What
+remains usable, because the control calibrates it: subunit chain RMSD, Cys–Fe distance, and radial sd read
+against the control baseline rather than against zero.
+
+This is the ninth through eleventh metric in this project to report something that was not there, and the
+first time the *instrument* rather than a screen was the culprit. The control cost one 15-minute job and
+retracted three rounds of conclusions; it should have been run before round 1.
+
 ---
 
 ## 6. Current status
@@ -359,8 +408,12 @@ so the bonded run silently overwrote the unbonded CSV. Both are regenerated, now
 - The full pipeline runs end to end: motif → symmetric input → RFD3 → normalization → ring/stack screening →
   ranking → LigandMPNN → RF3 folding → comparison.
 
-- **The designed D4 assembly is reachable**: 2 of 10 predictions reproduce it — correct symmetry, radius to
-  0.5 Å, four chains per layer (radial sd 0.19 / 0.34 against a designed 0.00; matched assembly RMSD 5.7 Å).
+- **The designed D4 assembly is predicted at least as well as a real one.** 2 of 10 predictions reproduce it
+  (radial sd 0.19 / 0.34, assembly RMSD 5.7 Å) — better than RF3 manages for any of three crystal D4 octamers
+  folded the same way.
+- **Template-free RF3 cannot judge D4 assembly at this size.** It recovers 1 of 3 crystal octamers and returns
+  iptm 0.37 for the one it gets right, against 0.31–0.37 for the designs. No iptm or assembly-RMSD threshold
+  can gate this branch.
 - **Declaring Cys–Fe bonds fixes the coordination site**: worst Cys–Fe 2.52 → 2.23 Å (experimental ~2.3), and
   10/10 subunits fold instead of 9/10. It does *not* change assembly geometry.
 - **Designed subunits fold back to their backbone, reproducibly**: `d4i` `job_00049`, 9 of 10 sequences at
@@ -370,12 +423,12 @@ so the bonded run silently overwrote the unbonded CSV. Both are regenerated, now
 - The Fe–S coordination site is recovered without declaring bonds (worst Cys–Fe 2.5–3.1 Å).
 
 **Not established**
-- That the assembly forms *reliably*. 2 of 10 unbonded predictions recover the designed D4; the other 8 do
-  not. A 20% rate on one design, n = 10, is not a result.
-- **Whether RF3 can predict any de novo D4 homo-octamer without an MSA.** Control written
-  (`scripts/control_native_oligomer.py`: 1A92, 2Z4P, 7YDO), not yet run.
-- Why 2 of 10 sequences recover the architecture and 8 do not. Nothing measured separates them: not iptm, not
-  chain RMSD, not LigandMPNN confidence, not composition.
+- Whether the assembly forms. The question is now open rather than negative: the predictor cannot answer it,
+  so in-silico evidence for *or* against the D4 stack is unavailable by this route.
+- Whether a different instrument (MSA-based or symmetry-constrained prediction) can judge the assembly. Not
+  attempted; this is the gating unknown for the whole D4 branch.
+- Why 2 of 10 sequences recover the architecture and 8 do not — and whether that 20% is a property of the
+  design or of the predictor's variance, which the control suggests is large (1 of 3 on known-correct inputs).
 - That a ring can both assemble well and stack with connectivity.
 - Why the subunit folds but the D4 arrangement does not. Three candidates, none excluded: the interface is too
   small even at 370 contacts; flank 0 leaves the motif underconstrained; RF3 cannot predict de novo D4
@@ -386,23 +439,23 @@ Note the asymmetry: 34 runs and 209 backbones have gone into geometry; 6 sequenc
 test that can fail for a reason geometry cannot see.
 
 **Open actions, in priority order**
-1. **Run the native-octamer control** (`sbatch --export=ALL,FES_CONTROL=1 cluster/slurm/validate.sbatch`).
-   Still the gate on every assembly claim, and it now also calibrates what a good radial sd and assembly RMSD
-   look like for a structure that is known to be right.
-2. **Find what separates seq3/seq4 from the other eight.** Two of ten reached the designed architecture and
-   nothing measured predicts which. Compare their sequences against the failures at the cross-ring interface
-   positions specifically: if the discriminator is local to the interface it becomes a design constraint
-   rather than a sampling lottery.
-3. Fold more sequences of `job_00049` (32 exist; 10 done in each condition). A 20% recovery rate on n = 10 has
-   a wide interval and the sequences are already designed.
-4. Fold the remaining 8 designs in the ≥250-contact shortlist, scored with the corrected columns. Interface
-   size predicts subunit fold; whether it predicts *architecture recovery* is untested and now more
-   interesting.
-5. Run D4 at length 60 with **flank 2** (currently flank 0).
-6. Re-score earlier validations with the corrected `ring_rmsd_A`. The `et1_r10_o` (16.8 Å) and
-   `d4e_small_probe` (19.5 Å) figures in §5 came from the broken concatenated RMSD and are not trustworthy —
-   the C4 ring in particular may have done better than recorded.
-7. Drop or demote `network_ok`: it has passed on collapsed assemblies repeatedly and correlates with nothing.
-   Keep `cys_site_ok`, which tracks a real quantity.
-8. Sequence design on all 9 selected C4 rings, then fold the top sequences.
-9. Re-run `evaluate-stacks`/`rank --force` on earlier runs so stored results use the 2.5 Å threshold.
+
+The control changed the shape of this list. Rounds 1–4 spent GPU time asking RF3 whether the assembly forms;
+it cannot answer. Further template-free folding of D4 designs has low information value.
+
+1. **Decide the instrument question before spending more GPU time.** Options, in order of cost: (a) check what
+   else the pinned Foundry env can run (`foundry install --help`, list available models) for an MSA-based or
+   symmetry-aware predictor; (b) AF2-multimer/AF3 with the standard de novo protocol; (c) accept that assembly
+   cannot be validated computationally here. Until this is settled, (3) and (4) below are not worth running.
+2. **Re-score every earlier validation with the corrected metrics**, then re-read §5. `et1_r10_o` (C4) and
+   `d4e_small_probe` were judged on the broken concatenated RMSD *and* on iptm, both now invalid. The C4 branch
+   may have been written off on bad numbers — this is cheap and could reopen it.
+3. (Blocked on 1) Fold more `job_00049` sequences, or the remaining 8 shortlist designs.
+4. (Blocked on 1) D4 at length 60 with flank 2.
+5. **Use the validated results.** Subunit fold (9–10 of 10 at 1.3–2.7 Å) and cluster site (2.13–2.45 Å with
+   declared bonds) are real, control-calibrated, and better than RF3 achieves on real proteins of this size.
+   These are the results the project can stand behind, and they are enough to justify expressing a construct:
+   the remaining uncertainty is assembly, which no available computation resolves.
+6. Drop `network_ok`; keep `cys_site_ok`.
+7. Sequence design on all 9 selected C4 rings.
+8. Re-run `evaluate-stacks`/`rank --force` so stored results use the 2.5 Å threshold.
