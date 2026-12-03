@@ -7,6 +7,13 @@
 # accent: in P1 nothing is predicted, and spending the accent there would make
 # the P2 pair mean less.
 
+# Pin the viewport to the output aspect (3600 x 2400 = 3:2). orient and zoom
+# frame against the viewport, so without this a panel rendered in an
+# interactive window and one rendered with `pymol -cq` (default 640 x 480, 4:3)
+# come out framed differently -- which would break the P2a/P2b pair silently,
+# since both would still look fine on their own.
+viewport 1200, 800
+
 set orthoscopic, 1
 set depth_cue, 0
 set ray_trace_fog, 0
