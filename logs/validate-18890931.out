@@ -1,0 +1,19 @@
+1A92: 8 chains, 50 modelled residues (SEQRES 50), native layer gap 3.4 A, radial sd 0.37 A
+2Z4P: 8 chains, 75 modelled residues (SEQRES 75), native layer gap 18.1 A, radial sd 1.25 A
+7YDO: 8 chains, 73 modelled residues (SEQRES 83), native layer gap 16.1 A, radial sd 0.14 A
+
+3 native octamers -> runs/control_native_d4/rf3_inputs_control.json
+rf3 fold inputs=runs/control_native_d4/rf3_inputs_control.json out_dir=runs/control_native_d4/predictions_control ckpt_path=/scratch/gpfs/JATKINSON/ap4801/foundry_checkpoints/rf3_foundry_01_24_latest_remapped.ckpt skip_existing=True
+
+pdb       res    ptm   iptm  chainRMSD  asmRMSD    gap  radSD   vs native gap/radSD
+1A92       50   0.22   0.15       2.77    41.60    0.7   6.52   3.4 / 0.37
+2Z4P       75   0.44   0.37       0.40    21.81   14.3   1.31   18.1 / 1.25
+7YDO       73   0.18   0.16      10.75    26.79    2.2   2.32   16.1 / 0.14
+
+native iptm: 0.15, 0.16, 0.37  (designed assemblies: 0.34)
+VERDICT: RF3 does not score real D4 octamers above the designs under these conditions.
+         iptm ~0.34 on the designs is then a fact about unaided multi-chain prediction,
+         NOT evidence against the designed assembly. Assembly conclusions are unfounded;
+         judge designs on subunit fold and cluster geometry instead.
+
+wrote docs/analysis/control_native_d4.json
