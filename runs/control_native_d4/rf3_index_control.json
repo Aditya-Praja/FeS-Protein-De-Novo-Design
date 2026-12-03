@@ -1,0 +1,26 @@
+[
+ {
+  "pdb": "1A92",
+  "expected_length": 50,
+  "observed_length": 50,
+  "resolution": 1.8,
+  "native_layer_gap_A": 3.4,
+  "native_radial_sd_A": 0.37
+ },
+ {
+  "pdb": "2Z4P",
+  "expected_length": 75,
+  "observed_length": 75,
+  "resolution": 1.95,
+  "native_layer_gap_A": 18.1,
+  "native_radial_sd_A": 1.25
+ },
+ {
+  "pdb": "7YDO",
+  "expected_length": 83,
+  "observed_length": 73,
+  "resolution": 1.58,
+  "native_layer_gap_A": 16.1,
+  "native_radial_sd_A": 0.14
+ }
+]
