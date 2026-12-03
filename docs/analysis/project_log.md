@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `4bdedd25` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `64fb1c21` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -517,6 +517,48 @@ six controls now measure 0.0–6.5° on their own crystal structures, and the de
 11 of 50 folds keep neighbouring clusters inside the 14 Å electron-transfer cutoff, at 8.0–13.1 Å edge to
 edge. A distorted, puckered ring is not the designed architecture, but on the measure the design exists to
 satisfy, these would still conduct.
+
+### Round 7c — the D4 control re-scored with the corrected metric, and what it does to round 7
+
+The C4 control still has not run: job 18899065 died at `validate.sbatch` line 34 on `FES_RUN_ID`, which sat
+*above* the `FES_CONTROL` early-exit and made the command documented in that file's own header impossible.
+The same branch also ignored `FES_ORDER`, so `FES_ORDER=4` would have run the D4 set anyway. Both fixed.
+
+What was available instead: round 5's three D4 octamer predictions, re-scored with the repaired
+`angular_error()`. No new GPU time, and it tests the fix against real data.
+
+| control | chain RMSD | assembly RMSD | angular error | radial sd | native angular error | pass |
+|---|---|---|---|---|---|---|
+| `1A92` | 2.77 Å | 38.02 Å | 77.7° | 6.52 (native 0.37) | 1.5° | no |
+| `2Z4P` | **0.40 Å** | 21.81 Å | **18.8°** | 1.31 (native 1.25) | 6.5° | no |
+| `7YDO` | 10.75 Å | 26.79 Å | 58.6° | 2.32 (native 0.14) | 0.7° | no |
+
+**0 of 3, against the pre-registered 2 of 3.** Stricter than round 5's "1 of 3", because that reading used
+chain RMSD alone; adding the angular criterion fails the one octamer that previously passed. The round-5
+verdict stands and hardens: RF3 cannot be used to judge a D4 assembly MSA-free and template-free.
+
+#### This substantially reinterprets round 7
+
+`2Z4P` is the important row. RF3 reproduces its subunit at **0.40 Å** — near-perfect — and still misses the
+ring angular spacing by **18.8°** on an experimentally determined crystal structure whose own angular error
+is 6.5°. The et1 C4 designs measured 22–30°. So the angular distortion reported in round 7 is **not clearly
+distinguishable from RF3's own error floor on verified crystal structures**, and most of it is likely
+instrumental rather than a property of the designs.
+
+That is the third time an assembly-level conclusion in this project has turned out to be about the predictor.
+The round-7 text already withheld the design-versus-predictor call pending a control; this is the evidence,
+and it points at the predictor.
+
+Two limits on how far this carries:
+- It is measured at **8 chains, not 4.** The C4 control remains the direct test, and 4 chains is half the
+  chain-pairing problem, so RF3 may well do better there.
+- It does not explain the **pucker**. The et1 predictions are 3.5–14.5 Å out of plane against a designed
+  0.0 Å, and `1A92`'s prediction has radial sd 6.52 against a native 0.37 — so radial and axial distortion
+  are both large on crystal structures too, but no native here is a flat ring to compare pucker against.
+  The C4 controls (`1T1D`, `1QDV`, `1NC7`: native gap 0.0–0.5 Å) are the first flat references in the project.
+
+Assembly RMSD on crystal structures is 21.8–38.0 Å, which closes that metric out for good.
+
 
 ## 6. Current status
 

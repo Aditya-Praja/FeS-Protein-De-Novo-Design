@@ -31,7 +31,9 @@
 #SBATCH --error=logs/validate-%j.err
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
-: "${FES_RUN_ID:?Set FES_RUN_ID}"
+# FES_RUN_ID is required only for the design path. The control has no run id, so this check must come
+# AFTER the control branch below -- it sat here and made the documented FES_CONTROL=1 command impossible
+# (job 18899065 died on it).
 # Default to the conda env active at submit time: being inside it does not set RFD3_ENV, and
 # configs/cluster/della.env names a different env (rfd3_fix) than the pinned one. The rf3 check
 # below catches a wrong guess straight away, so the fallback cannot silently use the wrong env.
@@ -40,12 +42,17 @@ cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
 [[ -x "$RFD3_ENV/bin/rf3" ]] || { echo "No rf3 CLI in $RFD3_ENV" >&2; exit 2; }
 export PATH="$RFD3_ENV/bin:$PATH"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
-# The native-octamer control is a different script with no run id: it answers whether RF3 can score any
-# real D4 octamer under these conditions, so it must run the same `rf3 fold` call and then stop.
+# The native-oligomer control is a different script with no run id: it answers whether RF3 can recover any
+# real assembly of this symmetry under these conditions, so it must run the same `rf3 fold` call and stop.
+# FES_ORDER selects the branch: 4 for the C4 ring controls, 8 for the D4 octamers. It was ignored here
+# before, so FES_ORDER=4 silently ran the D4 set.
+# Natives must already be cached: compute nodes have no outbound DNS. On a login node, first run
+#   python scripts/control_native_oligomer.py --order 4 --prepare-only
 if [[ -n "${FES_CONTROL:-}" ]]; then
-    python scripts/control_native_oligomer.py
+    python scripts/control_native_oligomer.py --order "${FES_ORDER:-8}" --engine "${FES_ENGINE:-rf3}"
     exit $?
 fi
+: "${FES_RUN_ID:?Set FES_RUN_ID}"
 context="${FES_CONTEXT:-ring}"
 args=(--run-id "$FES_RUN_ID" --top "${FES_TOP:-4}" --context "$context" --order "${FES_ORDER:-4}")
 # Plain `[[ ... ]] && args+=(...)` under `set -e` is a trap: the list returns non-zero when the test fails.

@@ -265,6 +265,12 @@ def main():
     inputs_path.write_text(json.dumps(entries, indent=1))
     (RUN / "rf3_index_control.json").write_text(json.dumps(index, indent=1))
     predictions = RUN / "predictions_control"
+    # Round 5's D4 predictions predate the per-engine run directories. Score them where they are rather
+    # than make the user re-run 3 octamer folds to apply a corrected metric.
+    legacy = Path("runs", "control_native_d4", "predictions_control")
+    if args.engine == "rf3" and not predictions.is_dir() and legacy.is_dir():
+        print(f"using existing predictions at {legacy}")
+        predictions = legacy
     print(f"\n{len(entries)} native {symbol} {args.order}-mers -> {inputs_path}")
 
     if not args.compare_only:

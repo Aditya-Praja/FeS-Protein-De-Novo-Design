@@ -1,0 +1,47 @@
+[
+ {
+  "pdb": "1A92",
+  "residues": 50,
+  "ptm": 0.21749891340732574,
+  "iptm": 0.14885884523391724,
+  "chain_rmsd_A": 2.77,
+  "assembly_rmsd_A": 38.02,
+  "layer_gap_A": 0.7,
+  "radial_sd_A": 6.52,
+  "angle_err_deg": 77.7,
+  "native_layer_gap_A": 3.4,
+  "native_radial_sd_A": 0.37,
+  "native_angle_err_deg": 1.5,
+  "passes": false
+ },
+ {
+  "pdb": "2Z4P",
+  "residues": 75,
+  "ptm": 0.4394572377204895,
+  "iptm": 0.36693018674850464,
+  "chain_rmsd_A": 0.4,
+  "assembly_rmsd_A": 21.81,
+  "layer_gap_A": 14.3,
+  "radial_sd_A": 1.31,
+  "angle_err_deg": 18.8,
+  "native_layer_gap_A": 18.1,
+  "native_radial_sd_A": 1.25,
+  "native_angle_err_deg": 6.5,
+  "passes": false
+ },
+ {
+  "pdb": "7YDO",
+  "residues": 73,
+  "ptm": 0.1789647936820984,
+  "iptm": 0.15669159591197968,
+  "chain_rmsd_A": 10.75,
+  "assembly_rmsd_A": 26.79,
+  "layer_gap_A": 2.2,
+  "radial_sd_A": 2.32,
+  "angle_err_deg": 58.6,
+  "native_layer_gap_A": 16.1,
+  "native_radial_sd_A": 0.14,
+  "native_angle_err_deg": 0.7,
+  "passes": false
+ }
+]
