@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `6bffe1a8` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `e39d1f32` (2026-12-03). 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -271,6 +271,31 @@ Caveats: two designs, two sequences each. A 2-point trend cannot be given a corr
 things besides interface size. The result licenses spending GPU time on the high-contact shortlist; it does not
 yet establish the mechanism.
 
+### Validation round 3: ten sequences of `job_00049` — the fold replicates, the assembly never does
+
+`FES_TOP=10`, same design, same conditions. `skip_existing=True` reused seq0–1, so 8 were new.
+
+| metric | result over 10 sequences |
+|---|---|
+| chain RMSD | **9 of 10 between 1.33 and 2.54 Å**, median 1.96 Å; one outlier at 10.68 Å |
+| iptm | 0.31–0.37, median 0.345 — **spread of 0.06 across ten sequences** |
+| ring RMSD | 22.2–26.7 Å |
+| worst Cys–Fe | 2.42–3.05 Å; `cys_site_ok` in 9 of 10 |
+
+**The subunit fold is a property of the design, not a lucky sequence.** A 90% hit rate at under 2.6 Å, from
+sequence alone with no template, is the strongest positive result in the project.
+
+**The assembly failure is equally reproducible, and now decoupled from sequence quality.** Ten sequences, nine
+of them folding their subunit to ~2 Å, all give iptm 0.31–0.37 and ring RMSD >22 Å. Chain RMSD does not predict
+iptm (Spearman −0.33, p = 0.35; −0.26 over the nine folded). So the assembly failure is *not* caused by poor
+sequences — it is a property of the geometry, the D4 route, or the predictor. Those three are still not
+distinguished, and distinguishing them is now the critical path.
+
+LigandMPNN `confidence` ranked the ten in the right direction (Spearman −0.60 against chain RMSD, p = 0.06;
+−0.52 over the nine folded, p = 0.15). Not significant, and it takes only three distinct values across the ten,
+so it cannot be used for ranking — but unlike the across-design case, it is not pointing the wrong way.
+`network_ok` was True for 6 of 10 with no relation to any other column; still unusable.
+
 ---
 
 ## 6. Current status
@@ -285,38 +310,43 @@ yet establish the mechanism.
 - The full pipeline runs end to end: motif → symmetric input → RFD3 → normalization → ring/stack screening →
   ranking → LigandMPNN → RF3 folding → comparison.
 
-- **A designed subunit folds back to its backbone**: `d4i` `job_00049` seq0, 1.33 Å chain RMSD, template-free.
+- **Designed subunits fold back to their backbone, reproducibly**: `d4i` `job_00049`, 9 of 10 sequences at
+  1.33–2.54 Å chain RMSD (median 1.96), template-free. Sequence design is a solved step for this design.
 - **Cross-ring interface size predicts subunit foldability** (370 contacts → 1.33 Å; 124 → 8.65 Å), on a
   criterion set before the test. The patched screen measures something real.
 - The Fe–S coordination site is recovered without declaring bonds (worst Cys–Fe 2.5–3.1 Å).
 
 **Not established**
-- That any *assembly* forms. All six sequences folded so far give iptm 0.26–0.38 and ring RMSD 17–26 Å.
+- That any *assembly* forms. All 14 sequences folded give iptm 0.26–0.38 and ring RMSD 17–27 Å. Over the ten
+  `job_00049` sequences iptm varies by only 0.06 while chain RMSD varies 8×, so assembly failure is independent
+  of sequence quality.
+- **Whether RF3 can predict any de novo D4 homo-octamer without an MSA.** This is untested, and until it is,
+  iptm 0.34 cannot be attributed to the design rather than the instrument.
 - That a ring can both assemble well and stack with connectivity.
-- Why the subunit folds but the D4 arrangement does not. Candidates: the interface is too small even at 370
-  contacts; flank 0 leaves the motif underconstrained; RF3 cannot predict de novo D4 oligomers without an MSA.
-  These are not currently distinguished.
+- Why the subunit folds but the D4 arrangement does not. Three candidates, none excluded: the interface is too
+  small even at 370 contacts; flank 0 leaves the motif underconstrained; RF3 cannot predict de novo D4
+  oligomers without an MSA.
 - Anything about expression, cluster binding in vitro, conductivity or self-assembly. No experiment has been done.
 
 Note the asymmetry: 34 runs and 209 backbones have gone into geometry; 6 sequences have gone into the only
 test that can fail for a reason geometry cannot see.
 
 **Open actions, in priority order**
-1. Fold more sequences of `job_00049` — it has 32, of which 2 are done. If 1–2 Å chain RMSD holds across
-   ~10, the fold is a property of the design; if seq0 was luck, that is worth knowing before anything is built
-   on it. Cheapest decisive experiment available (`FES_TOP=10`, `FES_DESIGNS=job_00049`).
-2. Fold the rest of the ≥250-contact shortlist (9 designs). The interface-size result predicts these fold; a
-   pass rate over 9 designs turns a 2-point trend into a finding.
-3. Re-fold `job_00049` with `FES_BOND_CYS=1`. The subunit is good and the assembly is not, so the question is
-   whether declaring Cys–Fe coordination pulls the eight chains into register. This is the one cheap handle on
-   the assembly failure.
-4. Run D4 at length 60 with **flank 2** (currently flank 0). Flank 2 gave better-assembled C4 rings; if it also
-   raises iptm, the motif constraint was the limit.
-5. At every gate, check predicted **radial sd** and **layer gap** on the smallest-variance axis alongside
-   plddt/ptm/iptm/RMSD. Add this to `compare_predictions.py` rather than computing it ad hoc — `network_ok` has
-   now passed on a collapsed assembly twice.
-6. Decide the fallback: if iptm stays below ~0.4 across the full shortlist *and* with bonded Cys *and* at
-   flank 2, D4 assembly is not reachable by this route, and the move is a C4 ring with a thicker subunit —
-   which is now more attractive, because a 1.33 Å subunit means the sequence-design half of the pipeline works.
+1. **Positive control on the predictor.** Fold a *native* symmetric homo-oligomer of similar size through this
+   exact pipeline — same `rf3 fold` call, no MSA, no template — and read its iptm. If a real D4 octamer also
+   comes back at 0.3, then iptm 0.34 is a statement about RF3's unaided multi-chain prediction, not about the
+   design, and every assembly conclusion in this log is unfounded. This is cheap, and it is the project's ninth
+   metric-validation problem: eight metrics have already reported success or failure that was not there.
+2. Re-fold `job_00049` with `FES_BOND_CYS=1`, into a **separate output directory** (`skip_existing=True` would
+   otherwise skip every structure and silently return the unbonded results). The one cheap handle on assembly.
+3. Fold the rest of the ≥250-contact shortlist (8 remaining designs). Tests whether the 1–2.5 Å subunit fold is
+   specific to `job_00049` or general to high-contact designs. Note this tests *subunit* fold; on current
+   evidence it will not move iptm.
+4. Run D4 at length 60 with **flank 2** (currently flank 0). Flank 2 gave better-assembled C4 rings.
+5. Add predicted **radial sd** and **layer gap** (smallest-variance centroid axis) to `compare_predictions.py`,
+   and drop or demote `network_ok`, which has now passed on collapsed assemblies three times.
+6. Decide the fallback: if actions 1–4 leave iptm below ~0.4, D4 assembly is not reachable by this route. The
+   C4-with-thicker-subunit fallback is now substantially more attractive, because a reproducible ~2 Å subunit
+   means the sequence-design half of the pipeline is working.
 7. Sequence design on all 9 selected C4 rings, then fold the top sequences.
 8. Re-run `evaluate-stacks`/`rank --force` on earlier runs so stored results use the 2.5 Å threshold.

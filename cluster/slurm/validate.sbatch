@@ -43,7 +43,7 @@ args=(--run-id "$FES_RUN_ID" --top "${FES_TOP:-4}" --context "$context" --order 
 # Plain `[[ ... ]] && args+=(...)` under `set -e` is a trap: the list returns non-zero when the test fails.
 if [[ -n "${FES_STAGE:-}" ]]; then args+=(--stage "$FES_STAGE"); fi
 if [[ -n "${FES_DESIGNS:-}" ]]; then args+=(--designs "$FES_DESIGNS"); fi
-if [[ -n "${FES_BOND_CYS:-}" ]]; then args+=(--bond-cys); fi
+if [[ -n "${FES_BOND_CYS:-}" ]]; then args+=(--bond-cys); context="${context}_bonded"; fi
 
 python scripts/cluster/validate_designs.py "${args[@]}"
 python scripts/compare_predictions.py --run-id "$FES_RUN_ID" --context "$context"

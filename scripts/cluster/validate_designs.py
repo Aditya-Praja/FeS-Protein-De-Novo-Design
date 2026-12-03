@@ -114,10 +114,14 @@ if not entries:
 
 out = Path("runs", args.run_id, "validation")
 out.mkdir(parents=True, exist_ok=True)
-inputs_path, index_path = out / f"rf3_inputs_{args.context}.json", out / f"rf3_index_{args.context}.json"
+# A bonded run must not share a directory with an unbonded one: rf3 is called with skip_existing=True,
+# so it would skip every structure by name and the comparison would re-read the unbonded results.
+tag = f"{args.context}_bonded" if args.bond_cys else args.context
+inputs_path, index_path = out / f"rf3_inputs_{tag}.json", out / f"rf3_index_{tag}.json"
 inputs_path.write_text(json.dumps(entries, indent=1))
 index_path.write_text(json.dumps(index, indent=1))
-print(f"{len(entries)} sequences from {len(candidates)} designs -> {inputs_path}")
+print(f"{len(entries)} sequences from {len(candidates)} designs -> {inputs_path}"
+      + ("  [Cys-Fe bonds declared]" if args.bond_cys else ""))
 if args.prepare_only:
     sys.exit(0)
 
@@ -167,7 +171,7 @@ if not checkpoint or not Path(checkpoint).is_file():
 print(f"RF3 checkpoint: {checkpoint}", flush=True)
 if not shutil.which("rf3"):
     sys.exit("`rf3` not on PATH. Activate the pinned RFD3 environment")
-predictions = out / f"predictions_{args.context}"
+predictions = out / f"predictions_{tag}"
 command = ["rf3", "fold", f"inputs={inputs_path}", f"out_dir={predictions}",
            f"ckpt_path={checkpoint}", "skip_existing=True"]
 print(" ".join(command), flush=True)
