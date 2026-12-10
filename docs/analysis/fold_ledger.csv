@@ -1,0 +1,9 @@
+cohort,run_id,tag,symmetry,n_chains,r_ring_A,layer_gap_A,subunit_len,designs_generated,designs_folded,sequences_folded,folds_scored,pass_chain_lt_4.6,pass_chain_lt_3.0,pass_all_three,prereg_pass,source_log
+design,et1_r10_o,ring,C4,4,10.0,,100,5,5,50,50,14,4,5,,logs/validate-18897454.out
+design,et1_r10_o,ring_deep,C4,4,10.0,,100,5,1,32,32,20,13,10,,logs/validate-18901060.out
+design,d4i_g14_len60_scale,assembly,D4,8,11.0,14.0,60,50,1,10,10,9,9,4,,logs/validate-18888972.out
+design,d4i_g14_len60_scale,assembly_bonded,D4,8,11.0,14.0,60,50,1,10,10,10,10,4,,logs/validate-18889717.out
+design,d4i_g14_len60_scale,assembly_shortlist,D4,8,11.0,14.0,60,50,8,24,24,8,5,3,,logs/validate-18901057.out
+design,d4e_small_probe,assembly,D4,8,11.0,14.0,40,1,1,1,1,1,0,0,,logs/local_d4_probe.log
+control,control_native_c4_rf3,control,C4,4,,,99-110,,3,3,3,0,0,0,0 of 3,logs/validate-18899759.out
+control,control_native_d4,control,D4,8,,,50-75,,3,3,3,2,2,0,0 of 3,logs/validate-18890931.out + project_log.md round 7c
