@@ -7,3 +7,7 @@ design,d4i_g14_len60_scale,assembly_shortlist,D4,8,11.0,14.0,60,50,8,24,24,8,5,3
 design,d4e_small_probe,assembly,D4,8,11.0,14.0,40,1,1,1,1,1,0,0,,logs/local_d4_probe.log
 control,control_native_c4_rf3,control,C4,4,,,99-110,,3,3,3,0,0,0,0 of 3,logs/validate-18899759.out
 control,control_native_d4,control,D4,8,,,50-75,,3,3,3,2,2,0,0 of 3,logs/validate-18890931.out + project_log.md round 7c
+control,et1_r10_o,ring_deep_scramble,C4,4,10.0,,100,,3,6,6,0,0,0,n/a,logs/scramble-JOBID.out
+control,et1_r10_o,ring_deep_scramblefix,C4,4,10.0,,100,,3,3,3,0,0,0,n/a,logs/scramble-JOBID.out
+control,d4i_g14_len60_scale,assembly_shortlist_scramble,D4,8,11.0,14.0,60,,3,6,6,0,0,0,n/a,logs/scramble-JOBID.out
+control,d4i_g14_len60_scale,assembly_shortlist_scramblefix,D4,8,11.0,14.0,60,,3,3,3,0,0,0,n/a,logs/scramble-JOBID.out

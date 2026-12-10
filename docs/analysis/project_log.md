@@ -1,6 +1,6 @@
 # Fe–S wire design: debugging log, experiments and status
 
-State of the repository as of commit `14a8abda` (2026-12-03), after validation round 9. 209 RFdiffusion3 backbones across 34 runs.
+State of the repository as of commit `edfa0be4` (2026-12-10), after validation round 10. 209 RFdiffusion3 backbones across 34 runs.
 Everything below is backbone/assembly **geometry** except the final validation section. Regenerate the tables
 with the scripts named in each section.
 
@@ -726,6 +726,74 @@ tracks how well the chain itself is predicted, which for an idealised de novo se
 
 Note also that all 32 designed sequences exceed all three native controls on iptm (0.28–0.43 vs 0.12–0.17),
 so round 8's "designs beat natives" holds across the whole sequence set, not just the best one.
+
+### Round 10 — the scrambled-sequence control: the chain-RMSD result survives its hardest test
+
+The one experiment that could have voided the project's main result. Every validation run hands RF3 n
+identical chains plus the Fe2S2 composition and asks whether the prediction returns to the designed ring. A
+prediction at 1 A is evidence about the design only if the same call does **not** return 1 A for a sequence
+with the same composition and the same symmetry but no designed fold. Nothing before round 10 tested that.
+
+`scripts/control_scramble.py` rewrites an existing `rf3_inputs_<tag>.json` in place of its sequences only,
+so the control differs from the real run in the sequence and nothing else: same chain count, same ligand
+chains, same CCD code, same checkpoint, same fold call, same scoring path. Sources were the project's
+**best** sequences, because those carry the claims. Thresholds were fixed before folding, in the module
+docstring and `cluster/slurm/scramble.sbatch`.
+
+| arm | n | min | median | max |
+|---|---|---|---|---|
+| `c4_shuffle` | 6 | 10.89 | 14.57 | 38.34 |
+| `c4_fixcys` | 3 | 11.14 | 11.59 | 12.31 |
+| `d4_shuffle` | 6 | 8.86 | 10.88 | 13.24 |
+| `d4_fixcys` | 3 | 9.61 | 11.06 | 11.48 |
+| **pooled** | **18** | **8.86** | **11.52** | **38.34** |
+
+**CLEARED, and past what the rule required.** The threshold was set on the median; the entire distribution
+clears it. The single best scramble, 8.86 A, is still above the 8 A line, and **0 of 18** came under the
+4.6 A design criterion.
+
+**Complete separation.** Designs 1.04-2.24 A; scrambles 8.86-38.34 A; 6.62 A of empty space between the
+worst design and the best scramble. Mann-Whitney U = 0, p = 7.4e-6, the exact floor for complete separation
+at these group sizes.
+
+Because the 18 scrambles nest within 6 source sequences, the honest test is paired by source. All 6 pairs
+move the same way:
+
+| source | designed | scramble median | gap |
+|---|---|---|---|
+| C4 `seq18` | 1.05 | 14.27 | +13.22 |
+| C4 `seq4` | 2.10 | 12.31 | +10.21 |
+| C4 `seq21` | 2.24 | 13.75 | +11.51 |
+| D4 `seq0` | 1.46 | 11.08 | +9.62 |
+| D4 `seq1` | 1.04 | 9.61 | +8.57 |
+| D4 `seq2` | 1.31 | 11.06 | +9.75 |
+
+Wilcoxon signed-rank W = 0, p = 0.0156, the minimum attainable at n = 6. Median paired gap +9.98 A. So it
+holds without pseudoreplication, and at both symmetries independently.
+
+#### Holding the cysteines does not rescue it
+
+The sharper question, answered cleanly. With all four Cys left exactly where the design put them and the
+declared Cys-Fe bonds preserved, scrambles still land at 9.61-12.31 A (median 11.31 A) against full
+shuffles at 12.39 A -- no detectable difference (Mann-Whitney p = 0.49).
+
+**Cys spacing plus symmetry is not what produces the result; the designed fold is.** That removes the most
+plausible alternative explanation for every chain-RMSD number in this project.
+
+#### What it licenses, and what it does not
+
+Chain RMSD is a design-specific signal, not an artefact of the input shape. The figures resting on it stand:
+20 of 32 under 4.6 A on the C4 tetramer (best 1.05 A), `job_00030` at 1.04-1.46 A, and designs-beat-natives
+at ~100 residues. The subunit criterion is now two-sided in the direction that matters: `2Z4P` shows it can
+pass on an experimental structure (0.40 A), the native tetramers show it can fail (12-16 A), and the
+scrambles show it does not pass for composition-matched noise (8.86-38.34 A).
+
+It says nothing about assembly, which stays disqualified. It says nothing about whether any of these
+proteins folds, binds a cluster or conducts in reality. And the margin is measured at the top of the
+distribution, not at the median design (3.59 A across all 32).
+
+Outstanding and free: the scored CSVs also carry `cys_fe_A` and `cluster_edge_A`, so whether the scrambles
+additionally broke the cluster site is already recorded and has not been read.
 
 ## 6. Current status
 
