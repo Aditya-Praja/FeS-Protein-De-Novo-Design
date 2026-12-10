@@ -818,13 +818,20 @@ The scored CSVs carried `cys_fe_A` and `cluster_edge_A` all along. Read out (n =
 
 | metric | designs | scrambles | pass rate, designs vs scrambles | AUC | scrambles inside the design range |
 |---|---|---|---|---|---|
-| `chain_rmsd_A` | 1.04-11.16 | 8.86-38.34 | 44/56 vs 0/18 (< 4.6 A) | **0.971** | 8/18 |
+| `chain_rmsd_A` | 1.04-11.16 | 8.86-38.34 | 28/56 vs 0/18 (< 4.6 A) | **0.971** | 8/18 |
 | `plddt` | 0.65-0.79 | 0.65-0.70 | -- | 0.928 | 18/18 |
 | `iptm` | 0.24-0.43 | 0.25-0.30 | -- | 0.818 | 18/18 |
 | `cys_fe_A` | 2.41-5.99 | 1.95-5.93 | 28/56 vs 3/18 (< 2.8 A) | 0.734 | 16/18 |
 | `cluster_edge_A` | 10.0-29.3 | 9.0-41.0 | 28/56 vs 3/18 (< 14 A) | 0.712 | 14/18 |
 
-**All three criteria at once: 13 of 56 designs (23%) and 0 of 18 scrambles.** That is the result. Taken
+**All three criteria at once: 13 of 56 designs (23%) and 0 of 18 scrambles.** That is the result.
+
+Those counts reconcile with `fold_ledger.csv` by construction: `ring_deep` 20/13/10 and `assembly_shortlist`
+8/5/3 give 28 at < 4.6 A and 13 on all three. Three separate figures live close together here and have been
+confused once already in this log -- **28** of 56 pass any one given criterion (each of the three, as it
+happens, a coincidence confirmed against unique design+seq keys; the passing sets differ, pairwise overlaps
+17/18/18), **13** pass all three, and **44** pass at least one. Only the 28 and the 13 are pass rates; 44 is
+a union and is not a pass count. Taken
 singly the cluster criteria are weak discriminators -- AUC 0.71-0.73, with 14-16 of 18 scrambles inside the
 design range -- and a scramble beat every design on each of them (`cys_fe` 1.95 A against a design minimum
 of 2.41 A; edge 9.0 A against 10.0 A). Neither is a design-specific signal on its own.
