@@ -1,0 +1,62 @@
+[
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4__scramble0",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 4,
+  "header": "scramble mode=shuffle seed=0 of 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4",
+  "subunit_length": 100,
+  "confidence": NaN,
+  "scramble_of": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4",
+  "scramble_mode": "shuffle"
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4__scramble1",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 4,
+  "header": "scramble mode=shuffle seed=0 of 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4",
+  "subunit_length": 100,
+  "confidence": NaN,
+  "scramble_of": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq4",
+  "scramble_mode": "shuffle"
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18__scramble0",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 18,
+  "header": "scramble mode=shuffle seed=0 of 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18",
+  "subunit_length": 100,
+  "confidence": NaN,
+  "scramble_of": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18",
+  "scramble_mode": "shuffle"
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18__scramble1",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 18,
+  "header": "scramble mode=shuffle seed=0 of 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18",
+  "subunit_length": 100,
+  "confidence": NaN,
+  "scramble_of": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq18",
+  "scramble_mode": "shuffle"
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21__scramble0",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 21,
+  "header": "scramble mode=shuffle seed=0 of 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21",
+  "subunit_length": 100,
+  "confidence": NaN,
+  "scramble_of": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21",
+  "scramble_mode": "shuffle"
+ },
+ {
+  "name": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21__scramble1",
+  "design": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0",
+  "rank": 21,
+  "header": "scramble mode=shuffle seed=0 of 9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21",
+  "subunit_length": 100,
+  "confidence": NaN,
+  "scramble_of": "9b3776015df9_job_00002_job_00002_et1_r10_o_0_model_0__seq21",
+  "scramble_mode": "shuffle"
+ }
+]

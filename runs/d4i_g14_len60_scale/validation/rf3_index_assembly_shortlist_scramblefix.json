@@ -1,0 +1,32 @@
+[
+ {
+  "name": "job_00030__seq0__scramblefix",
+  "design": "job_00030",
+  "rank": 0,
+  "header": "scramble mode=fix-cys seed=0 of job_00030__seq0",
+  "subunit_length": 60,
+  "confidence": NaN,
+  "scramble_of": "job_00030__seq0",
+  "scramble_mode": "fix-cys"
+ },
+ {
+  "name": "job_00030__seq1__scramblefix",
+  "design": "job_00030",
+  "rank": 1,
+  "header": "scramble mode=fix-cys seed=0 of job_00030__seq1",
+  "subunit_length": 60,
+  "confidence": NaN,
+  "scramble_of": "job_00030__seq1",
+  "scramble_mode": "fix-cys"
+ },
+ {
+  "name": "job_00030__seq2__scramblefix",
+  "design": "job_00030",
+  "rank": 2,
+  "header": "scramble mode=fix-cys seed=0 of job_00030__seq2",
+  "subunit_length": 60,
+  "confidence": NaN,
+  "scramble_of": "job_00030__seq2",
+  "scramble_mode": "fix-cys"
+ }
+]
