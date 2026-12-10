@@ -122,9 +122,15 @@ columns are zero by design: that is the result.
 | `assembly_shortlist_scramblefix` | D4 | 3 | 3 | 9.61 | 11.06 | 11.48 | 0 |
 | **pooled** | both | 6 | **18** | **8.86** | **11.52** | **38.34** | **0** |
 
-Their 6 source sequences fold at 1.04-2.24 A. Complete separation, 6.62 A of empty space between the worst
-design and the best scramble. Paired by source, all 6 pairs move the same way: Wilcoxon W = 0, p = 0.0156,
-median gap +9.98 A.
+Their 6 source sequences fold at 1.04-2.24 A: 6.62 A of empty space between the worst source design and
+the best scramble. Paired by source, all 6 pairs move the same way: Wilcoxon W = 0, p = 0.0156, median gap
++9.98 A.
+
+Scoped against the **full** design distribution, separation is conditional on the criterion rather than
+complete. The C4 32-fold maximum is 11.16 A, above the 8.86 A scramble minimum, so 9 of 56 design folds
+fall inside the scramble range -- all 9 already reported as failures. Since the criterion is 4.6 A and the
+scramble minimum is 8.86 A, **every passing design is separated from every scramble by at least 4.26 A**.
+All 56 designs vs all 18 scrambles: U = 30, p = 1.2e-9, AUC = 0.029.
 
 These 18 folds are a **control**, not design validation, so they are excluded from the design denominators
 above. Scored folds in all: 127 design + 18 scramble + 6 native = **151**.

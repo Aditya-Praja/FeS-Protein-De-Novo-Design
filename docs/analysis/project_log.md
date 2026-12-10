@@ -752,9 +752,25 @@ docstring and `cluster/slurm/scramble.sbatch`.
 clears it. The single best scramble, 8.86 A, is still above the 8 A line, and **0 of 18** came under the
 4.6 A design criterion.
 
-**Complete separation.** Designs 1.04-2.24 A; scrambles 8.86-38.34 A; 6.62 A of empty space between the
-worst design and the best scramble. Mann-Whitney U = 0, p = 7.4e-6, the exact floor for complete separation
-at these group sizes.
+**Separation, correctly scoped.** Against the six source sequences: designs 1.04-2.24 A, scrambles
+8.86-38.34 A, 6.62 A of empty space, Mann-Whitney U = 0, p = 7.4e-6 (the exact floor at these group sizes).
+
+Against the **full** design distribution it narrows, and this was checked rather than assumed. The maximum
+of the 32-fold C4 set is 11.16 A, *above* the 8.86 A scramble minimum, so 3 of 32 C4 and 6 of 24 D4 folds
+fall inside the scramble range. Pooled: 9 of 56.
+
+What survives is better stated conditionally on the criterion. The scramble minimum is 8.86 A and the
+design criterion is 4.6 A, so **every design that passes the criterion is separated from every scramble by
+at least 4.26 A**, and all 9 overlapping folds are ones the project already reports as failures. Against
+the C4 arm's own scramble minimum (10.89 A) only 1 of 32 designs overlaps, 31 of 32. At distribution level,
+all 56 designs vs all 18 scrambles: U = 30, p = 1.2e-9, AUC = 0.029, so a randomly chosen design folds
+better than a randomly chosen scramble 97.1% of the time.
+
+Do not write "complete separation" unqualified. The form that holds:
+
+> No scramble came within 4.26 A of the 4.6 A design criterion, so every fold the project counts as a pass
+> is separated from composition-matched noise. Nine of 56 designs fall inside the scramble range; all nine
+> are folds already reported as failures.
 
 Because the 18 scrambles nest within 6 source sequences, the honest test is paired by source. All 6 pairs
 move the same way:
@@ -794,6 +810,32 @@ distribution, not at the median design (3.59 A across all 32).
 
 Outstanding and free: the scored CSVs also carry `cys_fe_A` and `cluster_edge_A`, so whether the scrambles
 additionally broke the cluster site is already recorded and has not been read.
+
+#### Architecture consequence: the C4 tetramer is now the lead
+
+Not a new experiment, just the existing geometry read against the Moser-Dutton distance coefficient of
+0.6 decades/A (1.67 A per tenfold).
+
+| hop | edge | share of the 14 A budget | margin | rate vs C4 d_in |
+|---|---|---|---|---|
+| C4 tetramer, `d_in` | 11.30 A | 81% | 2.70 A | reference |
+| D4 octamer, `d_cross` | 11.62 A | 83% | 2.38 A | 1.6x slower |
+| D4 octamer, `d_in` | 13.57 A | **97%** | **0.43 A** | **23.0x slower** |
+
+Which hop limits the D4 depends on the path. A two-layer stack used only to demonstrate stacking involves a
+single cross-ring transfer, limiting hop 11.62 A, penalty 1.6x -- negligible. Any path visiting all eight
+clusters must use in-ring hops, so 13.57 A governs and the penalty is 23x; in a chain the slowest hop sets
+throughput.
+
+The margin is the sharper argument. At 0.43 A of headroom a 1 A backbone fluctuation puts the D4 in-ring
+hop at 14.57 A, outside the cutoff. The same fluctuation leaves the C4 hop at 12.30 A, still 1.70 A inside.
+
+With "D4 beats C4" withdrawn (round 7), the C4 tetramer now leads on fold recovery, hopping rate and
+geometric robustness. **Present C4 as the lead architecture and D4 as the stacking experiment, and state
+the trade-off explicitly.** Dependency: the 1.67 A/decade constant is still unverified against the Page et
+al. body; the conclusion is robust to it (beta = 1.4 A^-1 gives 24x) but the figure should not be printed
+until checked.
+
 
 ## 6. Current status
 
