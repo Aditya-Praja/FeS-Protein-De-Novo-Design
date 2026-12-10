@@ -7,6 +7,8 @@
 # folds and scores. Submit from the repo root, with the pinned RFD3 env active:
 #
 #   sbatch cluster/slurm/scramble.sbatch
+# If no conda env is active at submit time, pass it explicitly (job 19326078 died on exactly this):
+#   sbatch --export=ALL,RFD3_ENV=$HOME/.conda/envs/rfd3_pinned cluster/slurm/scramble.sbatch
 #
 # One arm only: FES_ARM=c4_shuffle | c4_fixcys | d4_shuffle | d4_fixcys
 #   sbatch --export=ALL,FES_ARM=c4_shuffle cluster/slurm/scramble.sbatch
@@ -30,9 +32,38 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the project root}"
 
+# Env discovery. $RFD3_ENV wins, then the env active at submit time, then a scan for an env that actually
+# carries the rf3 CLI. The scan exists because `sbatch` with no active conda env leaves CONDA_PREFIX empty
+# and the job dies on line 1 of real work (job 19326078). Do NOT source configs/cluster/della.env to fix
+# that: it names rfd3_fix, not the pinned env, and would silently fold with different weights.
+# An env literally named *pinned* is preferred over any other match, for the same reason.
 : "${RFD3_ENV:=${CONDA_PREFIX:-}}"
-: "${RFD3_ENV:?Set RFD3_ENV to the pinned inference environment, or activate it before submitting}"
-[[ -x "$RFD3_ENV/bin/rf3" ]] || { echo "No rf3 CLI in $RFD3_ENV" >&2; exit 2; }
+if [[ -z "${RFD3_ENV}" || ! -x "${RFD3_ENV}/bin/rf3" ]]; then
+    candidates=()
+    for root in "$HOME/.conda/envs" "$HOME/miniconda3/envs" "$HOME/anaconda3/envs" \
+                "$HOME/miniforge3/envs" "${CONDA_ENVS_PATH:-/nonexistent}"; do
+        [[ -d "$root" ]] || continue
+        for env in "$root"/*; do
+            [[ -x "$env/bin/rf3" ]] && candidates+=("$env")
+        done
+    done
+    for env in "${candidates[@]:-}"; do
+        [[ "$env" == *pinned* ]] && { RFD3_ENV="$env"; break; }
+    done
+    [[ -x "${RFD3_ENV:-/nonexistent}/bin/rf3" ]] || RFD3_ENV="${candidates[0]:-}"
+    if [[ -n "${RFD3_ENV}" ]]; then
+        echo "RFD3_ENV not set and no env active; using discovered $RFD3_ENV"
+        [[ "$RFD3_ENV" == *pinned* ]] || echo "  WARNING: that is not the *pinned* env. Set RFD3_ENV explicitly if this is wrong." >&2
+    fi
+fi
+if [[ -z "${RFD3_ENV:-}" || ! -x "${RFD3_ENV}/bin/rf3" ]]; then
+    echo "No environment with an rf3 CLI found." >&2
+    echo "Activate the pinned env before submitting, or pass it explicitly:" >&2
+    echo "  sbatch --export=ALL,RFD3_ENV=\$HOME/.conda/envs/rfd3_pinned cluster/slurm/scramble.sbatch" >&2
+    exit 2
+fi
+echo "RFD3_ENV: $RFD3_ENV"
+export RFD3_ENV
 export PATH="$RFD3_ENV/bin:$PATH"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
