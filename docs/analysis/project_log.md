@@ -811,6 +811,40 @@ distribution, not at the median design (3.59 A across all 32).
 Outstanding and free: the scored CSVs also carry `cys_fe_A` and `cluster_edge_A`, so whether the scrambles
 additionally broke the cluster site is already recorded and has not been read.
 
+#### The cluster criteria in the scramble arm: the conjunction is what works
+
+The scored CSVs carried `cys_fe_A` and `cluster_edge_A` all along. Read out (n = 18 scrambles against all
+56 round-9 design folds):
+
+| metric | designs | scrambles | pass rate, designs vs scrambles | AUC | scrambles inside the design range |
+|---|---|---|---|---|---|
+| `chain_rmsd_A` | 1.04-11.16 | 8.86-38.34 | 44/56 vs 0/18 (< 4.6 A) | **0.971** | 8/18 |
+| `plddt` | 0.65-0.79 | 0.65-0.70 | -- | 0.928 | 18/18 |
+| `iptm` | 0.24-0.43 | 0.25-0.30 | -- | 0.818 | 18/18 |
+| `cys_fe_A` | 2.41-5.99 | 1.95-5.93 | 28/56 vs 3/18 (< 2.8 A) | 0.734 | 16/18 |
+| `cluster_edge_A` | 10.0-29.3 | 9.0-41.0 | 28/56 vs 3/18 (< 14 A) | 0.712 | 14/18 |
+
+**All three criteria at once: 13 of 56 designs (23%) and 0 of 18 scrambles.** That is the result. Taken
+singly the cluster criteria are weak discriminators -- AUC 0.71-0.73, with 14-16 of 18 scrambles inside the
+design range -- and a scramble beat every design on each of them (`cys_fe` 1.95 A against a design minimum
+of 2.41 A; edge 9.0 A against 10.0 A). Neither is a design-specific signal on its own.
+
+Two consequences, both corrections to how this project has reported.
+
+**`iptm` cannot separate a design from scrambled noise.** Scrambles return 0.25-0.30 against designs at
+0.24-0.43: every scramble sits inside the design range. Rounds 5 and 8 already refused to let iptm gate the
+assembly branch on the grounds that natives score 0.12-0.17; this is the stronger version of that argument.
+iptm is a fact about the input shape -- n identical chains plus an Fe2S2 composition -- and not about the
+design. It must never be quoted as evidence for a design.
+
+**`network_ok` is empirically dead, not just circular.** Three scrambles pass it, one at a 9.0 A cluster
+edge. Round 9's decision to drop it (action 6) now has data behind it.
+
+Also worth stating plainly, because a reader will find it: the project's best fold, `et1 job_00002 seq18`
+at 1.05 A chain RMSD, has a predicted cluster edge of **21.1 A** and so fails the 14 A criterion. Subunit
+accuracy and cluster-network geometry are not the same achievement and this run does not deliver both in
+one sequence.
+
 #### Architecture consequence: the C4 tetramer is now the lead
 
 Not a new experiment, just the existing geometry read against the Moser-Dutton distance coefficient of
