@@ -74,16 +74,6 @@ Earlier exploratory work used RFdiffusion and ProteinMPNN on monomeric scaffolds
 
 Geometry alone does not establish Fe–S binding, electron transfer, conductivity, affinity, thermodynamic stability, or self-assembly. Experimental characterization would be required to validate these properties.
 
-## Designed Protein Structures
-
-*Placeholder: Side-by-side comparison of the reference structure and a generated C4 ring scaffold.*
-
-![Reference versus designed protein](docs/figures/design_comparison.png)
-
-*Placeholder: Close-up comparison of the intended Fe–S coordination motif and its geometry in a selected designed scaffold.*
-
-![Designed Fe–S binding site](docs/figures/designed_binding_site.png)
-
 ## Project Organization
 
 ```text
