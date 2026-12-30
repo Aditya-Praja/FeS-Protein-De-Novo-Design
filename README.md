@@ -115,7 +115,7 @@ tests/         synthetic geometry and interface regression tests
 
 ## Personal Notes
 
-
+[Fe-S De Novo Design.pdf](https://github.com/user-attachments/files/37031908/Fe-S.De.Novo.Design.pdf)
 
 ## References:
 Approximate Structural Values for 2Fe-2S: [The competition between chemistry and biology in assembling iron–sulfur derivatives](https://www.sciencedirect.com/science/article/abs/pii/S0010854514002082)
